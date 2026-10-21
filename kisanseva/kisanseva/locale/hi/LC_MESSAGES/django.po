@@ -1,0 +1,601 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-08 15:21+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\KisanSevaAPP\templates\agent\create_slot.html:11
+#: .\KisanSevaAPP\templates\agent\create_slot.html:47
+msgid "Create Slot"
+msgstr "स्लॉट बनाएँ"
+
+#: .\KisanSevaAPP\templates\agent\create_slot.html:26
+#: .\KisanSevaAPP\templates\agent\verify.html:79
+#: .\KisanSevaAPP\templates\erp\farmer_detail.html:86
+#: .\KisanSevaAPP\templates\fasalsetu\success.html:26
+msgid "Date"
+msgstr "तारीख"
+
+#: .\KisanSevaAPP\templates\agent\create_slot.html:31
+msgid "Start Time"
+msgstr "समय शुरू"
+
+#: .\KisanSevaAPP\templates\agent\create_slot.html:35
+msgid "End Time"
+msgstr "अंत समय"
+
+#: .\KisanSevaAPP\templates\agent\create_slot.html:40
+msgid "Max Farmers Allowed"
+msgstr "स्वीकृत अधिकतम किसान"
+
+#: .\KisanSevaAPP\templates\agent\create_slot.html:44
+#: .\KisanSevaAPP\templates\erp\allocate.html:41
+msgid "Bags to Allocate"
+msgstr "आवंटित करने के लिए बैग"
+
+#: .\KisanSevaAPP\templates\agent\create_slot.html:48
+#: .\KisanSevaAPP\templates\fasalsetu\confirm_booking.html:57
+msgid "Cancel"
+msgstr "रद्द करना"
+
+#: .\KisanSevaAPP\templates\agent\dashboard.html:10
+msgid "Agent Dashboard"
+msgstr "एजेंट डैशबोर्ड"
+
+#: .\KisanSevaAPP\templates\agent\dashboard.html:15
+#: .\KisanSevaAPP\templates\agent\verify.html:77
+msgid "Center:"
+msgstr "केंद्र:"
+
+#: .\KisanSevaAPP\templates\agent\dashboard.html:18
+msgid "Total Physical Stock"
+msgstr "कुल भौतिक स्टॉक"
+
+#: .\KisanSevaAPP\templates\agent\dashboard.html:22
+msgid "Avail. to Allocate"
+msgstr "आवंटित करने के लिए उपलब्ध"
+
+#: .\KisanSevaAPP\templates\agent\dashboard.html:28
+msgid "Total Center Revenue"
+msgstr "कुल केंद्र राजस्व"
+
+#: .\KisanSevaAPP\templates\agent\dashboard.html:33
+msgid "Create New Slot"
+msgstr "नया स्लॉट बनाएँ"
+
+#: .\KisanSevaAPP\templates\agent\dashboard.html:34
+msgid "Verify QR"
+msgstr "क्यूआर सत्यापित करें"
+
+#: .\KisanSevaAPP\templates\agent\dashboard.html:34
+#: .\KisanSevaAPP\templates\agent\verify.html:21
+#: .\KisanSevaAPP\templates\fasalsetu\success.html:17
+msgid "Reference ID"
+msgstr "संदर्भ आईडी"
+
+#: .\KisanSevaAPP\templates\agent\dashboard.html:37
+msgid "Upcoming Slots"
+msgstr "आगामी स्लॉट"
+
+#: .\KisanSevaAPP\templates\agent\dashboard.html:43
+#: .\KisanSevaAPP\templates\agent\dashboard.html:64
+#: .\KisanSevaAPP\templates\erp\slots_data.html:50
+msgid "Farmers:"
+msgstr "किसान:"
+
+#: .\KisanSevaAPP\templates\agent\dashboard.html:43
+#: .\KisanSevaAPP\templates\agent\dashboard.html:64
+#: .\KisanSevaAPP\templates\erp\slots_data.html:50
+msgid "collected /"
+msgstr "एकत्रित /"
+
+#: .\KisanSevaAPP\templates\agent\dashboard.html:43
+#: .\KisanSevaAPP\templates\agent\dashboard.html:64
+#: .\KisanSevaAPP\templates\erp\center_detail.html:102
+#: .\KisanSevaAPP\templates\erp\center_detail.html:108
+#: .\KisanSevaAPP\templates\erp\center_detail.html:110
+#: .\KisanSevaAPP\templates\erp\slots_data.html:50
+#: .\KisanSevaAPP\templates\erp\slots_data.html:100
+#: .\KisanSevaAPP\templates\erp\slots_data.html:106
+#: .\KisanSevaAPP\templates\erp\slots_data.html:108
+msgid "booked"
+msgstr "बुक किया हुआ"
+
+#: .\KisanSevaAPP\templates\agent\dashboard.html:46
+#: .\KisanSevaAPP\templates\agent\dashboard.html:67
+#: .\KisanSevaAPP\templates\agent\dashboard.html:158
+#: .\KisanSevaAPP\templates\erp\slots_data.html:52
+#, fuzzy
+#| msgid "Bags Booked:"
+msgid "bags unbooked"
+msgstr "बैग बुक किए गए:"
+
+#: .\KisanSevaAPP\templates\agent\dashboard.html:49
+#: .\KisanSevaAPP\templates\agent\dashboard.html:70
+#: .\KisanSevaAPP\templates\erp\slots_data.html:55
+msgid "bags distributed"
+msgstr "वितरित बैग"
+
+#: .\KisanSevaAPP\templates\agent\dashboard.html:58
+msgid "Historical Slots"
+msgstr "ऐतिहासिक स्लॉट"
+
+#: .\KisanSevaAPP\templates\agent\dashboard.html:79
+msgid "Pending Late Notices"
+msgstr "लंबित विलंब सूचनाएं"
+
+#: .\KisanSevaAPP\templates\agent\dashboard.html:83
+#: .\KisanSevaAPP\templates\agent\dashboard.html:111
+#: .\KisanSevaAPP\templates\agent\verify.html:78
+#, fuzzy
+#| msgid "Farmer"
+msgid "Farmer:"
+msgstr "किसान"
+
+#: .\KisanSevaAPP\templates\agent\dashboard.html:84
+msgid "Bags Booked:"
+msgstr "बैग बुक किए गए:"
+
+#: .\KisanSevaAPP\templates\agent\dashboard.html:91
+msgid "Approve"
+msgstr "मंजूर करें"
+
+#: .\KisanSevaAPP\templates\agent\dashboard.html:96
+msgid "Reject"
+msgstr "अस्वीकार करें"
+
+#: .\KisanSevaAPP\templates\agent\dashboard.html:105
+msgid "All Bookings"
+msgstr "सभी बुकिंग"
+
+#: .\KisanSevaAPP\templates\agent\login.html:17
+#: .\KisanSevaAPP\templates\agent\otp.html:12
+msgid "Agent"
+msgstr "एजेंट"
+
+#: .\KisanSevaAPP\templates\agent\login.html:18
+#: .\KisanSevaAPP\templates\fasalsetu\login.html:19
+#: .\KisanSevaAPP\templates\fasalsetu\otp.html:15
+msgid "Login"
+msgstr "लॉगिन"
+
+#: .\KisanSevaAPP\templates\agent\login.html:19
+msgid "Sign in with SSOID."
+msgstr "SSOID के साथ साइन इन करें।"
+
+#: .\KisanSevaAPP\templates\agent\login.html:31
+msgid "SSOID"
+msgstr "SSOID"
+
+#: .\KisanSevaAPP\templates\agent\login.html:39
+msgid "Log in"
+msgstr "लॉग इन"
+
+#: .\KisanSevaAPP\templates\agent\otp.html:13
+msgid "OTP"
+msgstr "ओटीपी"
+
+#: .\KisanSevaAPP\templates\agent\otp.html:25
+#: .\KisanSevaAPP\templates\fasalsetu\otp.html:28
+msgid "ENTER OTP"
+msgstr "ओटीपी दर्ज करें"
+
+#: .\KisanSevaAPP\templates\agent\otp.html:28
+#: .\KisanSevaAPP\templates\fasalsetu\otp.html:31
+msgid "Verify OTP"
+msgstr "ओटीपी सत्यापित करें"
+
+#: .\KisanSevaAPP\templates\agent\verify.html:80
+#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:54
+msgid "Bags:"
+msgstr "बैग:"
+
+#: .\KisanSevaAPP\templates\base.html:187
+msgid "Sync Data"
+msgstr "डेटा सिंक करें"
+
+#: .\KisanSevaAPP\templates\base.html:191
+#: .\KisanSevaAPP\templates\base.html:193
+msgid "Logout"
+msgstr "लॉग आउट"
+
+#: .\KisanSevaAPP\templates\fasalsetu\booking.html:19
+msgid "Urea Slot"
+msgstr "यूरिया स्लॉट"
+
+#: .\KisanSevaAPP\templates\fasalsetu\booking.html:20
+#: .\KisanSevaAPP\templates\fasalsetu\confirm_booking.html:20
+msgid "Booking"
+msgstr "बुकिंग"
+
+#: .\KisanSevaAPP\templates\fasalsetu\booking.html:25
+msgid "Select Distribution centre closest to you"
+msgstr "अपने निकटतम वितरण केंद्र का चयन करें"
+
+#: .\KisanSevaAPP\templates\fasalsetu\booking.html:41
+#, fuzzy
+#| msgid "Select Distribution centre closest to you"
+msgid "Step 1: Select a Distribution Center"
+msgstr "अपने निकटतम वितरण केंद्र का चयन करें"
+
+#: .\KisanSevaAPP\templates\fasalsetu\booking.html:49
+msgid "Step 2: Select a Slot"
+msgstr "चरण 2: एक स्लॉट चुनें"
+
+#: .\KisanSevaAPP\templates\fasalsetu\booking.html:50
+msgid "Change Center"
+msgstr "केंद्र बदलें"
+
+#: .\KisanSevaAPP\templates\fasalsetu\booking.html:59
+msgid "Number of Bags to Book:"
+msgstr "बुक करने के लिए बैग की संख्या:"
+
+#: .\KisanSevaAPP\templates\fasalsetu\booking.html:60
+#, python-format
+msgid ""
+"You are eligible for %(allocated)s bags. You have %(remaining)s remaining."
+msgstr "आप %(allocated)s बैग के लिए पात्र हैं। आपके पास %(remaining)s शेष हैं।"
+
+#: .\KisanSevaAPP\templates\fasalsetu\booking.html:65
+msgid "Payment Method:"
+msgstr "भुगतान विधि:"
+
+#: .\KisanSevaAPP\templates\fasalsetu\booking.html:67
+msgid "Pay Online"
+msgstr "ऑनलाइन भुगतान करें"
+
+#: .\KisanSevaAPP\templates\fasalsetu\booking.html:68
+msgid "Cash on Delivery"
+msgstr "कैश ऑन डिलीवरी"
+
+#: .\KisanSevaAPP\templates\fasalsetu\booking.html:73
+#: .\KisanSevaAPP\templates\fasalsetu\login.html:43
+msgid "NEXT"
+msgstr "अगला"
+
+#: .\KisanSevaAPP\templates\fasalsetu\booking.html:94
+msgid "No centers available."
+msgstr "कोई केंद्र उपलब्ध नहीं है।"
+
+#: .\KisanSevaAPP\templates\fasalsetu\booking.html:102
+msgid "Unknown distance"
+msgstr "अज्ञात दूरी"
+
+#: .\KisanSevaAPP\templates\fasalsetu\booking.html:135
+msgid "No slots available for this center."
+msgstr "इस केंद्र के लिए कोई स्लॉट उपलब्ध नहीं है।"
+
+#: .\KisanSevaAPP\templates\fasalsetu\booking.html:151
+msgid "Stock:"
+msgstr "भंडार:"
+
+#: .\KisanSevaAPP\templates\fasalsetu\booking.html:175
+msgid ""
+"Please select a distribution center and an available slot before proceeding."
+msgstr "कृपया आगे बढ़ने से पहले एक वितरण केंद्र और एक उपलब्ध स्लॉट चुनें।"
+
+#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:19
+msgid "My Bookings"
+msgstr "मेरी बुकिंग"
+
+#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:20
+msgid "Back to Dashboard"
+msgstr "डैशबोर्ड पर वापस जाएँ"
+
+#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:43
+msgid "BOOKED"
+msgstr "बुक किया"
+
+#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:45
+msgid "COLLECTED"
+msgstr "एकत्र किया हुआ"
+
+#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:47
+msgid "CANCELLED"
+msgstr "रद्द किया गया"
+
+#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:49
+msgid "NO SHOW"
+msgstr "कोई शो नहीं"
+
+#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:54
+msgid "Ref:"
+msgstr "संदर्भ:"
+
+#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:57
+msgid "Are you sure you want to cancel this booking?"
+msgstr "क्या आप वाकई यह बुकिंग रद्द करना चाहते हैं?"
+
+#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:59
+#, fuzzy
+#| msgid "Booking"
+msgid "Cancel Booking"
+msgstr "बुकिंग"
+
+#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:66
+msgid "File Late Notice"
+msgstr "देर से सूचना दाखिल करें"
+
+#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:67
+msgid "If delayed by distributor, file this to avoid 24hr ban."
+msgstr ""
+"यदि वितरक द्वारा देरी की जाती है, तो 24 घंटे के प्रतिबंध से बचने के लिए इसे दर्ज करें।"
+
+#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:72
+msgid "Late notice pending agent approval."
+msgstr "देर से नोटिस लंबित एजेंट अनुमोदन."
+
+#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:74
+msgid "Late notice approved by agent."
+msgstr "एजेंट द्वारा अनुमोदित देर से नोटिस."
+
+#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:78
+msgid "You have no bookings."
+msgstr "आपके पास कोई बुकिंग नहीं है."
+
+#: .\KisanSevaAPP\templates\fasalsetu\confirm_booking.html:19
+msgid "Confirm"
+msgstr "पुष्टि करना"
+
+#: .\KisanSevaAPP\templates\fasalsetu\confirm_booking.html:25
+msgid "Your bags are reserved!"
+msgstr "आपके बैग आरक्षित हैं!"
+
+#: .\KisanSevaAPP\templates\fasalsetu\confirm_booking.html:30
+msgid "Complete your booking within"
+msgstr "अपनी बुकिंग अन्दर पूरी करें"
+
+#: .\KisanSevaAPP\templates\fasalsetu\confirm_booking.html:32
+msgid "If time expires, your reserved bags will be released."
+msgstr "यदि समय समाप्त हो जाता है, तो आपके आरक्षित बैग जारी कर दिए जाएंगे।"
+
+#: .\KisanSevaAPP\templates\fasalsetu\confirm_booking.html:36
+#, fuzzy
+#| msgid "Booking"
+msgid "Booking Details"
+msgstr "बुकिंग"
+
+#: .\KisanSevaAPP\templates\fasalsetu\confirm_booking.html:41
+msgid "Date & Time"
+msgstr "दिनांक समय"
+
+#: .\KisanSevaAPP\templates\fasalsetu\confirm_booking.html:45
+msgid "Bags"
+msgstr "थैलियों"
+
+#: .\KisanSevaAPP\templates\fasalsetu\confirm_booking.html:49
+#, fuzzy
+#| msgid "Payment Method:"
+msgid "Payment"
+msgstr "भुगतान विधि:"
+
+#: .\KisanSevaAPP\templates\fasalsetu\confirm_booking.html:60
+msgid "CONFIRM"
+msgstr "पुष्टि करना"
+
+#: .\KisanSevaAPP\templates\fasalsetu\confirm_booking.html:79
+msgid "Time expired! Your reserved bags have been released."
+msgstr "समय बीत गया! आपके आरक्षित बैग जारी कर दिए गए हैं."
+
+#: .\KisanSevaAPP\templates\fasalsetu\dashboard.html:19
+msgid "Welcome Back!"
+msgstr "वापसी पर स्वागत है!"
+
+#: .\KisanSevaAPP\templates\fasalsetu\dashboard.html:35
+msgid "Current Season:"
+msgstr "वर्तमान मौसम:"
+
+#: .\KisanSevaAPP\templates\fasalsetu\dashboard.html:48
+msgid "Account Penalized"
+msgstr "खाता दंडित किया गया"
+
+#: .\KisanSevaAPP\templates\fasalsetu\dashboard.html:49
+msgid "You missed a previous slot. You are forbidden from booking slots until"
+msgstr "आप पिछला स्लॉट चूक गए. आपको तब तक स्लॉट बुक करने से मना किया जाता है"
+
+#: .\KisanSevaAPP\templates\fasalsetu\dashboard.html:56
+msgid "View Today's Booking"
+msgstr "आज की बुकिंग देखें"
+
+#: .\KisanSevaAPP\templates\fasalsetu\dashboard.html:63
+msgid "Book a Slot for Urea"
+msgstr "यूरिया के लिए स्लॉट बुक करें"
+
+#: .\KisanSevaAPP\templates\fasalsetu\dashboard.html:71
+msgid "View Farm details"
+msgstr "खेत का विवरण देखें"
+
+#: .\KisanSevaAPP\templates\fasalsetu\dashboard.html:78
+msgid "View My Bookings"
+msgstr "मेरी बुकिंग देखें"
+
+#: .\KisanSevaAPP\templates\fasalsetu\login.html:18
+#: .\KisanSevaAPP\templates\fasalsetu\otp.html:14
+msgid "Farmer"
+msgstr "किसान"
+
+#: .\KisanSevaAPP\templates\fasalsetu\login.html:20
+#: .\KisanSevaAPP\templates\fasalsetu\otp.html:16
+msgid "Sign in to continue."
+msgstr "जारी रखने के लिए साइन इन करें।"
+
+#: .\KisanSevaAPP\templates\fasalsetu\login.html:32
+msgid "KISAN ID/MOBILE NUMBER"
+msgstr "किसान आईडी/मोबाइल नंबर"
+
+#: .\KisanSevaAPP\templates\fasalsetu\login.html:37
+msgid ""
+"I consent to share my AgriStack data with UreaSeva to access agricultural "
+"services. Read Privacy Policy."
+msgstr "मैं कृषि सेवाओं तक पहुँचने के लिए यूरियासेवा के साथ अपने एग्रीस्टैक डेटा को साझा करने की सहमति देता हूँ। गोपनीयता नीति पढ़ें।"
+
+#: .\KisanSevaAPP\templates\fasalsetu\login.html:46
+msgid "Use Aadhar?"
+msgstr "आधार का उपयोग करें?"
+
+#: .\KisanSevaAPP\templates\fasalsetu\otp.html:34
+msgid "Use KISAN ID?"
+msgstr "किसान आईडी का उपयोग करें?"
+
+#: .\KisanSevaAPP\templates\landing.html:17
+msgid "Choose Portal"
+msgstr "पोर्टल चुनें"
+
+#: .\KisanSevaAPP\templates\landing.html:21
+msgid "Fasal Setu (Farmer)"
+msgstr "फसल सेतु (किसान)"
+
+#: .\KisanSevaAPP\templates\landing.html:24
+msgid "Distribution Seva (Agent)"
+msgstr "वितरण सेवा (एजेंट)"
+
+#: .\KisanSevaAPP\templates\language_select.html:10
+#, fuzzy
+#| msgid "Welcome Back!"
+msgid "Welcome"
+msgstr "वापसी पर स्वागत है!"
+
+#: .\KisanSevaAPP\templates\language_select.html:16
+msgid "Back to Portal Selection"
+msgstr "पोर्टल चयन पर वापस जाएँ"
+
+#: .\KisanSevaAPP\views.py:42 .\KisanSevaAPP\views.py:378
+msgid "Please complete the CAPTCHA."
+msgstr "कृपया कैप्चा पूरा करें।"
+
+#: .\KisanSevaAPP\views.py:55 .\KisanSevaAPP\views.py:391
+msgid "CAPTCHA verification failed. Please try again."
+msgstr "कैप्चा सत्यापन विफल। कृपया पुनः प्रयास करें।"
+
+#: .\KisanSevaAPP\views.py:64
+msgid "Farmer ID not found in database."
+msgstr "डेटाबेस में किसान आईडी नहीं मिली।"
+
+#: .\KisanSevaAPP\views.py:96
+msgid "Invalid OTP. Use 123456"
+msgstr "अमान्य ओटीपी। 123456 का प्रयोग करें"
+
+#: .\KisanSevaAPP\views.py:183
+msgid "You missed a previous slot. You are forbidden from booking slots until "
+msgstr "आप पिछला स्लॉट चूक गए. आपको तब तक स्लॉट बुक करने से मना किया जाता है"
+
+#: .\KisanSevaAPP\views.py:193
+#, python-brace-format
+msgid "You can only book up to {farmer.remaining_allocation} more bags."
+msgstr "आप केवल {farmer.remaining_allocation} तक अधिक बैग बुक कर सकते हैं।"
+
+#: .\KisanSevaAPP\views.py:198
+msgid "Selected slot does not have enough bags available."
+msgstr "चयनित स्लॉट में पर्याप्त बैग उपलब्ध नहीं हैं।"
+
+#: .\KisanSevaAPP\views.py:346
+msgid "Booking cancelled successfully."
+msgstr "बुकिंग सफलतापूर्वक रद्द कर दी गई."
+
+#: .\KisanSevaAPP\views.py:348
+msgid "Cannot cancel booking within 1 hour of slot start time."
+msgstr "स्लॉट शुरू होने के 1 घंटे के भीतर बुकिंग रद्द नहीं की जा सकती।"
+
+#: .\KisanSevaAPP\views.py:361
+msgid "Late notice filed successfully. Waiting for agent approval."
+msgstr "देर से नोटिस सफलतापूर्वक दाखिल किया गया. एजेंट की मंजूरी का इंतजार है."
+
+#: .\KisanSevaAPP\views.py:400
+msgid "SSOID not found."
+msgstr "SSOID नहीं मिला।"
+
+#: .\KisanSevaAPP\views.py:429
+msgid "Invalid OTP."
+msgstr "अमान्य ओटीपी।"
+
+#: .\KisanSevaAPP\views.py:500
+#, fuzzy
+#| msgid "Slot start time must be at least 12 hours from now."
+msgid "Slot end time must be after the start time."
+msgstr "स्लॉट शुरू होने का समय कम से कम 12 घंटे होना चाहिए।"
+
+#: .\KisanSevaAPP\views.py:504
+msgid "Invalid date or time format."
+msgstr "अमान्य तिथि या समय प्रारूप।"
+
+#: .\KisanSevaAPP\views.py:511
+msgid "Slots can only be created for today or tomorrow."
+msgstr "स्लॉट केवल आज या कल के लिए बनाए जा सकते हैं।"
+
+#: .\KisanSevaAPP\views.py:516
+msgid "Cannot create a slot in the past."
+msgstr "अतीत में स्लॉट नहीं बना सकते।"
+
+#: .\KisanSevaAPP\views.py:520
+msgid "Slot start time must be at least 12 hours from now."
+msgstr "स्लॉट शुरू होने का समय कम से कम 12 घंटे होना चाहिए।"
+
+#: .\KisanSevaAPP\views.py:524
+msgid "Max Farmers Allowed must be greater than 0."
+msgstr "किसानों की संख्या 0 से अधिक होनी चाहिए।"
+
+#: .\KisanSevaAPP\views.py:528
+msgid "Bags to Allocate must be greater than 0."
+msgstr "बैग 0 से अधिक होने चाहिए।"
+
+#: .\KisanSevaAPP\views.py:532
+msgid ""
+"Cannot allocate {max_bags} bags. Only {agent.gss_center.unallocated_stock} "
+"bags available for allocation."
+msgstr "{max_bags} बैग आवंटित नहीं किए जा सकते। आवंटन के लिए केवल {agent.gss_center.unallocated_stock} बैग उपलब्ध हैं।"
+
+#: .\KisanSevaAPP\views.py:558
+msgid "Booking not found."
+msgstr "बुकिंग नहीं मिली।"
+
+#: .\KisanSevaAPP\views.py:560
+msgid ""
+"WARNING: This booking belongs to {booking.slot.gss_center.name}. You cannot "
+"distribute it from {agent.gss_center.name}."
+msgstr "चेतावनी: यह बुकिंग {booking.slot.gss_center.name} की है। आप इसे {agent.gss_center.name} से वितरित नहीं कर सकते।"
+
+#: .\KisanSevaAPP\views.py:567
+msgid "Farmer cannot collect bags before their allocated slot time."
+msgstr "किसान अपने आवंटित स्लॉट समय से पहले बैग जमा नहीं कर सकते।"
+
+#: .\KisanSevaAPP\views.py:576
+#, python-brace-format
+msgid ""
+"Successfully distributed {booking.bags_booked} bags. Physical stock updated."
+msgstr "सफलतापूर्वक {booking.bags_booked} बैग वितरित किए गए। भौतिक स्टॉक अपडेट किया गया।"
+
+#: .\KisanSevaAPP\views.py:590
+msgid "Late notice approved."
+msgstr "देर से नोटिस स्वीकृत."
+
+#: .\KisanSevaAPP\views.py:594
+msgid "Late notice rejected. Penalty will apply if uncollected."
+msgstr "देर से दिया गया नोटिस खारिज कर दिया गया. वसूली न होने पर जुर्माना लगेगा।"
+
+#: .\kisanseva\settings.py:136
+msgid "English"
+msgstr "अंग्रेज़ी"
+
+#: .\kisanseva\settings.py:137
+msgid "Hindi"
+msgstr "हिंदी"
+
+#~ msgid "bags un{%% trans "
+#~ msgstr "बैग अन{%% ट्रांस"
+
+#~ msgid "Select an available slot from a distribution center closest to you"
+#~ msgstr "अपने निकटतम वितरण केंद्र से उपलब्ध स्लॉट का चयन करें"

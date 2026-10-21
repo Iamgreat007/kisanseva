@@ -1,0 +1,148 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allocate Stock - ERP Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#6b8e83] pt-24">
+    {% include "splash_screen_include.html" %}
+
+    <nav class="bg-white shadow-md px-6 py-4 fixed w-full top-0 z-50 left-0">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <h1 class="text-2xl font-black text-[#6b8e83]">KisanSeva ERP</h1>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="{% url 'erp_dashboard' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition">Dashboard</a>
+                <a href="{% url 'erp_allocate' %}" class="bg-[#7ed957] text-black px-5 py-2 rounded-lg font-bold hover:bg-[#6ec24c] transition shadow-sm">Allocate Stock</a>
+                <a href="{% url 'erp_farmers_list' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition">Farmers</a>
+                <button onclick="manualSync()" id="sync-btn" class="bg-blue-500 text-white font-bold px-4 py-2 rounded-full shadow-sm hover:bg-blue-600 transition text-sm flex items-center gap-1">
+                    <svg id="sync-icon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    Sync Data
+                </button>
+                <div id="session-timer" class="text-white font-bold bg-black bg-opacity-80 px-4 py-2 rounded-full text-sm shadow-sm">15:00</div>
+                <a href="{% url 'erp_logout' %}" class="bg-red-500 text-white font-bold px-4 py-2 rounded-full shadow-sm hover:bg-red-600 transition text-sm">Logout</a>
+            </div>
+        </div>
+    </nav>
+    <div class="max-w-2xl mx-auto p-6">
+        <a href="{% url 'erp_dashboard' %}" class="text-white font-bold hover:underline mb-4 inline-block">&larr; Back to Dashboard</a>
+        
+        <h1 class="text-3xl font-black text-white mb-6">Allocate Stock</h1>
+        
+        <form method="POST" action="{% url 'erp_allocate' %}" class="bg-white p-8 rounded-[30px] shadow-lg border border-gray-100">
+            {% csrf_token %}
+            <div class="mb-6">
+                <label class="block font-bold text-gray-700 mb-2">Number of {% trans "Bags to Allocate" %} (per selected center)</label>
+                <input type="number" name="bags" class="w-full bg-gray-100 border border-transparent focus:border-gray-300 rounded-xl p-4 font-semibold outline-none" required>
+            </div>
+            
+            <div class="mb-8">
+                <div class="flex justify-between items-center mb-2">
+                    <label class="block font-bold text-gray-700">Select Distribution Centers</label>
+                    <input type="text" id="center-search" placeholder="Search centers..." class="w-1/2 bg-gray-100 border border-transparent focus:border-gray-300 rounded-lg p-2 font-semibold outline-none text-sm" onkeyup="filterCenters()">
+                </div>
+                <div class="max-h-64 overflow-y-auto border border-gray-100 rounded-xl p-4 bg-gray-50" id="center-list">
+                    {% for center in centers %}
+                    <label class="center-item flex items-center gap-3 mb-2 cursor-pointer p-3 hover:bg-gray-200 rounded-lg transition">
+                        <input type="checkbox" name="center_ids" value="{{ center.id }}" class="w-5 h-5 text-[#7ed957] rounded border-gray-300 focus:ring-[#7ed957]">
+                        <span class="font-semibold text-gray-800 center-name">{{ center.name }} (Current: <span id="alloc-total-{{ center.id }}">{{ center.total_stock }}</span>)</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <button type="submit" class="w-full bg-[#7ed957] text-black font-black py-4 rounded-xl hover:bg-[#6ec24c] transition shadow-md text-xl">Confirm Allocation</button>
+        </form>
+    </div>
+    <script>
+        let expiryTime = sessionStorage.getItem('erp_session_expiry_time');
+        if (!expiryTime) {
+            expiryTime = Date.now() + 900 * 1000; // 15 minutes from now
+            sessionStorage.setItem('erp_session_expiry_time', expiryTime);
+        }
+
+        const timerEl = document.getElementById('session-timer');
+        const interval = setInterval(() => {
+            let timeLeft = Math.floor((expiryTime - Date.now()) / 1000);
+
+            
+            if (timeLeft <= 0) {
+                clearInterval(interval);
+                sessionStorage.removeItem('erp_session_expiry_time');
+                window.location.href = "{% url 'erp_logout' %}";
+            } else {
+                let m = Math.floor(timeLeft / 60);
+                let s = timeLeft % 60;
+                if (timerEl) timerEl.innerText = `${m}:${s < 10 ? '0' : ''}${s}`;
+            }
+        }, 1000);
+
+        // Polling stock data every 5 seconds
+        setInterval(async () => {
+            try {
+                let syncResp = await fetch("/api/stock-sync/");
+                if (syncResp.ok) {
+                    let syncData = await syncResp.json();
+                    if (!syncData.error && syncData.centers) {
+                        let changed = false;
+                        Object.keys(syncData.centers).forEach(cid => {
+                            const c = syncData.centers[cid];
+                            const totEl = document.getElementById(`alloc-total-${cid}`);
+                            if (totEl) {
+                                if (totEl.innerText.trim() != c.total_stock) {
+                                    totEl.innerText = c.total_stock;
+                                    changed = true;
+                                }
+                            }
+                        });
+                        if (changed) {
+                            showStockNotification('Center stock updated.');
+                        }
+                    }
+                }
+            } catch (err) {
+                console.error("Polling error:", err);
+            }
+        }, 5000);
+    </script>
+    
+    <!-- Global Stock Notification Toast -->
+    <div id="stock-notification-toast" class="fixed top-20 right-4 bg-yellow-500 text-white px-4 py-3 rounded-lg shadow-2xl transform transition-transform duration-300 translate-x-[150%] z-[999] flex items-center gap-3 border-2 border-yellow-400">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <div>
+            <p class="font-bold text-sm tracking-wide">Stock Updated</p>
+            <p class="text-xs" id="stock-notification-msg">Inventory counts have changed.</p>
+        </div>
+    </div>
+    <script>
+        function showStockNotification(msg) {
+            const toast = document.getElementById('stock-notification-toast');
+            if (msg) document.getElementById('stock-notification-msg').innerText = msg;
+            toast.classList.remove('translate-x-[150%]');
+            setTimeout(() => toast.classList.add('translate-x-[150%]'), 4000);
+        }
+    </script>
+    <script>
+        function filterCenters() {
+            let filter = document.getElementById('center-search').value.toLowerCase();
+            let items = document.getElementsByClassName('center-item');
+            for (let i = 0; i < items.length; i++) {
+                let name = items[i].querySelector('.center-name').innerText.toLowerCase();
+                if (name.indexOf(filter) > -1) {
+                    items[i].style.display = "";
+                } else {
+                    items[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>

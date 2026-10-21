@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block extra_head %}
+<script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+{% endblock %}
+
+{% block content %}
+<style>
+    .logo-box { display: none !important; }
+    .white-card { margin-top: 100px; }
+</style>
+
+<div class="absolute top-10 left-6 z-20">
+    <h1 class="text-3xl font-black text-black leading-tight">Verify Booking</h1>
+</div>
+
+<div class="white-card w-full rounded-t-[50px] bg-white flex flex-col flex-grow pt-10 px-6 relative mt-[150px]">
+    <form method="POST" action="{% url 'agent_verify' %}" class="w-full mb-8">
+        {% csrf_token %}
+        <label class="font-bold text-gray-700 text-sm mb-2 block">Enter {% trans "Reference ID" %} / Scan QR</label>
+        <div class="flex gap-2">
+            <input type="text" id="ref_input" name="reference_id" class="input-grey w-full" required placeholder="e.g. A1B2C3D4">
+            <button type="submit" class="bg-black text-white px-6 rounded-xl font-bold">Search</button>
+        </div>
+    </form>
+
+    <div class="w-full flex flex-col items-center mb-6">
+        <p class="text-xs text-gray-400 font-bold uppercase mb-2">OR</p>
+        <button type="button" id="start-scan" class="btn-green mt-0 bg-blue-600 hover:bg-blue-700 w-full flex items-center justify-center gap-2">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></path></svg>
+            Scan QR Code
+        </button>
+        <div id="reader" class="w-full mt-4" style="display: none;"></div>
+    </div>
+    
+    <script>
+        const scanBtn = document.getElementById('start-scan');
+        const readerDiv = document.getElementById('reader');
+        const refInput = document.getElementById('ref_input');
+        const form = document.querySelector('form');
+        
+        let html5QrcodeScanner = null;
+
+        scanBtn.addEventListener('click', () => {
+            readerDiv.style.display = 'block';
+            scanBtn.style.display = 'none';
+            
+            html5QrcodeScanner = new Html5QrcodeScanner(
+                "reader", { fps: 10, qrbox: {width: 250, height: 250} }, false);
+                
+            function onScanSuccess(decodedText, decodedResult) {
+                // Handle the scanned code
+                html5QrcodeScanner.clear().then(() => {
+                    readerDiv.style.display = 'none';
+                    scanBtn.style.display = 'flex';
+                    refInput.value = decodedText;
+                    form.submit();
+                });
+            }
+
+            html5QrcodeScanner.render(onScanSuccess);
+        });
+    </script>
+
+    {% if messages %}
+    <div class="w-full mb-4">
+        {% for message in messages %}
+        <p class="text-red-500 text-sm text-center font-bold">{{ message }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if booking %}
+    <div class="bg-green-50 p-6 rounded-2xl w-full border border-green-200">
+        <h3 class="text-xl font-black text-green-800 mb-4">Valid Booking!</h3>
+        <p><strong>{% trans "Center:" %}</strong> {{ booking.slot.gss_center.name }}</p>
+        <p><strong>{% trans "Farmer:" %}</strong> {{ booking.farmer.name }} ({{ booking.farmer.farmer_id }})</p>
+        <p><strong>{% trans "Date" %}:</strong> {{ booking.slot.date }} {% if booking.slot.start_time and booking.slot.end_time %}{{ booking.slot.start_time }} - {{ booking.slot.end_time }}{% endif %}</p>
+        <p><strong>{% trans "Bags:" %}</strong> {{ booking.bags_booked }}</p>
+        <p><strong>Payment:</strong> {{ booking.get_payment_status_display }}</p>
+        <p class="mb-4"><strong>Status:</strong> <span class="{% if booking.status == 'DISTRIBUTED' %}text-green-600{% else %}text-orange-500{% endif %} font-bold">{{ booking.get_status_display }}</span></p>
+        
+        {% if booking.status != 'DISTRIBUTED' %}
+        <form method="POST" action="{% url 'agent_verify' %}" class="mt-4">
+            {% csrf_token %}
+            <input type="hidden" name="reference_id" value="{{ booking.reference_id }}">
+            <input type="hidden" name="action" value="distribute">
+            <button type="submit" class="btn-green w-full bg-green-600 hover:bg-green-700">Mark as Distributed</button>
+        </form>
+        {% else %}
+        <p class="text-center font-bold text-gray-500 mt-4">Already Distributed</p>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <a href="{% url 'agent_dashboard' %}" class="btn-black mt-auto mb-8 block text-center">Back to Dashboard</a>
+</div>
+{% endblock %}

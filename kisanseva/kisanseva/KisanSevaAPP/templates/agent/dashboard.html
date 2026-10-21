@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+<style>
+    .logo-box { display: none !important; }
+</style>
+
+<div class="absolute top-12 left-6 z-20">
+    <h1 class="text-3xl font-black text-black leading-tight">{% trans "Agent Dashboard" %}</h1>
+    <h2 class="text-lg font-bold text-black">{{ agent.name }}</h2>
+</div>
+
+<div class="white-card w-full rounded-t-[50px] bg-white flex flex-col flex-grow pt-10 px-6 relative mt-[160px]">
+    <h3 class="text-xl font-bold mb-2 text-center">{% trans "Center:" %} {{ agent.gss_center.name }}</h3>
+    <div class="grid grid-cols-2 gap-2 mb-4 text-center">
+        <div class="bg-gray-100 rounded-lg p-2">
+            <p class="text-xs text-gray-500 font-bold uppercase">{% trans "Total Physical Stock" %}</p>
+            <p id="agent-total-stock" class="text-2xl font-black text-gray-800">{{ agent.gss_center.total_stock }}</p>
+        </div>
+        <div class="bg-green-100 rounded-lg p-2">
+            <p class="text-xs text-green-700 font-bold uppercase">{% trans "Avail. to Allocate" %}</p>
+            <p id="agent-unallocated-stock" class="text-2xl font-black text-green-900">{{ agent.gss_center.unallocated_stock }}</p>
+        </div>
+    </div>
+    
+    <div class="bg-blue-50 rounded-lg p-3 text-center mb-6 border border-blue-100">
+        <p class="text-xs text-blue-600 font-bold uppercase">{% trans "Total Center Revenue" %}</p>
+        <p class="text-2xl font-black text-blue-900">₹{{ revenue|floatformat:2 }}</p>
+    </div>
+
+    <div class="w-full flex flex-col gap-4 mb-8">
+        <a href="{% url 'agent_create_slot' %}" class="btn-black">{% trans "Create New Slot" %}</a>
+        <a href="{% url 'agent_verify' %}" class="btn-green mt-0">{% trans "Verify QR" %} / {% trans "Reference ID" %}</a>
+    </div>
+
+    <h4 class="font-bold mb-2">{% trans "Upcoming Slots" %}</h4>
+    <div class="overflow-y-auto w-full">
+        {% for slot in slots %}
+        <div class="p-4 bg-gray-50 rounded-xl mb-2 border border-gray-100 flex justify-between items-center">
+            <div>
+                <p class="text-gray-800">{{ slot.date }} {% if slot.start_time and slot.end_time %}{{ slot.start_time }} - {{ slot.end_time }}{% endif %}</p>
+                <p class="text-xs text-gray-500 mt-1">{% trans "Farmers:" %} <span id="slot-completed-{{ slot.id }}" class="font-bold text-gray-800">{{ slot.completed_farmers }}</span> {% trans "collected /" %} <span id="slot-booked-{{ slot.id }}" class="font-bold text-gray-800">{{ slot.booked_farmers }}</span> {% trans "booked" %}</p>
+            </div>
+            <div class="text-right">
+                <p id="slot-unbooked-{{ slot.id }}" class="text-sm font-bold text-green-600">{{ slot.available_bags }} {% trans "bags unbooked" %}</p>
+
+                <p id="slot-distributed-container-{{ slot.id }}" class="text-xs font-bold text-blue-600 mt-1 bg-blue-50 px-2 py-0.5 rounded-full inline-block" style="{% if slot.distributed_bags <= 0 %}display:none;{% endif %}">
+                    <span id="slot-distributed-{{ slot.id }}">{{ slot.distributed_bags }}</span> {% trans "bags distributed" %}
+                </p>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-sm text-gray-500">No active/upcoming slots.</p>
+        {% endfor %}
+    </div>
+
+    <h4 class="font-bold mb-2 mt-4 text-gray-600">{% trans "Historical Slots" %}</h4>
+    <div class="overflow-y-auto w-full max-h-48 mb-4">
+        {% for slot in slots_historical %}
+        <div class="p-4 bg-gray-50 rounded-xl mb-2 border border-gray-100 flex justify-between items-center opacity-75">
+            <div>
+                <p class="font-bold text-gray-800">{{ slot.date }} {% if slot.start_time and slot.end_time %}{{ slot.start_time }} - {{ slot.end_time }}{% endif %}</p>
+                <p class="text-xs text-gray-500 mt-1">{% trans "Farmers:" %} <span id="slot-completed-{{ slot.id }}" class="font-bold text-gray-800">{{ slot.completed_farmers }}</span> {% trans "collected /" %} <span id="slot-booked-{{ slot.id }}" class="font-bold text-gray-800">{{ slot.booked_farmers }}</span> {% trans "booked" %}</p>
+            </div>
+            <div class="text-right">
+                <p id="slot-unbooked-{{ slot.id }}" class="text-sm font-bold text-gray-500">{{ slot.available_bags }} {% trans "bags unbooked" %}</p>
+
+                <p id="slot-distributed-container-{{ slot.id }}" class="text-xs font-bold text-blue-600 mt-1 bg-blue-50 px-2 py-0.5 rounded-full inline-block" style="{% if slot.distributed_bags <= 0 %}display:none;{% endif %}">
+                    <span id="slot-distributed-{{ slot.id }}">{{ slot.distributed_bags }}</span> {% trans "bags distributed" %}
+                </p>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-sm text-gray-500">No historical slots.</p>
+        {% endfor %}
+    </div>
+
+    <h4 class="font-bold mb-2 mt-4 text-yellow-700">{% trans "Pending Late Notices" %}</h4>
+    <div class="overflow-y-auto w-full mb-4">
+        {% for ln in late_notices %}
+        <div class="p-4 bg-yellow-50 rounded-xl mb-2 border border-yellow-200">
+            <p class="font-bold text-gray-800">{% trans "Farmer:" %} {{ ln.farmer.name }}</p>
+            <p class="text-sm text-gray-600">{% trans "Bags Booked:" %} {{ ln.bags_booked }}</p>
+
+            <p class="text-sm text-gray-600 mb-2">Slot: {{ ln.slot.date|date:"d-m-Y" }} {{ ln.slot.start_time|time:"H:i" }}</p>
+            <div class="flex gap-2">
+                <form method="POST" action="{% url 'agent_handle_late_notice' ln.id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="approve">
+                    <button class="bg-green-500 text-white px-3 py-1 rounded text-sm font-bold hover:bg-green-600">{% trans "Approve" %}</button>
+                </form>
+                <form method="POST" action="{% url 'agent_handle_late_notice' ln.id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="reject">
+                    <button class="bg-red-500 text-white px-3 py-1 rounded text-sm font-bold hover:bg-red-600">{% trans "Reject" %}</button>
+                </form>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-sm text-gray-500">No pending late notices.</p>
+        {% endfor %}
+    </div>
+
+    <h4 class="font-bold mb-2">{% trans "All Bookings" %} (By Time)</h4>
+    <div class="overflow-y-auto w-full max-h-64">
+        {% for b in all_bookings %}
+        <div class="p-3 bg-white rounded-lg shadow-sm border border-gray-100 mb-2 flex justify-between">
+            <div>
+                <p class="text-sm font-bold text-gray-800">{{ b.slot.date|date:"d-m-Y" }} {{ b.slot.start_time|time:"H:i" }}</p>
+                <p class="text-xs text-gray-600">{% trans "Farmer:" %} {{ b.farmer.name }}</p>
+            </div>
+            <div class="text-right">
+                <p class="text-sm font-bold">{{ b.bags_booked }} bags</p>
+
+                <p class="text-xs font-bold text-gray-500">{{ b.get_status_display }}</p>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-sm text-gray-500">No bookings found.</p>
+        {% endfor %}
+    </div>
+    </div>
+</div>
+
+<script>
+    const centerId = "{{ agent.gss_center.id }}";
+    document.addEventListener('stockSync', (e) => {
+        const payload = e.detail;
+        let changed = false;
+        
+        // Update center stock
+        if (payload.centers && payload.centers[centerId]) {
+            const c = payload.centers[centerId];
+            const totEl = document.getElementById('agent-total-stock');
+            const unallocEl = document.getElementById('agent-unallocated-stock');
+            if (totEl.innerText != c.total_stock || unallocEl.innerText != c.unallocated_stock) {
+                totEl.innerText = c.total_stock;
+                unallocEl.innerText = c.unallocated_stock;
+                changed = true;
+            }
+        }
+        
+        // Update slots
+        if (payload.slots) {
+            Object.keys(payload.slots).forEach(slotId => {
+                const s = payload.slots[slotId];
+                const compEl = document.getElementById(`slot-completed-${slotId}`);
+                const bookedEl = document.getElementById(`slot-booked-${slotId}`);
+                const unbookedEl = document.getElementById(`slot-unbooked-${slotId}`);
+                const distContEl = document.getElementById(`slot-distributed-container-${slotId}`);
+                const distEl = document.getElementById(`slot-distributed-${slotId}`);
+                
+                if (compEl && bookedEl && unbookedEl) {
+                    if (compEl.innerText != s.completed_farmers || bookedEl.innerText != s.booked_farmers || !unbookedEl.innerText.includes(s.available_bags)) {
+                        compEl.innerText = s.completed_farmers;
+                        bookedEl.innerText = s.booked_farmers;
+                        unbookedEl.innerText = `${s.available_bags} {% trans "bags unbooked" %}`;
+                        changed = true;
+                    }
+                }
+
+                
+                if (distEl && distContEl) {
+                    if (distEl.innerText != s.distributed_bags) {
+                        distEl.innerText = s.distributed_bags;
+                        if (s.distributed_bags > 0) distContEl.style.display = 'inline-block';
+                        else distContEl.style.display = 'none';
+                        changed = true;
+                    }
+                }
+            });
+        }
+        
+        if (changed && typeof showStockNotification === 'function') {
+            showStockNotification('Center stock or slot bookings updated.');
+        }
+    });
+</script>
+{% endblock %}

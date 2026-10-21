@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+<style>
+    .white-card {
+        margin-top: 150px;
+    }
+    .header-box {
+        position: absolute;
+        top: 60px;
+        left: 30px;
+        z-index: 20;
+    }
+    .logo-box { display: none !important; }
+</style>
+
+<div class="header-box">
+    <h1 class="text-4xl font-black text-black leading-tight">{% trans "My Bookings" %}</h1>
+    <a href="{% url 'farmer_dashboard' %}" class="text-black font-bold text-lg mt-2 underline">{% trans "Back to Dashboard" %}</a>
+</div>
+
+<div class="white-card w-full rounded-t-[50px] bg-white flex flex-col flex-grow pt-10 px-6 relative">
+    
+    {% if messages %}
+    <div class="w-full mb-4">
+        {% for message in messages %}
+        <p class="text-green-600 text-sm font-bold text-center bg-green-50 p-2 rounded">{{ message }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="flex flex-col gap-4 overflow-y-auto mb-8 h-full">
+        {% for b in bookings %}
+        <div class="p-4 bg-gray-50 rounded-xl border border-gray-200">
+            <div class="flex justify-between items-start mb-2">
+                <div>
+                    <p class="font-black text-lg text-gray-800">{{ b.slot.gss_center.name }}</p>
+                    <p class="text-sm font-bold text-gray-600">{{ b.slot.date|date:"d-m-Y" }} | {{ b.slot.start_time|time:"H:i" }} - {{ b.slot.end_time|time:"H:i" }}</p>
+                </div>
+                <div>
+                    {% if b.status == 'BOOKED' %}
+                    <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded font-bold text-xs">{% trans "BOOKED" %}</span>
+                    {% elif b.status == 'DISTRIBUTED' %}
+                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded font-bold text-xs">{% trans "COLLECTED" %}</span>
+                    {% elif b.status == 'CANCELLED' %}
+                    <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded font-bold text-xs">{% trans "CANCELLED" %}</span>
+                    {% elif b.status == 'NO_SHOW' %}
+                    <span class="bg-red-100 text-red-800 px-2 py-1 rounded font-bold text-xs">{% trans "NO SHOW" %}</span>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <p class="text-sm font-semibold text-gray-600 mb-2">{% trans "Bags:" %} {{ b.bags_booked }} | {% trans "Ref:" %} {{ b.reference_id }}</p>
+            
+            {% if b.can_cancel %}
+            <form method="POST" action="{% url 'farmer_cancel_booking' b.id %}" onsubmit="return confirm('{% trans "Are you sure you want to cancel this booking?" %}');">
+                {% csrf_token %}
+                <button type="submit" class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-2 rounded-lg mt-2 transition">{% trans "Cancel Booking" %}</button>
+            </form>
+            {% endif %}
+            
+            {% if b.can_file_late %}
+            <form method="POST" action="{% url 'farmer_file_late_notice' b.id %}" class="mt-2">
+                {% csrf_token %}
+                <button type="submit" class="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 rounded-lg transition">{% trans "File Late Notice" %}</button>
+                <p class="text-xs text-gray-500 text-center mt-1">{% trans "If delayed by distributor, file this to avoid 24hr ban." %}</p>
+            </form>
+            {% endif %}
+            
+            {% if b.late_notice_filed and not b.late_notice_approved %}
+            <p class="text-xs font-bold text-yellow-600 bg-yellow-50 p-2 mt-2 rounded">{% trans "Late notice pending agent approval." %}</p>
+            {% elif b.late_notice_approved %}
+            <p class="text-xs font-bold text-green-600 bg-green-50 p-2 mt-2 rounded">{% trans "Late notice approved by agent." %}</p>
+            {% endif %}
+        </div>
+        {% empty %}
+        <p class="text-center text-gray-500 font-semibold">{% trans "You have no bookings." %}</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

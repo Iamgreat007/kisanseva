@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+<style>
+    .white-card {
+        margin-top: 180px !important;
+    }
+    .booking-header {
+        position: absolute;
+        top: 40px;
+        left: 30px;
+        z-index: 20;
+    }
+    .logo-box { display: none !important; }
+</style>
+
+<div class="booking-header">
+    <h1 class="text-5xl font-black text-black leading-tight">{% trans "Urea Slot" %}</h1>
+    <h1 class="text-5xl font-black text-black leading-tight">{% trans "Booking" %}</h1>
+</div>
+
+<div class="white-card w-full rounded-t-[50px] bg-white flex flex-col flex-grow pt-16 px-6 relative">
+    <h3 class="text-2xl font-bold text-black mb-6 leading-tight">
+        {% trans "Select Distribution centre closest to you" %}
+    </h3>
+
+    {% if messages %}
+    <div class="w-full mb-4">
+        {% for message in messages %}
+        <p class="text-red-500 text-sm font-bold">{{ message }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{% url 'farmer_book_slot' %}" class="w-full flex flex-col flex-grow">
+        {% csrf_token %}
+        <input type="hidden" name="slot_id" id="selected_slot_id" required>
+        
+        <div id="step1-centers" class="bg-gray-50 rounded-[30px] p-6 mb-4 shadow-sm border border-gray-100">
+            <p class="text-sm font-bold text-gray-800 mb-4">{% trans "Step 1: Select a Distribution Center" %}</p>
+            <div id="centers-list" class="flex flex-col gap-3 max-h-[300px] overflow-y-auto pr-2">
+                <!-- Centers injected by JS -->
+            </div>
+        </div>
+
+        <div id="step2-slots" class="bg-[#6b8e83] rounded-[30px] p-6 mb-4 shadow-md hidden">
+            <div class="flex justify-between items-center mb-4">
+                <p class="text-sm font-bold text-white">{% trans "Step 2: Select a Slot" %}</p>
+                <button type="button" onclick="showCenters()" class="text-xs bg-white text-gray-800 px-3 py-1 rounded-full font-bold">{% trans "Change Center" %}</button>
+            </div>
+            <p id="selected-center-name" class="text-xs text-white mb-4 opacity-80"></p>
+            <div id="slots-grid" class="grid grid-cols-2 gap-3 max-h-[300px] overflow-y-auto pr-2">
+                <!-- Slots injected by JS -->
+            </div>
+        </div>
+
+        <div class="mt-6">
+            <label class="font-bold text-gray-700">{% trans "Number of Bags to Book:" %}</label>
+            <p class="text-xs text-gray-500 mb-2">{% blocktrans with allocated=farmer.allocated_bags remaining=farmer.remaining_allocation %}You are eligible for {{ allocated }} bags. You have {{ remaining }} remaining.{% endblocktrans %}</p>
+            <input type="number" name="bags" class="w-full p-3 bg-gray-100 rounded-xl font-semibold outline-none text-gray-700" min="1" max="{{ farmer.remaining_allocation }}" value="1" required>
+        </div>
+
+        <div class="mt-4 mb-4">
+            <label class="font-bold text-gray-700">{% trans "Payment Method:" %}</label>
+            <select name="payment_method" class="w-full mt-2 p-3 bg-gray-100 rounded-xl font-semibold outline-none text-gray-700">
+                <option value="ONLINE">{% trans "Pay Online" %}</option>
+                <option value="COD">{% trans "Cash on Delivery" %}</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn-green text-black font-black text-2xl py-4 rounded-[40px] shadow-lg bg-[#7ed957] hover:bg-[#6ec24c] transition mt-auto mb-8">
+            {% trans "NEXT" %}
+        </button>
+    </form>
+</div>
+
+<script id="centers-data" type="application/json">{{ centers_json|safe }}</script>
+<script>
+    const centersData = JSON.parse(document.getElementById('centers-data').textContent);
+    const centersListEl = document.getElementById('centers-list');
+    const slotsGridEl = document.getElementById('slots-grid');
+    const step1El = document.getElementById('step1-centers');
+    const step2El = document.getElementById('step2-slots');
+    const centerNameEl = document.getElementById('selected-center-name');
+    const slotInput = document.getElementById('selected_slot_id');
+
+    let selectedCenter = null;
+    let selectedSlotId = null;
+
+    function renderCenters() {
+        centersListEl.innerHTML = '';
+        if (centersData.length === 0) {
+            centersListEl.innerHTML = '<p class="text-sm text-gray-500">{% trans "No centers available." %}</p>';
+            return;
+        }
+        centersData.forEach(center => {
+            const div = document.createElement('div');
+            div.className = "bg-white p-4 rounded-xl border border-gray-200 cursor-pointer hover:border-green-500 hover:shadow-md transition flex justify-between items-center";
+            div.onclick = () => selectCenter(center);
+            
+            let distText = center.distance === -1 ? '{% trans "Unknown distance" %}' : center.distance.toFixed(1) + ' km';
+            
+            div.innerHTML = `
+                <div>
+                    <p class="font-bold text-gray-800">${center.name}</p>
+                    <p class="text-xs text-gray-500">${center.branch}</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded-full">${distText}</p>
+                </div>
+            `;
+            centersListEl.appendChild(div);
+        });
+    }
+
+    function selectCenter(center) {
+        selectedCenter = center;
+        step1El.classList.add('hidden');
+        step2El.classList.remove('hidden');
+        centerNameEl.innerText = `${center.name} (${center.branch})`;
+        renderSlots();
+    }
+
+    function showCenters() {
+        step2El.classList.add('hidden');
+        step1El.classList.remove('hidden');
+        selectedSlotId = null;
+        slotInput.value = '';
+    }
+
+    function renderSlots() {
+        slotsGridEl.innerHTML = '';
+        if (selectedCenter.slots.length === 0) {
+            slotsGridEl.innerHTML = '<p class="text-sm text-white">{% trans "No slots available for this center." %}</p>';
+            return;
+        }
+        
+        selectedCenter.slots.forEach(slot => {
+            const div = document.createElement('div');
+            const bgClass = slot.color === 'green' ? 'bg-green-500' : (slot.color === 'yellow' ? 'bg-yellow-500' : 'bg-red-500');
+            const hoverClass = slot.color === 'green' ? 'hover:bg-green-400' : (slot.color === 'yellow' ? 'hover:bg-yellow-400' : 'hover:bg-red-400');
+            
+            div.className = `${bgClass} ${hoverClass} p-3 rounded-xl cursor-pointer text-white flex flex-col justify-center items-center text-center transition border-2 border-transparent`;
+            div.id = `slot-box-${slot.id}`;
+            div.onclick = () => selectSlot(slot.id);
+            
+            div.innerHTML = `
+                <p class="text-xs font-bold mb-1">${slot.date}</p>
+                <p class="text-xs font-semibold">${slot.start_time} - ${slot.end_time}</p>
+                <p class="text-xs mt-2 bg-black bg-opacity-20 px-2 py-1 rounded-full font-bold">{% trans "Stock:" %} ${slot.available_bags}</p>
+            `;
+            slotsGridEl.appendChild(div);
+        });
+    }
+
+    function selectSlot(id) {
+        selectedSlotId = id;
+        slotInput.value = id;
+        selectedCenter.slots.forEach(s => {
+            const el = document.getElementById(`slot-box-${s.id}`);
+            if (s.id === id) {
+                el.classList.add('border-white', 'scale-105', 'shadow-lg');
+            } else {
+                el.classList.remove('border-white', 'scale-105', 'shadow-lg');
+            }
+        });
+    }
+
+    renderCenters();
+
+    document.querySelector('form').addEventListener('submit', function(e) {
+        if (!selectedSlotId) {
+            e.preventDefault();
+            alert('{% trans "Please select a distribution center and an available slot before proceeding." %}');
+        }
+    });
+
+    // Listen for global stock updates
+    document.addEventListener('stockSync', (e) => {
+        const payload = e.detail;
+        let changed = false;
+        if (payload.slots) {
+            centersData.forEach(center => {
+                center.slots.forEach(slot => {
+                    const slotData = payload.slots[slot.id];
+                    if (slotData && slotData.available_bags !== slot.available_bags) {
+                        slot.available_bags = slotData.available_bags;
+                        // Recalculate color
+                        if (slot.available_bags > 50) slot.color = 'green';
+                        else if (slot.available_bags >= 10) slot.color = 'yellow';
+                        else slot.color = 'red';
+                        changed = true;
+                    }
+                });
+            });
+        }
+        
+        if (changed) {
+            if (typeof showStockNotification === 'function') {
+                showStockNotification('Slot availability has been updated.');
+            }
+            if (!step2El.classList.contains('hidden') && selectedCenter) {
+                renderSlots();
+                if (selectedSlotId) {
+                    selectSlot(selectedSlotId); // re-highlight
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

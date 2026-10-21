@@ -1,0 +1,200 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP Dashboard - KisanSeva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#6b8e83] pt-24">
+    {% include "splash_screen_include.html" %}
+
+    <nav class="bg-white shadow-md px-6 py-4 fixed w-full top-0 z-50 left-0">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <h1 class="text-2xl font-black text-[#6b8e83]">KisanSeva ERP</h1>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="{% url 'erp_dashboard' %}" class="bg-[#7ed957] text-black px-5 py-2 rounded-lg font-bold hover:bg-[#6ec24c] transition shadow-sm">Dashboard</a>
+                <a href="{% url 'erp_allocate' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition">Allocate Stock</a>
+                <a href="{% url 'erp_farmers_list' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition">Farmers</a>
+                <button onclick="manualSync()" id="sync-btn" class="bg-blue-500 text-white font-bold px-4 py-2 rounded-full shadow-sm hover:bg-blue-600 transition text-sm flex items-center gap-1">
+                    <svg id="sync-icon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    Sync Data
+                </button>
+                <div id="session-timer" class="text-white font-bold bg-black bg-opacity-80 px-4 py-2 rounded-full text-sm shadow-sm">15:00</div>
+                <a href="{% url 'erp_logout' %}" class="bg-red-500 text-white font-bold px-4 py-2 rounded-full shadow-sm hover:bg-red-600 transition text-sm">Logout</a>
+            </div>
+        </div>
+    </nav>
+    <div class="max-w-6xl mx-auto p-6">
+        <div class="mb-8">
+            <h1 class="text-3xl font-black text-white">Dashboard Overview</h1>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                <p class="text-gray-500 font-semibold uppercase tracking-wider text-sm">Total Bags Available System-wide</p>
+                <p id="total-bags" class="text-5xl font-black text-gray-900 mt-2">{{ total_bags_available }}</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                <p class="text-gray-500 font-semibold uppercase tracking-wider text-sm">Total Bags Distributed</p>
+                <p id="total-distributed" class="text-5xl font-black text-blue-600 mt-2">{{ total_distributed_bags }}</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                <p class="text-gray-500 font-semibold uppercase tracking-wider text-sm">Total Online Revenue</p>
+                <p class="text-5xl font-black text-green-600 mt-2">₹{{ total_revenue }}</p>
+            </div>
+        </div>
+
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-xl font-bold text-white">Distribution Centers</h2>
+            <form method="GET" action="{% url 'erp_dashboard' %}" class="flex gap-2 shadow-sm">
+                <input type="text" name="search" value="{{ search_query }}" placeholder="Search center name..." class="px-4 py-2 rounded-lg outline-none font-semibold text-gray-700 w-64 border-transparent focus:border-gray-300 border">
+                <button type="submit" class="bg-[#7ed957] text-black font-bold px-4 py-2 rounded-lg hover:bg-[#6ec24c] transition">Search</button>
+            </form>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+            <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                    <tr>
+                        <th class="p-4 font-bold text-gray-600">GSS Name</th>
+                        <th class="p-4 font-bold text-gray-600">Branch</th>
+                        <th class="p-4 font-bold text-gray-600 text-center">Physical Stock</th>
+                        <th class="p-4 font-bold text-gray-600 text-center">Unallocated</th>
+                        <th class="p-4 font-bold text-gray-600 text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for center in centers %}
+                    <tr class="border-b border-gray-100 last:border-0 hover:bg-gray-50">
+                        <td class="p-4 font-semibold text-gray-900">{{ center.name }}</td>
+                        <td class="p-4 text-gray-600">{{ center.branch }}</td>
+                        <td class="p-4 text-center">
+                            <span id="erp-total-{{ center.id }}" class="bg-{% if center.total_stock < 500 %}red{% else %}green{% endif %}-100 text-{% if center.total_stock < 500 %}red{% else %}green{% endif %}-800 px-3 py-1 rounded-full font-bold text-sm">
+                                {{ center.total_stock }}
+                            </span>
+                        </td>
+                        <td class="p-4 text-center">
+                            <span id="erp-unalloc-{{ center.id }}" class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full font-bold text-sm">
+                                {{ center.unallocated_stock }}
+                            </span>
+                        </td>
+                        <td class="p-4 text-right">
+                            <a href="{% url 'erp_center_detail' center.id %}" class="text-black font-bold underline hover:text-green-800">View Details</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let expiryTime = sessionStorage.getItem('erp_session_expiry_time');
+        if (!expiryTime) {
+            expiryTime = Date.now() + 900 * 1000; // 15 minutes from now
+            sessionStorage.setItem('erp_session_expiry_time', expiryTime);
+        }
+
+        const timerEl = document.getElementById('session-timer');
+        const interval = setInterval(() => {
+            let timeLeft = Math.floor((expiryTime - Date.now()) / 1000);
+
+            
+            if (timeLeft <= 0) {
+                clearInterval(interval);
+                sessionStorage.removeItem('erp_session_expiry_time');
+                window.location.href = "{% url 'erp_logout' %}";
+            } else {
+                let m = Math.floor(timeLeft / 60);
+                let s = timeLeft % 60;
+                if (timerEl) timerEl.innerText = `${m}:${s < 10 ? '0' : ''}${s}`;
+            }
+        }, 1000);
+
+        async function fetchStockData() {
+            try {
+                let response = await fetch("{% url 'erp_api_dashboard_stats' %}");
+                if (response.ok) {
+                    let data = await response.json();
+                    if (!data.error) {
+                        document.getElementById('total-bags').innerText = data.total_bags_available;
+                        document.getElementById('total-distributed').innerText = data.total_distributed_bags;
+                    }
+                }
+                
+                let syncResp = await fetch("/api/stock-sync/");
+                if (syncResp.ok) {
+                    let syncData = await syncResp.json();
+                    if (!syncData.error && syncData.centers) {
+                        let changed = false;
+                        Object.keys(syncData.centers).forEach(cid => {
+                            const c = syncData.centers[cid];
+                            const totEl = document.getElementById(`erp-total-${cid}`);
+                            const unallocEl = document.getElementById(`erp-unalloc-${cid}`);
+                            if (totEl && unallocEl) {
+                                if (totEl.innerText.trim() != c.total_stock || unallocEl.innerText.trim() != c.unallocated_stock) {
+                                    totEl.innerText = c.total_stock;
+                                    unallocEl.innerText = c.unallocated_stock;
+                                    if (c.total_stock < 500) {
+                                        totEl.className = 'bg-red-100 text-red-800 px-3 py-1 rounded-full font-bold text-sm';
+                                    } else {
+                                        totEl.className = 'bg-green-100 text-green-800 px-3 py-1 rounded-full font-bold text-sm';
+                                    }
+                                    changed = true;
+                                }
+                            }
+                        });
+                        if (changed) {
+                            showStockNotification('Center stocks updated.');
+                        }
+                        return true;
+                    }
+                }
+            } catch (err) {
+                console.error("Polling error:", err);
+            }
+            return false;
+        }
+
+        async function manualSync() {
+            const icon = document.getElementById('sync-icon');
+            if (icon) icon.style.animation = 'spin 1s linear infinite';
+            let success = await fetchStockData();
+            if (success) {
+                showStockNotification('Data manually synced to exact current status.');
+            }
+            if (icon) icon.style.animation = 'none';
+        }
+
+        setInterval(fetchStockData, 5000);
+
+        const style = document.createElement('style');
+        style.innerHTML = `@keyframes spin { 100% { transform: rotate(360deg); } }`;
+        document.head.appendChild(style);
+    </script>
+
+    <!-- Global Stock Notification Toast -->
+    <div id="stock-notification-toast" class="fixed top-20 right-4 bg-yellow-500 text-white px-4 py-3 rounded-lg shadow-2xl transform transition-transform duration-300 translate-x-[150%] z-[999] flex items-center gap-3 border-2 border-yellow-400">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <div>
+            <p class="font-bold text-sm tracking-wide">Stock Updated</p>
+            <p class="text-xs" id="stock-notification-msg">Inventory counts have changed.</p>
+        </div>
+    </div>
+    <script>
+        function showStockNotification(msg) {
+            const toast = document.getElementById('stock-notification-toast');
+            if (msg) document.getElementById('stock-notification-msg').innerText = msg;
+            toast.classList.remove('translate-x-[150%]');
+            setTimeout(() => toast.classList.add('translate-x-[150%]'), 4000);
+        }
+    </script>
+</body>
+</html>

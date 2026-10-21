@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+<style>
+    .logo-box { display: none !important; }
+    .white-card { margin-top: 100px; }
+</style>
+
+<div class="absolute top-10 left-6 z-20">
+    <h1 class="text-3xl font-black text-black leading-tight">{% trans "Create Slot" %}</h1>
+</div>
+
+<div class="white-card w-full rounded-t-[50px] bg-white flex flex-col flex-grow pt-10 px-6 relative mt-[150px]">
+    {% if messages %}
+    <div class="w-full mb-4">
+        {% for message in messages %}
+        <p class="text-red-500 text-sm font-bold text-center">{{ message }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{% url 'agent_create_slot' %}" class="w-full">
+        {% csrf_token %}
+        <div class="mb-4">
+            <label class="font-bold text-gray-700 text-sm mb-2 block">{% trans "Date" %}</label>
+            <input type="date" name="date" id="date_input" class="input-grey w-full" required>
+        </div>
+        <div class="grid grid-cols-2 gap-4 mb-4">
+            <div>
+                <label class="font-bold text-gray-700 text-sm mb-2 block">{% trans "Start Time" %}</label>
+                <input type="time" name="start_time" class="input-grey w-full" required>
+            </div>
+            <div>
+                <label class="font-bold text-gray-700 text-sm mb-2 block">{% trans "End Time" %}</label>
+                <input type="time" name="end_time" class="input-grey w-full" required>
+            </div>
+        </div>
+        <div class="mb-4">
+            <label class="font-bold text-gray-700 text-sm mb-2 block">{% trans "Max Farmers Allowed" %}</label>
+            <input type="number" name="max_farmers" class="input-grey w-full" min="1" required>
+        </div>
+        <div class="mb-6">
+            <label class="font-bold text-gray-700 text-sm mb-2 block">{% trans "Bags to Allocate" %} (Max: {{ agent.gss_center.unallocated_stock }})</label>
+            <input type="number" name="max_bags" class="input-grey w-full" min="1" max="{{ agent.gss_center.unallocated_stock }}" required>
+        </div>
+        <button type="submit" class="btn-green mt-4">{% trans "Create Slot" %}</button>
+        <a href="{% url 'agent_dashboard' %}" class="btn-black block text-center mt-4">{% trans "Cancel" %}</a>
+    </form>
+    <script>
+        const dateInput = document.getElementById('date_input');
+        const today = new Date();
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+
+        const formatDate = (d) => {
+            const year = d.getFullYear();
+            const month = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        };
+        
+        dateInput.min = formatDate(today);
+        dateInput.max = formatDate(tomorrow);
+
+    </script>
+</div>
+{% endblock %}

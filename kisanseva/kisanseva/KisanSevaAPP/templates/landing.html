@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+<style>
+    .logo-box { display: none !important; }
+    .white-card { margin-top: 150px; }
+</style>
+<div class="absolute top-10 left-6 z-20">
+    <h1 class="text-3xl font-black text-black leading-tight">Welcome <br><span class="text-gray-500">स्वागत है</span></h1>
+</div>
+
+<div class="white-card w-full rounded-t-[50px] bg-white flex flex-col flex-grow pt-10 px-6 relative">
+    
+
+
+    <h2 class="text-xl font-bold text-gray-800 mb-6 text-center">{% trans "Choose Portal" %}</h2>
+
+    <div class="flex flex-col gap-4">
+        <a href="{% url 'language_select' %}?next={% url 'farmer_login' %}" class="btn-black block text-center shadow-lg">
+            {% trans "Fasal Setu (Farmer)" %}
+        </a>
+        <a href="{% url 'language_select' %}?next={% url 'agent_login' %}" class="btn-green block text-center shadow-lg">
+            {% trans "Distribution Seva (Agent)" %}
+        </a>
+    </div>
+
+</div>
+{% endblock %}

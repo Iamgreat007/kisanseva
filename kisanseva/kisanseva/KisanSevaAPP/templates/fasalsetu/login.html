@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block extra_head %}
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+{% endblock %}
+
+{% block content %}
+<div class="logo-box">
+    <!-- SVG Leaf Logo imitating the screenshot -->
+    <svg width="60" height="60" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 50 90 C 50 90 20 60 20 30 C 20 15 35 10 50 25 C 65 10 80 15 80 30 C 80 60 50 90 50 90 Z" fill="#4d7c2f"/>
+      <path d="M 50 25 C 40 40 45 70 50 90 C 55 70 60 40 50 25 Z" fill="#e0f2fe" opacity="0.3"/>
+    </svg>
+</div>
+
+<div class="white-card w-full rounded-t-[50px] bg-white flex flex-col items-center flex-grow pt-10 px-8 relative" style="margin-top: 250px;">
+    <h1 class="text-4xl font-black text-gray-900 leading-tight">{% trans "Farmer" %}</h1>
+    <h1 class="text-4xl font-black text-gray-900 leading-tight">{% trans "Login" %}</h1>
+    <p class="text-gray-500 mt-2 mb-8 text-sm">{% trans "Sign in to continue." %}</p>
+
+    {% if messages %}
+    <div class="w-full mb-4">
+        {% for message in messages %}
+        <p class="text-red-500 text-sm text-center">{{ message }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <form class="w-full" method="POST" action="{% url 'farmer_login' %}">
+        {% csrf_token %}
+        <label class="text-xs text-gray-400 font-bold uppercase tracking-wider ml-2">{% trans "KISAN ID/MOBILE NUMBER" %}</label>
+        <input type="text" name="farmer_id" class="input-grey mt-2 mb-4" required>
+        
+        <div class="flex items-start mt-2 mb-6 px-1">
+            <input type="checkbox" class="mt-1 mr-3 h-5 w-5 border-green-500 text-green-600 rounded" required>
+            <p class="text-xs text-gray-500 leading-tight">{% trans "I consent to share my AgriStack data with UreaSeva to access agricultural services. Read Privacy Policy." %}</p>
+        </div>
+
+        <!-- reCAPTCHA Widget (Test Keys) -->
+        <div class="g-recaptcha mb-6 flex justify-center w-full" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div>
+
+        <button type="submit" class="btn-black mt-auto mb-8">{% trans "NEXT" %}</button>
+    </form>
+    
+    <p class="text-xs text-gray-400 mt-8">{% trans "Use Aadhar?" %}</p>
+</div>
+{% endblock %}
+
+{% block logout_timer %}{% endblock %}

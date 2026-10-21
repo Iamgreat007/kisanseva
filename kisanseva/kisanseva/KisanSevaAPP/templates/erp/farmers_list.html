@@ -1,0 +1,86 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmers Directory - ERP Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#6b8e83] pt-24">
+    {% include "splash_screen_include.html" %}
+
+    <nav class="bg-white shadow-md px-6 py-4 fixed w-full top-0 z-50 left-0">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <h1 class="text-2xl font-black text-[#6b8e83]">KisanSeva ERP</h1>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="{% url 'erp_dashboard' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition">Dashboard</a>
+                <a href="{% url 'erp_allocate' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition">Allocate Stock</a>
+                <a href="{% url 'erp_farmers_list' %}" class="bg-[#7ed957] text-black px-5 py-2 rounded-lg font-bold hover:bg-[#6ec24c] transition shadow-sm">Farmers</a>
+                <a href="{% url 'erp_logout' %}" class="bg-red-500 text-white font-bold px-4 py-2 rounded-full shadow-sm hover:bg-red-600 transition text-sm">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto p-6">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-3xl font-black text-white">Registered Farmers</h1>
+        </div>
+
+        <!-- Search and Filter Form -->
+        <form method="GET" action="{% url 'erp_farmers_list' %}" class="bg-white p-4 rounded-xl shadow-md mb-6 flex gap-4 items-end">
+            <div class="flex-1">
+                <label class="block text-gray-700 font-bold mb-2">Search Name or ID</label>
+                <input type="text" name="search" value="{{ search_query }}" class="w-full bg-gray-100 border border-transparent focus:border-gray-300 rounded-lg p-3 font-semibold outline-none" placeholder="e.g., KISAN-1234">
+            </div>
+            <div class="flex-1">
+                <label class="block text-gray-700 font-bold mb-2">Filter by Center</label>
+                <select name="center_id" class="w-full bg-gray-100 border border-transparent focus:border-gray-300 rounded-lg p-3 font-semibold outline-none">
+                    <option value="">All Centers</option>
+                    {% for c in centers %}
+                    <option value="{{ c.id }}" {% if selected_center == c.id|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <button type="submit" class="bg-[#7ed957] text-black font-black px-6 py-3 rounded-lg hover:bg-[#6ec24c] transition shadow-sm">Filter</button>
+            </div>
+        </form>
+
+        <div class="bg-white rounded-[30px] shadow-lg overflow-hidden border border-gray-100">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-gray-50 border-b border-gray-200 text-gray-500 uppercase text-xs tracking-wider">
+                        <th class="p-4 font-black">Farmer ID</th>
+                        <th class="p-4 font-black">Name</th>
+                        <th class="p-4 font-black">Center</th>
+                        <th class="p-4 font-black text-center">Land (Acres)</th>
+                        <th class="p-4 font-black text-center">Allocated</th>
+                        <th class="p-4 font-black text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    {% for f in farmers %}
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="p-4 font-semibold text-gray-900">{{ f.farmer_id }}</td>
+                        <td class="p-4 text-gray-600 font-bold">{{ f.name }}</td>
+                        <td class="p-4 text-gray-600">{{ f.gss_center.name|default:"Unassigned" }}</td>
+                        <td class="p-4 text-center font-bold text-gray-800">{{ f.land_area }}</td>
+                        <td class="p-4 text-center font-bold text-blue-600">{{ f.allocated_bags }} bags</td>
+                        <td class="p-4 text-center">
+                            <a href="{% url 'erp_farmer_detail' f.farmer_id %}" class="text-sm bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-1 px-3 rounded-lg transition">View Details</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="p-8 text-center text-gray-500 font-bold">No farmers found matching the criteria.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
