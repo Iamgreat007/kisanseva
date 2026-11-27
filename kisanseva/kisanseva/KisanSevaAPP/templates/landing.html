@@ -4,26 +4,37 @@
 {% block content %}
 <style>
     .logo-box { display: none !important; }
-    .white-card { margin-top: 150px; }
+    .white-card { margin-top: 145px; }
 </style>
-<div class="absolute top-10 left-6 z-20">
-    <h1 class="text-3xl font-black text-black leading-tight">Welcome <br><span class="text-gray-500">स्वागत है</span></h1>
+<div class="absolute top-12 left-6 z-20">
+    <h1 class="text-3xl font-black text-black leading-tight">{% trans "Welcome" %}</h1>
+    <p class="text-xs font-bold text-gray-900 mt-0.5">{% trans "Fertilizer Distribution Portal" %}</p>
 </div>
 
-<div class="white-card w-full rounded-t-[50px] bg-white flex flex-col flex-grow pt-10 px-6 relative">
-    
-
-
-    <h2 class="text-xl font-bold text-gray-800 mb-6 text-center">{% trans "Choose Portal" %}</h2>
-
-    <div class="flex flex-col gap-4">
-        <a href="{% url 'language_select' %}?next={% url 'farmer_login' %}" class="btn-black block text-center shadow-lg">
-            {% trans "Fasal Setu (Farmer)" %}
+<div class="white-card w-full rounded-t-[50px] bg-white flex flex-col flex-grow pt-8 px-6 relative">
+    <div class="w-full max-w-md mx-auto">
+        <a href="{% url 'home' %}" class="text-gray-500 hover:text-black mb-6 font-bold text-sm inline-flex items-center gap-2 transition">
+            &larr; {% trans "Switch App" %}
         </a>
-        <a href="{% url 'language_select' %}?next={% url 'agent_login' %}" class="btn-green block text-center shadow-lg">
-            {% trans "Distribution Seva (Agent)" %}
-        </a>
+
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">{% trans "Choose Portal" %}</h2>
+
+        <div class="w-full space-y-4">
+            <a href="{% url 'farmer_login' %}" class="btn-black block text-center shadow-lg mt-0">
+                {% trans "Fasal Setu (Farmer)" %}
+            </a>
+            <a href="{% url 'agent_login' %}" class="btn-green block text-center shadow-lg mt-0">
+                {% trans "Distribution Seva (Agent)" %}
+            </a>
+            <a href="{% url 'erp_dashboard' %}" class="bg-teal-700 hover:bg-teal-800 text-white rounded-2xl w-full py-4 font-bold text-base text-center shadow-lg block transition">
+                {% trans "Admin Seva (ERP Portal)" %}
+            </a>
+            <a href="{% url 'newureabag' %}" class="bg-gray-100 hover:bg-gray-200 text-gray-800 border border-gray-300 rounded-2xl w-full py-3.5 font-bold text-sm text-center block transition">
+                {% trans "Central Urea Bag Token Service" %} (/newureabag)
+            </a>
+        </div>
     </div>
-
 </div>
 {% endblock %}
+
+{% block logout_timer %}{% endblock %}

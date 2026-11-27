@@ -1,0 +1,4 @@
+# Optional offline dataset seeding dependencies (not required for Vercel/K8s runtime)
+-r requirements.txt
+pandas>=2.2.0
+openpyxl>=3.1.2

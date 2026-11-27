@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block extra_head %}
+<script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+{% endblock %}
+
+{% block content %}
+<style>
+    .logo-box { display: none !important; }
+    .white-card { margin-top: 135px; }
+</style>
+
+<!-- Farmer Allocation Completion Splash Screen -->
+<div id="farmer-allocation-splash" class="fixed inset-0 z-[2000] bg-[#0bb55e] flex flex-col items-center justify-center p-6 text-white text-center transition-opacity duration-500" style="{% if booking.status == 'DISTRIBUTED' %}display: flex; opacity: 1;{% else %}display: none; opacity: 0;{% endif %}">
+    <div class="w-24 h-24 bg-white rounded-3xl flex items-center justify-center shadow-2xl mb-6 animate-bounce">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-14 h-14 text-[#0bb55e]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-black tracking-tight mb-2">{% trans "Urea Allocation Complete!" %}</h1>
+    <p class="text-2xl font-mono font-black text-white my-2">
+        (<span id="splash-farmer-ratio">{{ booking.bags_scanned }}/{{ booking.bags_booked }}</span>)
+    </p>
+    <p class="text-base font-bold text-green-100 max-w-xs mb-8">
+        {% trans "You have successfully scanned and accepted all of your allocated Urea Bags." %}
+    </p>
+    <a href="{% url 'farmer_success' ref_id=booking.reference_id %}" class="bg-black text-white font-black px-8 py-4 rounded-2xl shadow-xl text-base hover:bg-gray-900 transition">
+        {% trans "Done — View Booking Receipt" %}
+    </a>
+</div>
+
+<div class="absolute top-12 left-6 z-20">
+    <h1 class="text-3xl sm:text-4xl font-black text-black leading-tight">{% trans "Scan Urea Bags" %}</h1>
+    <p class="text-sm font-bold text-gray-800">{% trans "Booking:" %} {{ booking.reference_id }}</p>
+</div>
+
+<div class="white-card w-full rounded-t-[50px] bg-white flex flex-col items-center flex-grow pt-8 px-6 relative">
+    <div class="w-full mx-auto">
+        <div class="space-y-6 mb-6">
+            <!-- Only the count (No. scanned / No. booked) is displayed and updated -->
+            <div class="w-full bg-green-50 border-2 border-green-200 rounded-3xl p-8 text-center shadow-sm flex flex-col justify-center">
+                <p class="text-xs font-bold uppercase tracking-widest text-green-700 mb-2">
+                    {% trans "Bags Accepted (No. Scanned / No. Booked)" %}
+                </p>
+                <p class="text-6xl font-black text-green-950 font-mono tracking-wider">
+                    <span id="farmer-scanned-count">{{ booking.bags_scanned }}</span>/<span id="farmer-booked-count">{{ booking.bags_booked }}</span>
+                </p>
+            </div>
+
+            <div class="w-full">
+                <div id="farmer-scan-error" role="alert" class="w-full p-3 rounded-2xl bg-red-100 text-red-800 text-xs font-bold text-center mb-4 hidden"></div>
+
+                {% if booking.status != 'DISTRIBUTED' and booking.bags_scanned < booking.bags_booked %}
+                <div id="farmer-scanner-controls" class="w-full space-y-4">
+                    <button
+                        type="button"
+                        id="btn-start-farmer-camera"
+                        onclick="startFarmerCameraScan()"
+                        class="btn-green mt-0 w-full flex items-center justify-center gap-2 shadow-lg"
+                    >
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                        </svg>
+                        <span>{% trans "Scan Urea Bag QR Code (Camera)" %}</span>
+                    </button>
+
+                    <div id="farmer-qr-reader" class="w-full rounded-2xl overflow-hidden border border-gray-200" style="display: none;"></div>
+
+                    <label class="w-full py-3 px-4 bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold rounded-2xl text-xs text-center block cursor-pointer transition border border-gray-300">
+                        <input type="file" accept="image/*" class="hidden" onchange="scanFarmerQrFile(this)">
+                        {% trans "Or Upload Urea Bag QR Image" %}
+                    </label>
+
+                    <form onsubmit="handleManualFarmerScan(event)" class="pt-2 border-t border-gray-100">
+                        <label class="block text-xs font-bold text-gray-600 mb-1.5">{% trans "Or Enter / Scan Urea Bag QR Key:" %}</label>
+                        <div class="flex gap-2">
+                            <input
+                                type="text"
+                                id="farmer-bag-key-input"
+                                placeholder="e.g. UB-..."
+                                class="input-grey flex-1 font-mono text-sm"
+                                required
+                            >
+                            <button type="submit" class="bg-black text-white px-5 rounded-2xl font-bold text-sm">
+                                {% trans "Scan" %}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <a href="{% url 'farmer_success' ref_id=booking.reference_id %}" class="btn-black mt-4 mb-6 max-w-md mx-auto block text-center">
+            {% trans "Back to Slot Details" %}
+        </a>
+    </div>
+</div>
+
+<script>
+    const csrfToken = "{{ csrf_token }}";
+    const bookingRef = "{{ booking.reference_id }}";
+    let farmerQrScanner = null;
+    let isSubmittingFarmerScan = false;
+
+    function showFarmerError(msg) {
+        const el = document.getElementById('farmer-scan-error');
+        if (!msg) {
+            el.classList.add('hidden');
+            return;
+        }
+        el.textContent = msg;
+        el.classList.remove('hidden');
+    }
+
+    function triggerFarmerSplash(scanned, booked) {
+        const splash = document.getElementById('farmer-allocation-splash');
+        const ratioEl = document.getElementById('splash-farmer-ratio');
+        if (ratioEl) ratioEl.textContent = `${scanned}/${booked}`;
+        if (splash) {
+            splash.style.display = 'flex';
+            setTimeout(() => { splash.style.opacity = '1'; }, 50);
+        }
+    }
+
+    async function submitFarmerBagScan(bagKey) {
+        if (isSubmittingFarmerScan || !bagKey) return;
+        isSubmittingFarmerScan = true;
+        showFarmerError('');
+        try {
+            const resp = await fetch("{% url 'farmer_api_scan_bag' %}", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrfToken
+                },
+                body: JSON.stringify({
+                    reference_id: bookingRef,
+                    bag_key: bagKey.trim()
+                })
+            });
+            const data = await resp.json();
+            if (!resp.ok || !data.success) {
+                showFarmerError(data.error || '{% trans "Could not scan Urea Bag." %}');
+            } else {
+                document.getElementById('farmer-scanned-count').textContent = data.bags_scanned;
+                document.getElementById('farmer-booked-count').textContent = data.bags_booked;
+                document.getElementById('farmer-bag-key-input').value = '';
+
+                if (data.allocation_done) {
+                    const controls = document.getElementById('farmer-scanner-controls');
+                    if (controls) controls.style.display = 'none';
+                    if (farmerQrScanner) {
+                        try { await farmerQrScanner.clear(); } catch (e) {}
+                    }
+                    setTimeout(() => {
+                        triggerFarmerSplash(data.bags_scanned, data.bags_booked);
+                    }, 300);
+                }
+            }
+        } catch (err) {
+            showFarmerError('{% trans "Network error while scanning Urea Bag QR code." %}');
+        } finally {
+            isSubmittingFarmerScan = false;
+        }
+    }
+
+    function handleManualFarmerScan(e) {
+        e.preventDefault();
+        const val = document.getElementById('farmer-bag-key-input').value;
+        submitFarmerBagScan(val);
+    }
+
+    function startFarmerCameraScan() {
+        const readerDiv = document.getElementById('farmer-qr-reader');
+        readerDiv.style.display = 'block';
+        if (farmerQrScanner) {
+            farmerQrScanner.clear();
+        }
+        farmerQrScanner = new Html5QrcodeScanner(
+            "farmer-qr-reader",
+            { fps: 10, qrbox: { width: 220, height: 220 } },
+            false
+        );
+        farmerQrScanner.render((decodedText) => {
+            submitFarmerBagScan(decodedText);
+        });
+    }
+
+    function scanFarmerQrFile(input) {
+        if (!input.files || input.files.length === 0) return;
+        const file = input.files[0];
+        const html5Qr = new Html5Qrcode("farmer-qr-reader");
+        html5Qr.scanFile(file, true)
+            .then(decodedText => {
+                submitFarmerBagScan(decodedText);
+            })
+            .catch(err => {
+                showFarmerError("{% trans 'Could not decode QR code from image:' %} " + err);
+            });
+    }
+</script>
+{% endblock %}

@@ -1,10 +1,9 @@
 # ==========================================
-# KisanSeva Root .gitignore
+# KisanSeva Unified Platform .gitignore
+# (FasalSetu Fertilizer + KisanSeva MSP)
 # ==========================================
 
-# Operating System files
-desktop.ini
-Desktop.ini
+# Operating System artifacts
 [Dd]esktop.ini
 Thumbs.db
 ehthumbs.db
@@ -30,22 +29,25 @@ kisanseva/Include/
 kisanseva/Scripts/
 kisanseva/pyvenv.cfg
 
-# Byte-compiled / optimized / DLL files
+# Byte-compiled / optimized / C extensions
 __pycache__/
 *.py[cod]
 *$py.class
 *.pyd
 *.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
 
-# Django database & runtime files
-db.sqlite3
-db.sqlite3-journal
+# Django database, runtime & collected static files
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
 *.log
 local_settings.py
-kisanseva/kisanseva/db.sqlite3
-kisanseva/kisanseva/db.sqlite3-journal
-
-# Django collected static files (re-generated via `python manage.py collectstatic`)
 staticfiles/
 kisanseva/kisanseva/staticfiles/
 
@@ -65,18 +67,15 @@ share/python-wheels/
 .installed.cfg
 *.egg
 MANIFEST
+*.spec
 *.spec.bak
 *.pkg
 *.pyz
 *.exe
-KisanSeva_Deployment_Final/
-KisanSeva_Deployment/
-KisanSeva_Deployment_v*/
-kisanseva/kisanseva/build/
-kisanseva/kisanseva/dist/
-kisanseva/kisanseva/KisanSeva_Deployment_Final/
+*.msix
+*.msi
 
-# Large Archives (exceeds GitHub limits / binary backups)
+# Large Archives
 *.zip
 *.tar
 *.tar.gz
@@ -84,19 +83,24 @@ kisanseva/kisanseva/KisanSeva_Deployment_Final/
 *.rar
 *.7z
 
-# Node.js & React Native / Expo
+# Node.js / Vite (MSP Frontend)
 node_modules/
 .npm/
+.vite/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-.expo/
-.expo-shared/
-web-build/
-kisanseva/DistributionSevaApp/node_modules/
-kisanseva/FasalSetuApp/node_modules/
+pnpm-debug.log*
 
-# IDE & Editor artifacts
+# KEEP the compiled MSP React SPA + offline Tailwind bundle for Vercel & zero-build deploys
+!MSP/kisanseva_frontend/dist/
+!MSP/kisanseva_frontend/dist/**
+
+# Cloud / Vercel local CLI artifacts
+.vercel/
+.vercel_build_output/
+
+# IDE, Editor & Agent artifacts
 .vscode/
 .idea/
 *.sublime-project
@@ -104,10 +108,11 @@ kisanseva/FasalSetuApp/node_modules/
 .claude/
 .gemini/
 
-# Environment variables & secrets
+# Environment variables & cryptographic keys/secrets
 .env
 .env.*
 !.env.example
 *.pem
 *.key
 *.cert
+*.crt

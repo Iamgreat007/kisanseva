@@ -5,28 +5,49 @@
 <div class="logo-box">
     <svg width="60" height="60" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
       <path d="M 50 90 C 50 90 20 60 20 30 C 20 15 35 10 50 25 C 65 10 80 15 80 30 C 80 60 50 90 50 90 Z" fill="#4d7c2f"/>
+      <path d="M 50 25 C 40 40 45 70 50 90 C 55 70 60 40 50 25 Z" fill="#e0f2fe" opacity="0.3"/>
     </svg>
 </div>
 
-<div class="white-card w-full rounded-t-[50px] bg-white flex flex-col items-center flex-grow pt-10 px-8 relative" style="margin-top: 250px;">
-    <h1 class="text-4xl font-black text-gray-900 leading-tight">{% trans "Agent" %}</h1>
-    <h1 class="text-4xl font-black text-gray-900 leading-tight">{% trans "OTP" %}</h1>
+<div class="white-card w-full rounded-t-[50px] bg-white flex flex-col items-center flex-grow pt-10 px-6 relative" style="margin-top: 220px;">
+    <div class="w-full max-w-md mx-auto flex flex-col items-center">
+        <h1 class="text-3xl font-black text-gray-900 leading-tight">{% trans "Agent" %}</h1>
+        <h1 class="text-3xl font-black text-gray-900 leading-tight">{% trans "OTP" %}</h1>
+        <p class="text-gray-500 mt-2 mb-6 text-sm">{% trans "Sign in with SSOID." %}</p>
 
-    {% if messages %}
-    <div class="w-full mb-4 mt-4">
-        {% for message in messages %}
-        <p class="text-red-500 text-sm text-center">{{ message }}</p>
-        {% endfor %}
+        {% if messages %}
+        <div class="w-full mb-4" role="alert" aria-live="polite">
+            {% for message in messages %}
+            <p class="text-red-600 bg-red-50 p-2.5 rounded-xl text-sm text-center font-semibold">{{ message }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form id="agent-otp-form" class="w-full" method="POST" action="{% url 'agent_otp' %}">
+            {% csrf_token %}
+            <label for="agent-otp-input" class="block text-xs text-gray-500 font-bold uppercase tracking-wider ml-2">{% trans "ENTER OTP" %}</label>
+            <p id="agent-otp-hint" class="text-xs text-gray-400 ml-2 mt-1">{% trans "Use 123456 for test" %}</p>
+            <input
+                id="agent-otp-input"
+                type="text"
+                name="otp"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                pattern="\d{6}"
+                maxlength="6"
+                aria-describedby="agent-otp-hint"
+                placeholder="123456"
+                class="input-grey mt-2 mb-6 text-center tracking-widest font-mono"
+                required
+                autofocus
+            >
+            <button type="submit" class="btn-black mt-2 mb-6">{% trans "Verify OTP" %}</button>
+        </form>
+
+        <a href="{% url 'agent_login' %}" class="text-xs text-gray-500 hover:text-black font-semibold mt-2">
+            &larr; {% trans "Agent Login" %}
+        </a>
     </div>
-    {% endif %}
-
-    <form class="w-full mt-6" method="POST" action="{% url 'agent_otp' %}">
-        {% csrf_token %}
-        <label class="text-xs text-gray-400 font-bold uppercase tracking-wider ml-2">{% trans "ENTER OTP" %}</label>
-        <input type="text" name="otp" class="input-grey mt-2 mb-6" required placeholder="Use 123456">
-        
-        <button type="submit" class="btn-black">{% trans "Verify OTP" %}</button>
-    </form>
 </div>
 {% endblock %}
 

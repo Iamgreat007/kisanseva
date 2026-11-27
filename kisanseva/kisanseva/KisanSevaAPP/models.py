@@ -91,9 +91,15 @@ class GSSCenter(models.Model):
     branch = models.CharField(max_length=255)
     total_stock = models.IntegerField(default=0)
     cumulative_stock = models.IntegerField(default=0)
+    allocated_bags_target = models.IntegerField(default=0)
+    allocated_bags_scanned = models.IntegerField(default=0)
     latitude = models.FloatField(null=True, blank=True)
     longitude = models.FloatField(null=True, blank=True)
     city = models.CharField(max_length=100, default='Hyderabad', null=True, blank=True)
+
+    @property
+    def pending_allocated_bags(self):
+        return max(0, self.allocated_bags_target - self.allocated_bags_scanned)
 
     @property
     def unallocated_stock(self):
@@ -172,13 +178,18 @@ class DistributorAgent(models.Model):
 
 class Slot(models.Model):
     gss_center = models.ForeignKey(GSSCenter, on_delete=models.CASCADE, related_name='slots')
-    date = models.DateField(default=timezone.now)
+    date = models.DateField(default=timezone.now, db_index=True)
     start_time = models.TimeField(null=True, blank=True)
     end_time = models.TimeField(null=True, blank=True)
     max_farmers = models.IntegerField(default=0)
     booked_farmers = models.IntegerField(default=0)
     max_bags = models.IntegerField(default=0)
     available_bags = models.IntegerField(default=0)
+
+    class Meta:
+        indexes = [
+            models.Index(fields=['gss_center', 'date'], name='ks_slot_center_date_idx'),
+        ]
 
     def __str__(self):
         return f"Slot at {self.gss_center.name} on {self.date} {self.start_time}-{self.end_time}"
@@ -230,9 +241,63 @@ class Booking(models.Model):
     held_until = models.DateTimeField(null=True, blank=True)
     late_notice_filed = models.BooleanField(default=False)
     late_notice_approved = models.BooleanField(default=False)
+    agent_verified = models.BooleanField(default=False)
+    bags_scanned = models.IntegerField(default=0)
+
+    class Meta:
+        indexes = [
+            models.Index(fields=['farmer', 'status'], name='ks_booking_farmer_status_idx'),
+            models.Index(fields=['slot', 'status'], name='ks_booking_slot_status_idx'),
+            models.Index(fields=['status', 'held_until'], name='ks_booking_status_held_idx'),
+        ]
 
     def __str__(self):
         return f"Booking {self.reference_id} for {self.farmer.name}"
+
+
+class UreaBag(models.Model):
+    STATUS_CHOICES = (
+        ('DISPATCHED_TO_CENTRAL_HUB', 'Dispatched to a Central Hub'),
+        ('DISPATCHED_TO_CENTER', 'Dispatched to a Distribution Centre'),
+        ('OWNED_BY_CENTER', 'Owned by a Distribution Centre'),
+        ('ACCEPTED_BY_FARMER', 'Accepted by a Farmer'),
+    )
+
+    bag_key = models.CharField(max_length=64, unique=True, db_index=True)
+    status = models.CharField(
+        max_length=40,
+        choices=STATUS_CHOICES,
+        default='DISPATCHED_TO_CENTRAL_HUB'
+    )
+    gss_center = models.ForeignKey(
+        GSSCenter,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='urea_bags'
+    )
+    farmer = models.ForeignKey(
+        Farmer,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='urea_bags'
+    )
+    booking = models.ForeignKey(
+        Booking,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='scanned_urea_bags'
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    dispatched_to_center_at = models.DateTimeField(null=True, blank=True)
+    received_by_center_at = models.DateTimeField(null=True, blank=True)
+    accepted_by_farmer_at = models.DateTimeField(null=True, blank=True)
+
+    def __str__(self):
+        return f"UreaBag {self.bag_key} ({self.get_status_display()})"
 
 class BlacklistedDevice(models.Model):
     ip_address = models.GenericIPAddressField()

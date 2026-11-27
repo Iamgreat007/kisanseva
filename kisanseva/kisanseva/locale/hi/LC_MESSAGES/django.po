@@ -1,601 +1,1085 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# KisanSeva Hindi Translation Catalog
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: KisanSeva 2.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-08 15:21+0530\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2026-10-30 08:30+0530\n"
+"PO-Revision-Date: 2026-10-30 08:30+0530\n"
+"Last-Translator: KisanSeva Localization\n"
+"Language-Team: Hindi <hi@li.org>\n"
+"Language: hi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: .\KisanSevaAPP\templates\agent\create_slot.html:11
-#: .\KisanSevaAPP\templates\agent\create_slot.html:47
-msgid "Create Slot"
-msgstr "स्लॉट बनाएँ"
+msgid "Accept Bag"
+msgstr "बैग स्वीकार करें"
 
-#: .\KisanSevaAPP\templates\agent\create_slot.html:26
-#: .\KisanSevaAPP\templates\agent\verify.html:79
-#: .\KisanSevaAPP\templates\erp\farmer_detail.html:86
-#: .\KisanSevaAPP\templates\fasalsetu\success.html:26
-msgid "Date"
-msgstr "तारीख"
+msgid "Accept Baggage Allocation"
+msgstr "बैग आवंटन स्वीकार करें"
 
-#: .\KisanSevaAPP\templates\agent\create_slot.html:31
-msgid "Start Time"
-msgstr "समय शुरू"
+msgid "Accept New Baggage Allocation (Scan QR)"
+msgstr "नया बैग आवंटन स्वीकार करें (क्यूआर स्कैन)"
 
-#: .\KisanSevaAPP\templates\agent\create_slot.html:35
-msgid "End Time"
-msgstr "अंत समय"
+msgid "Accepted by a Farmer"
+msgstr "किसान द्वारा स्वीकार किया गया"
 
-#: .\KisanSevaAPP\templates\agent\create_slot.html:40
-msgid "Max Farmers Allowed"
-msgstr "स्वीकृत अधिकतम किसान"
-
-#: .\KisanSevaAPP\templates\agent\create_slot.html:44
-#: .\KisanSevaAPP\templates\erp\allocate.html:41
-msgid "Bags to Allocate"
-msgstr "आवंटित करने के लिए बैग"
-
-#: .\KisanSevaAPP\templates\agent\create_slot.html:48
-#: .\KisanSevaAPP\templates\fasalsetu\confirm_booking.html:57
-msgid "Cancel"
-msgstr "रद्द करना"
-
-#: .\KisanSevaAPP\templates\agent\dashboard.html:10
-msgid "Agent Dashboard"
-msgstr "एजेंट डैशबोर्ड"
-
-#: .\KisanSevaAPP\templates\agent\dashboard.html:15
-#: .\KisanSevaAPP\templates\agent\verify.html:77
-msgid "Center:"
-msgstr "केंद्र:"
-
-#: .\KisanSevaAPP\templates\agent\dashboard.html:18
-msgid "Total Physical Stock"
-msgstr "कुल भौतिक स्टॉक"
-
-#: .\KisanSevaAPP\templates\agent\dashboard.html:22
-msgid "Avail. to Allocate"
-msgstr "आवंटित करने के लिए उपलब्ध"
-
-#: .\KisanSevaAPP\templates\agent\dashboard.html:28
-msgid "Total Center Revenue"
-msgstr "कुल केंद्र राजस्व"
-
-#: .\KisanSevaAPP\templates\agent\dashboard.html:33
-msgid "Create New Slot"
-msgstr "नया स्लॉट बनाएँ"
-
-#: .\KisanSevaAPP\templates\agent\dashboard.html:34
-msgid "Verify QR"
-msgstr "क्यूआर सत्यापित करें"
-
-#: .\KisanSevaAPP\templates\agent\dashboard.html:34
-#: .\KisanSevaAPP\templates\agent\verify.html:21
-#: .\KisanSevaAPP\templates\fasalsetu\success.html:17
-msgid "Reference ID"
-msgstr "संदर्भ आईडी"
-
-#: .\KisanSevaAPP\templates\agent\dashboard.html:37
-msgid "Upcoming Slots"
-msgstr "आगामी स्लॉट"
-
-#: .\KisanSevaAPP\templates\agent\dashboard.html:43
-#: .\KisanSevaAPP\templates\agent\dashboard.html:64
-#: .\KisanSevaAPP\templates\erp\slots_data.html:50
-msgid "Farmers:"
-msgstr "किसान:"
-
-#: .\KisanSevaAPP\templates\agent\dashboard.html:43
-#: .\KisanSevaAPP\templates\agent\dashboard.html:64
-#: .\KisanSevaAPP\templates\erp\slots_data.html:50
-msgid "collected /"
-msgstr "एकत्रित /"
-
-#: .\KisanSevaAPP\templates\agent\dashboard.html:43
-#: .\KisanSevaAPP\templates\agent\dashboard.html:64
-#: .\KisanSevaAPP\templates\erp\center_detail.html:102
-#: .\KisanSevaAPP\templates\erp\center_detail.html:108
-#: .\KisanSevaAPP\templates\erp\center_detail.html:110
-#: .\KisanSevaAPP\templates\erp\slots_data.html:50
-#: .\KisanSevaAPP\templates\erp\slots_data.html:100
-#: .\KisanSevaAPP\templates\erp\slots_data.html:106
-#: .\KisanSevaAPP\templates\erp\slots_data.html:108
-msgid "booked"
-msgstr "बुक किया हुआ"
-
-#: .\KisanSevaAPP\templates\agent\dashboard.html:46
-#: .\KisanSevaAPP\templates\agent\dashboard.html:67
-#: .\KisanSevaAPP\templates\agent\dashboard.html:158
-#: .\KisanSevaAPP\templates\erp\slots_data.html:52
-#, fuzzy
-#| msgid "Bags Booked:"
-msgid "bags unbooked"
-msgstr "बैग बुक किए गए:"
-
-#: .\KisanSevaAPP\templates\agent\dashboard.html:49
-#: .\KisanSevaAPP\templates\agent\dashboard.html:70
-#: .\KisanSevaAPP\templates\erp\slots_data.html:55
-msgid "bags distributed"
-msgstr "वितरित बैग"
-
-#: .\KisanSevaAPP\templates\agent\dashboard.html:58
-msgid "Historical Slots"
-msgstr "ऐतिहासिक स्लॉट"
-
-#: .\KisanSevaAPP\templates\agent\dashboard.html:79
-msgid "Pending Late Notices"
-msgstr "लंबित विलंब सूचनाएं"
-
-#: .\KisanSevaAPP\templates\agent\dashboard.html:83
-#: .\KisanSevaAPP\templates\agent\dashboard.html:111
-#: .\KisanSevaAPP\templates\agent\verify.html:78
-#, fuzzy
-#| msgid "Farmer"
-msgid "Farmer:"
-msgstr "किसान"
-
-#: .\KisanSevaAPP\templates\agent\dashboard.html:84
-msgid "Bags Booked:"
-msgstr "बैग बुक किए गए:"
-
-#: .\KisanSevaAPP\templates\agent\dashboard.html:91
-msgid "Approve"
-msgstr "मंजूर करें"
-
-#: .\KisanSevaAPP\templates\agent\dashboard.html:96
-msgid "Reject"
-msgstr "अस्वीकार करें"
-
-#: .\KisanSevaAPP\templates\agent\dashboard.html:105
-msgid "All Bookings"
-msgstr "सभी बुकिंग"
-
-#: .\KisanSevaAPP\templates\agent\login.html:17
-#: .\KisanSevaAPP\templates\agent\otp.html:12
-msgid "Agent"
-msgstr "एजेंट"
-
-#: .\KisanSevaAPP\templates\agent\login.html:18
-#: .\KisanSevaAPP\templates\fasalsetu\login.html:19
-#: .\KisanSevaAPP\templates\fasalsetu\otp.html:15
-msgid "Login"
-msgstr "लॉगिन"
-
-#: .\KisanSevaAPP\templates\agent\login.html:19
-msgid "Sign in with SSOID."
-msgstr "SSOID के साथ साइन इन करें।"
-
-#: .\KisanSevaAPP\templates\agent\login.html:31
-msgid "SSOID"
-msgstr "SSOID"
-
-#: .\KisanSevaAPP\templates\agent\login.html:39
-msgid "Log in"
-msgstr "लॉग इन"
-
-#: .\KisanSevaAPP\templates\agent\otp.html:13
-msgid "OTP"
-msgstr "ओटीपी"
-
-#: .\KisanSevaAPP\templates\agent\otp.html:25
-#: .\KisanSevaAPP\templates\fasalsetu\otp.html:28
-msgid "ENTER OTP"
-msgstr "ओटीपी दर्ज करें"
-
-#: .\KisanSevaAPP\templates\agent\otp.html:28
-#: .\KisanSevaAPP\templates\fasalsetu\otp.html:31
-msgid "Verify OTP"
-msgstr "ओटीपी सत्यापित करें"
-
-#: .\KisanSevaAPP\templates\agent\verify.html:80
-#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:54
-msgid "Bags:"
-msgstr "बैग:"
-
-#: .\KisanSevaAPP\templates\base.html:187
-msgid "Sync Data"
-msgstr "डेटा सिंक करें"
-
-#: .\KisanSevaAPP\templates\base.html:191
-#: .\KisanSevaAPP\templates\base.html:193
-msgid "Logout"
-msgstr "लॉग आउट"
-
-#: .\KisanSevaAPP\templates\fasalsetu\booking.html:19
-msgid "Urea Slot"
-msgstr "यूरिया स्लॉट"
-
-#: .\KisanSevaAPP\templates\fasalsetu\booking.html:20
-#: .\KisanSevaAPP\templates\fasalsetu\confirm_booking.html:20
-msgid "Booking"
-msgstr "बुकिंग"
-
-#: .\KisanSevaAPP\templates\fasalsetu\booking.html:25
-msgid "Select Distribution centre closest to you"
-msgstr "अपने निकटतम वितरण केंद्र का चयन करें"
-
-#: .\KisanSevaAPP\templates\fasalsetu\booking.html:41
-#, fuzzy
-#| msgid "Select Distribution centre closest to you"
-msgid "Step 1: Select a Distribution Center"
-msgstr "अपने निकटतम वितरण केंद्र का चयन करें"
-
-#: .\KisanSevaAPP\templates\fasalsetu\booking.html:49
-msgid "Step 2: Select a Slot"
-msgstr "चरण 2: एक स्लॉट चुनें"
-
-#: .\KisanSevaAPP\templates\fasalsetu\booking.html:50
-msgid "Change Center"
-msgstr "केंद्र बदलें"
-
-#: .\KisanSevaAPP\templates\fasalsetu\booking.html:59
-msgid "Number of Bags to Book:"
-msgstr "बुक करने के लिए बैग की संख्या:"
-
-#: .\KisanSevaAPP\templates\fasalsetu\booking.html:60
-#, python-format
-msgid ""
-"You are eligible for %(allocated)s bags. You have %(remaining)s remaining."
-msgstr "आप %(allocated)s बैग के लिए पात्र हैं। आपके पास %(remaining)s शेष हैं।"
-
-#: .\KisanSevaAPP\templates\fasalsetu\booking.html:65
-msgid "Payment Method:"
-msgstr "भुगतान विधि:"
-
-#: .\KisanSevaAPP\templates\fasalsetu\booking.html:67
-msgid "Pay Online"
-msgstr "ऑनलाइन भुगतान करें"
-
-#: .\KisanSevaAPP\templates\fasalsetu\booking.html:68
-msgid "Cash on Delivery"
-msgstr "कैश ऑन डिलीवरी"
-
-#: .\KisanSevaAPP\templates\fasalsetu\booking.html:73
-#: .\KisanSevaAPP\templates\fasalsetu\login.html:43
-msgid "NEXT"
-msgstr "अगला"
-
-#: .\KisanSevaAPP\templates\fasalsetu\booking.html:94
-msgid "No centers available."
-msgstr "कोई केंद्र उपलब्ध नहीं है।"
-
-#: .\KisanSevaAPP\templates\fasalsetu\booking.html:102
-msgid "Unknown distance"
-msgstr "अज्ञात दूरी"
-
-#: .\KisanSevaAPP\templates\fasalsetu\booking.html:135
-msgid "No slots available for this center."
-msgstr "इस केंद्र के लिए कोई स्लॉट उपलब्ध नहीं है।"
-
-#: .\KisanSevaAPP\templates\fasalsetu\booking.html:151
-msgid "Stock:"
-msgstr "भंडार:"
-
-#: .\KisanSevaAPP\templates\fasalsetu\booking.html:175
-msgid ""
-"Please select a distribution center and an available slot before proceeding."
-msgstr "कृपया आगे बढ़ने से पहले एक वितरण केंद्र और एक उपलब्ध स्लॉट चुनें।"
-
-#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:19
-msgid "My Bookings"
-msgstr "मेरी बुकिंग"
-
-#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:20
-msgid "Back to Dashboard"
-msgstr "डैशबोर्ड पर वापस जाएँ"
-
-#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:43
-msgid "BOOKED"
-msgstr "बुक किया"
-
-#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:45
-msgid "COLLECTED"
-msgstr "एकत्र किया हुआ"
-
-#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:47
-msgid "CANCELLED"
-msgstr "रद्द किया गया"
-
-#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:49
-msgid "NO SHOW"
-msgstr "कोई शो नहीं"
-
-#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:54
-msgid "Ref:"
-msgstr "संदर्भ:"
-
-#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:57
-msgid "Are you sure you want to cancel this booking?"
-msgstr "क्या आप वाकई यह बुकिंग रद्द करना चाहते हैं?"
-
-#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:59
-#, fuzzy
-#| msgid "Booking"
-msgid "Cancel Booking"
-msgstr "बुकिंग"
-
-#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:66
-msgid "File Late Notice"
-msgstr "देर से सूचना दाखिल करें"
-
-#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:67
-msgid "If delayed by distributor, file this to avoid 24hr ban."
-msgstr ""
-"यदि वितरक द्वारा देरी की जाती है, तो 24 घंटे के प्रतिबंध से बचने के लिए इसे दर्ज करें।"
-
-#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:72
-msgid "Late notice pending agent approval."
-msgstr "देर से नोटिस लंबित एजेंट अनुमोदन."
-
-#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:74
-msgid "Late notice approved by agent."
-msgstr "एजेंट द्वारा अनुमोदित देर से नोटिस."
-
-#: .\KisanSevaAPP\templates\fasalsetu\bookings.html:78
-msgid "You have no bookings."
-msgstr "आपके पास कोई बुकिंग नहीं है."
-
-#: .\KisanSevaAPP\templates\fasalsetu\confirm_booking.html:19
-msgid "Confirm"
-msgstr "पुष्टि करना"
-
-#: .\KisanSevaAPP\templates\fasalsetu\confirm_booking.html:25
-msgid "Your bags are reserved!"
-msgstr "आपके बैग आरक्षित हैं!"
-
-#: .\KisanSevaAPP\templates\fasalsetu\confirm_booking.html:30
-msgid "Complete your booking within"
-msgstr "अपनी बुकिंग अन्दर पूरी करें"
-
-#: .\KisanSevaAPP\templates\fasalsetu\confirm_booking.html:32
-msgid "If time expires, your reserved bags will be released."
-msgstr "यदि समय समाप्त हो जाता है, तो आपके आरक्षित बैग जारी कर दिए जाएंगे।"
-
-#: .\KisanSevaAPP\templates\fasalsetu\confirm_booking.html:36
-#, fuzzy
-#| msgid "Booking"
-msgid "Booking Details"
-msgstr "बुकिंग"
-
-#: .\KisanSevaAPP\templates\fasalsetu\confirm_booking.html:41
-msgid "Date & Time"
-msgstr "दिनांक समय"
-
-#: .\KisanSevaAPP\templates\fasalsetu\confirm_booking.html:45
-msgid "Bags"
-msgstr "थैलियों"
-
-#: .\KisanSevaAPP\templates\fasalsetu\confirm_booking.html:49
-#, fuzzy
-#| msgid "Payment Method:"
-msgid "Payment"
-msgstr "भुगतान विधि:"
-
-#: .\KisanSevaAPP\templates\fasalsetu\confirm_booking.html:60
-msgid "CONFIRM"
-msgstr "पुष्टि करना"
-
-#: .\KisanSevaAPP\templates\fasalsetu\confirm_booking.html:79
-msgid "Time expired! Your reserved bags have been released."
-msgstr "समय बीत गया! आपके आरक्षित बैग जारी कर दिए गए हैं."
-
-#: .\KisanSevaAPP\templates\fasalsetu\dashboard.html:19
-msgid "Welcome Back!"
-msgstr "वापसी पर स्वागत है!"
-
-#: .\KisanSevaAPP\templates\fasalsetu\dashboard.html:35
-msgid "Current Season:"
-msgstr "वर्तमान मौसम:"
-
-#: .\KisanSevaAPP\templates\fasalsetu\dashboard.html:48
 msgid "Account Penalized"
 msgstr "खाता दंडित किया गया"
 
-#: .\KisanSevaAPP\templates\fasalsetu\dashboard.html:49
-msgid "You missed a previous slot. You are forbidden from booking slots until"
-msgstr "आप पिछला स्लॉट चूक गए. आपको तब तक स्लॉट बुक करने से मना किया जाता है"
+msgid "Action"
+msgstr "कार्रवाई"
 
-#: .\KisanSevaAPP\templates\fasalsetu\dashboard.html:56
-msgid "View Today's Booking"
-msgstr "आज की बुकिंग देखें"
+msgid "Actions"
+msgstr "कार्रवाइयाँ"
 
-#: .\KisanSevaAPP\templates\fasalsetu\dashboard.html:63
-msgid "Book a Slot for Urea"
-msgstr "यूरिया के लिए स्लॉट बुक करें"
+msgid "Active (Today)"
+msgstr "सक्रिय (आज)"
 
-#: .\KisanSevaAPP\templates\fasalsetu\dashboard.html:71
-msgid "View Farm details"
-msgstr "खेत का विवरण देखें"
+msgid "Admin Seva (ERP Portal)"
+msgstr "एडमिन सेवा (ईआरपी पोर्टल)"
 
-#: .\KisanSevaAPP\templates\fasalsetu\dashboard.html:78
-msgid "View My Bookings"
-msgstr "मेरी बुकिंग देखें"
+msgid "Agent"
+msgstr "एजेंट"
 
-#: .\KisanSevaAPP\templates\fasalsetu\login.html:18
-#: .\KisanSevaAPP\templates\fasalsetu\otp.html:14
-msgid "Farmer"
-msgstr "किसान"
+msgid "Agent Dashboard"
+msgstr "एजेंट डैशबोर्ड"
 
-#: .\KisanSevaAPP\templates\fasalsetu\login.html:20
-#: .\KisanSevaAPP\templates\fasalsetu\otp.html:16
-msgid "Sign in to continue."
-msgstr "जारी रखने के लिए साइन इन करें।"
+msgid "Agent Login"
+msgstr "एजेंट लॉगिन"
 
-#: .\KisanSevaAPP\templates\fasalsetu\login.html:32
-msgid "KISAN ID/MOBILE NUMBER"
-msgstr "किसान आईडी/मोबाइल नंबर"
+msgid "Agent authentication required."
+msgstr "एजेंट प्रमाणीकरण आवश्यक है।"
 
-#: .\KisanSevaAPP\templates\fasalsetu\login.html:37
-msgid ""
-"I consent to share my AgriStack data with UreaSeva to access agricultural "
-"services. Read Privacy Policy."
-msgstr "मैं कृषि सेवाओं तक पहुँचने के लिए यूरियासेवा के साथ अपने एग्रीस्टैक डेटा को साझा करने की सहमति देता हूँ। गोपनीयता नीति पढ़ें।"
+msgid "All"
+msgstr "सभी"
 
-#: .\KisanSevaAPP\templates\fasalsetu\login.html:46
-msgid "Use Aadhar?"
-msgstr "आधार का उपयोग करें?"
+msgid "All Bookings"
+msgstr "सभी बुकिंग"
 
-#: .\KisanSevaAPP\templates\fasalsetu\otp.html:34
-msgid "Use KISAN ID?"
-msgstr "किसान आईडी का उपयोग करें?"
+msgid "All Centers"
+msgstr "सभी केंद्र"
 
-#: .\KisanSevaAPP\templates\landing.html:17
-msgid "Choose Portal"
-msgstr "पोर्टल चुनें"
+msgid "All allocated bags from the ERP Admin portal have been scanned and added to physical stock."
+msgstr "ईआरपी एडमिन पोर्टल से आवंटित सभी बैग स्कैन कर भौतिक स्टॉक में जोड़ दिए गए हैं।"
 
-#: .\KisanSevaAPP\templates\landing.html:21
-msgid "Fasal Setu (Farmer)"
-msgstr "फसल सेतु (किसान)"
+msgid "Allocate Stock"
+msgstr "स्टॉक आवंटित करें"
 
-#: .\KisanSevaAPP\templates\landing.html:24
-msgid "Distribution Seva (Agent)"
-msgstr "वितरण सेवा (एजेंट)"
+msgid "Allocate Stock - ERP Dashboard"
+msgstr "स्टॉक आवंटित करें - ईआरपी डैशबोर्ड"
 
-#: .\KisanSevaAPP\templates\language_select.html:10
-#, fuzzy
-#| msgid "Welcome Back!"
-msgid "Welcome"
-msgstr "वापसी पर स्वागत है!"
+msgid "Allocate Stock to Distribution Centres"
+msgstr "वितरण केंद्रों को स्टॉक आवंटित करें"
 
-#: .\KisanSevaAPP\templates\language_select.html:16
+msgid "Allocated Stock Scanned (No. Scanned / No. Allocated)"
+msgstr "स्कैन किया गया आवंटित स्टॉक (स्कैन / आवंटित)"
+
+msgid "Allocated bags:"
+msgstr "आवंटित बैग:"
+
+msgid "Allocating stock authorizes the selected Distribution Centre Agent(s) to scan and accept up to the allocated number of Urea Bag QR codes into physical stock."
+msgstr "स्टॉक आवंटित करने से चयनित वितरण केंद्र एजेंटों को आवंटित संख्या तक यूरिया बैग क्यूआर कोड स्कैन कर भौतिक स्टॉक में स्वीकार करने की अनुमति मिलती है।"
+
+msgid "Any Distribution Centre (In Transit)"
+msgstr "कोई भी वितरण केंद्र (पारगमन में)"
+
+msgid "App 1 • Input Distribution"
+msgstr "ऐप 1 • उर्वरक वितरण"
+
+msgid "App 2 • MSP Crop Procurement"
+msgstr "ऐप 2 • एमएसपी फसल खरीद"
+
+msgid "Approve"
+msgstr "स्वीकृत करें"
+
+msgid "Are you sure you want to cancel this booking?"
+msgstr "क्या आप वाकई यह बुकिंग रद्द करना चाहते हैं?"
+
+msgid "Arrival Verified"
+msgstr "आगमन सत्यापित"
+
+msgid "Authenticate & Generate New Urea Bag QR"
+msgstr "प्रमाणित करें और नया यूरिया बैग क्यूआर जनरेट करें"
+
+msgid "Authenticate to Mint Urea Bag"
+msgstr "यूरिया बैग जनरेट करने के लिए प्रमाणित करें"
+
+msgid "Authenticated • Central Database Mint"
+msgstr "प्रमाणित • केंद्रीय डेटाबेस टोकन जनरेशन"
+
+msgid "Authentication failed. Invalid password."
+msgstr "प्रमाणीकरण विफल। अमान्य पासवर्ड।"
+
+msgid "Authentication required as a registered farmer."
+msgstr "पंजीकृत किसान के रूप में प्रमाणीकरण आवश्यक है।"
+
+msgid "Authorization Password"
+msgstr "प्राधिकरण पासवर्ड"
+
+msgid "Authorized Agents"
+msgstr "अधिकृत एजेंट"
+
+msgid "Avail. to Allocate"
+msgstr "आवंटन हेतु उपलब्ध"
+
+msgid "BOOKED"
+msgstr "बुक किया गया"
+
+msgid "Back to Center"
+msgstr "केंद्र पर वापस जाएँ"
+
+msgid "Back to Dashboard"
+msgstr "डैशबोर्ड पर वापस जाएँ"
+
+msgid "Back to Farmers List"
+msgstr "किसानों की सूची पर वापस जाएँ"
+
 msgid "Back to Portal Selection"
 msgstr "पोर्टल चयन पर वापस जाएँ"
 
-#: .\KisanSevaAPP\views.py:42 .\KisanSevaAPP\views.py:378
-msgid "Please complete the CAPTCHA."
-msgstr "कृपया कैप्चा पूरा करें।"
+msgid "Back to Slot Details"
+msgstr "स्लॉट विवरण पर वापस जाएँ"
 
-#: .\KisanSevaAPP\views.py:55 .\KisanSevaAPP\views.py:391
-msgid "CAPTCHA verification failed. Please try again."
-msgstr "कैप्चा सत्यापन विफल। कृपया पुनः प्रयास करें।"
+msgid "Bag Key (QR Token)"
+msgstr "बैग कुंजी (क्यूआर टोकन)"
 
-#: .\KisanSevaAPP\views.py:64
-msgid "Farmer ID not found in database."
-msgstr "डेटाबेस में किसान आईडी नहीं मिली।"
+msgid "Bag {key} dispatched to Distribution Centre."
+msgstr "बैग {key} वितरण केंद्र को भेजा गया।"
 
-#: .\KisanSevaAPP\views.py:96
-msgid "Invalid OTP. Use 123456"
-msgstr "अमान्य ओटीपी। 123456 का प्रयोग करें"
+msgid "Bag {key} is already in status: {status}."
+msgstr "बैग {key} पहले से ही इस स्थिति में है: {status}।"
 
-#: .\KisanSevaAPP\views.py:183
-msgid "You missed a previous slot. You are forbidden from booking slots until "
-msgstr "आप पिछला स्लॉट चूक गए. आपको तब तक स्लॉट बुक करने से मना किया जाता है"
+msgid "Baggage Allocation Complete!"
+msgstr "बैग आवंटन पूर्ण हुआ!"
 
-#: .\KisanSevaAPP\views.py:193
-#, python-brace-format
-msgid "You can only book up to {farmer.remaining_allocation} more bags."
-msgstr "आप केवल {farmer.remaining_allocation} तक अधिक बैग बुक कर सकते हैं।"
+msgid "Bags"
+msgstr "बैग"
 
-#: .\KisanSevaAPP\views.py:198
-msgid "Selected slot does not have enough bags available."
-msgstr "चयनित स्लॉट में पर्याप्त बैग उपलब्ध नहीं हैं।"
+msgid "Bags Accepted (No. Scanned / No. Booked)"
+msgstr "स्वीकृत बैग (स्कैन संख्या / बुक संख्या)"
 
-#: .\KisanSevaAPP\views.py:346
-msgid "Booking cancelled successfully."
-msgstr "बुकिंग सफलतापूर्वक रद्द कर दी गई."
+msgid "Bags Booked"
+msgstr "बुक किए गए बैग"
 
-#: .\KisanSevaAPP\views.py:348
-msgid "Cannot cancel booking within 1 hour of slot start time."
-msgstr "स्लॉट शुरू होने के 1 घंटे के भीतर बुकिंग रद्द नहीं की जा सकती।"
+msgid "Bags Booked:"
+msgstr "बुक किए गए बैग:"
 
-#: .\KisanSevaAPP\views.py:361
-msgid "Late notice filed successfully. Waiting for agent approval."
-msgstr "देर से नोटिस सफलतापूर्वक दाखिल किया गया. एजेंट की मंजूरी का इंतजार है."
+msgid "Bags Collected!"
+msgstr "बैग प्राप्त किए गए!"
 
-#: .\KisanSevaAPP\views.py:400
-msgid "SSOID not found."
-msgstr "SSOID नहीं मिला।"
+msgid "Bags can only be scanned and accepted up to the amount of stock allocated to this Distribution Centre via the ERP Admin Portal."
+msgstr "इस वितरण केंद्र को ईआरपी एडमिन पोर्टल के माध्यम से आवंटित स्टॉक की मात्रा तक ही बैग स्कैन और स्वीकार किए जा सकते हैं।"
 
-#: .\KisanSevaAPP\views.py:429
-msgid "Invalid OTP."
-msgstr "अमान्य ओटीपी।"
+msgid "Bags to Allocate"
+msgstr "आवंटित करने के लिए बैग"
 
-#: .\KisanSevaAPP\views.py:500
-#, fuzzy
-#| msgid "Slot start time must be at least 12 hours from now."
-msgid "Slot end time must be after the start time."
-msgstr "स्लॉट शुरू होने का समय कम से कम 12 घंटे होना चाहिए।"
-
-#: .\KisanSevaAPP\views.py:504
-msgid "Invalid date or time format."
-msgstr "अमान्य तिथि या समय प्रारूप।"
-
-#: .\KisanSevaAPP\views.py:511
-msgid "Slots can only be created for today or tomorrow."
-msgstr "स्लॉट केवल आज या कल के लिए बनाए जा सकते हैं।"
-
-#: .\KisanSevaAPP\views.py:516
-msgid "Cannot create a slot in the past."
-msgstr "अतीत में स्लॉट नहीं बना सकते।"
-
-#: .\KisanSevaAPP\views.py:520
-msgid "Slot start time must be at least 12 hours from now."
-msgstr "स्लॉट शुरू होने का समय कम से कम 12 घंटे होना चाहिए।"
-
-#: .\KisanSevaAPP\views.py:524
-msgid "Max Farmers Allowed must be greater than 0."
-msgstr "किसानों की संख्या 0 से अधिक होनी चाहिए।"
-
-#: .\KisanSevaAPP\views.py:528
 msgid "Bags to Allocate must be greater than 0."
-msgstr "बैग 0 से अधिक होने चाहिए।"
+msgstr "आवंटित करने के लिए बैग 0 से अधिक होने चाहिए।"
 
-#: .\KisanSevaAPP\views.py:532
-msgid ""
-"Cannot allocate {max_bags} bags. Only {agent.gss_center.unallocated_stock} "
-"bags available for allocation."
-msgstr "{max_bags} बैग आवंटित नहीं किए जा सकते। आवंटन के लिए केवल {agent.gss_center.unallocated_stock} बैग उपलब्ध हैं।"
+msgid "Bigha"
+msgstr "बीघा"
 
-#: .\KisanSevaAPP\views.py:558
+msgid "Book a Slot for Urea"
+msgstr "यूरिया के लिए स्लॉट बुक करें"
+
+msgid "Book slots & scan allocated Urea Bag QR codes"
+msgstr "स्लॉट बुक करें और आवंटित यूरिया बैग क्यूआर कोड स्कैन करें"
+
+msgid "Booking"
+msgstr "बुकिंग"
+
+msgid "Booking Confirmed!"
+msgstr "बुकिंग की पुष्टि हो गई!"
+
+msgid "Booking Details"
+msgstr "बुकिंग विवरण"
+
+msgid "Booking cancelled successfully."
+msgstr "बुकिंग सफलतापूर्वक रद्द कर दी गई।"
+
+msgid "Booking has not yet been verified by the Distribution Centre Agent."
+msgstr "वितरण केंद्र एजेंट द्वारा बुकिंग का अभी तक सत्यापन नहीं किया गया है।"
+
+msgid "Booking is in {status} state and does not have pending allocation."
+msgstr "बुकिंग {status} स्थिति में है और इसका कोई लंबित आवंटन नहीं है।"
+
+msgid "Booking not found for this farmer."
+msgstr "इस किसान के लिए बुकिंग नहीं मिली।"
+
 msgid "Booking not found."
 msgstr "बुकिंग नहीं मिली।"
 
-#: .\KisanSevaAPP\views.py:560
-msgid ""
-"WARNING: This booking belongs to {booking.slot.gss_center.name}. You cannot "
-"distribute it from {agent.gss_center.name}."
-msgstr "चेतावनी: यह बुकिंग {booking.slot.gss_center.name} की है। आप इसे {agent.gss_center.name} से वितरित नहीं कर सकते।"
+msgid "Booking reference and Urea Bag QR key are required."
+msgstr "बुकिंग संदर्भ और यूरिया बैग क्यूआर कुंजी आवश्यक हैं।"
 
-#: .\KisanSevaAPP\views.py:567
-msgid "Farmer cannot collect bags before their allocated slot time."
-msgstr "किसान अपने आवंटित स्लॉट समय से पहले बैग जमा नहीं कर सकते।"
+msgid "Booking {ref} is verified ({scanned}/{booked} bags scanned by farmer)."
+msgstr "बुकिंग {ref} सत्यापित है (किसान द्वारा {scanned}/{booked} बैग स्कैन किए गए)।"
 
-#: .\KisanSevaAPP\views.py:576
-#, python-brace-format
-msgid ""
-"Successfully distributed {booking.bags_booked} bags. Physical stock updated."
-msgstr "सफलतापूर्वक {booking.bags_booked} बैग वितरित किए गए। भौतिक स्टॉक अपडेट किया गया।"
+msgid "Booking {ref} verified! Farmer can now scan their {bags} allocated Urea Bag QR code(s)."
+msgstr "बुकिंग {ref} सत्यापित! किसान अब अपने {bags} आवंटित यूरिया बैग क्यूआर कोड स्कैन कर सकते हैं।"
 
-#: .\KisanSevaAPP\views.py:590
-msgid "Late notice approved."
-msgstr "देर से नोटिस स्वीकृत."
+msgid "Booking:"
+msgstr "बुकिंग:"
 
-#: .\KisanSevaAPP\views.py:594
-msgid "Late notice rejected. Penalty will apply if uncollected."
-msgstr "देर से दिया गया नोटिस खारिज कर दिया गया. वसूली न होने पर जुर्माना लगेगा।"
+msgid "Branch"
+msgstr "शाखा"
 
-#: .\kisanseva\settings.py:136
+msgid "CANCELLED"
+msgstr "रद्द किया गया"
+
+msgid "CAPTCHA verification failed. Please try again."
+msgstr "कैप्चा सत्यापन विफल। कृपया पुनः प्रयास करें।"
+
+msgid "COLLECTED"
+msgstr "प्राप्त किया गया"
+
+msgid "CONFIRM"
+msgstr "पुष्टि करें"
+
+msgid "Cancel"
+msgstr "रद्द करें"
+
+msgid "Cancel Booking"
+msgstr "बुकिंग रद्द करें"
+
+msgid "Cannot allocate {max_bags} bags. Only {unallocated} bags available for allocation."
+msgstr "{max_bags} बैग आवंटित नहीं किए जा सकते। आवंटन के लिए केवल {unallocated} बैग उपलब्ध हैं।"
+
+msgid "Cannot cancel booking within 1 hour of slot start time."
+msgstr "स्लॉट शुरू होने के 1 घंटे के भीतर बुकिंग रद्द नहीं की जा सकती।"
+
+msgid "Cannot create a slot in the past."
+msgstr "अतीत में स्लॉट नहीं बनाया जा सकता।"
+
+msgid "Cash on Delivery"
+msgstr "कैश ऑन डिलीवरी"
+
+msgid "Center"
+msgstr "केंद्र"
+
+msgid "Center Physical Stock:"
+msgstr "केंद्र भौतिक स्टॉक:"
+
+msgid "Center stock or slot bookings updated."
+msgstr "केंद्र स्टॉक या स्लॉट बुकिंग अपडेट हो गई है।"
+
+msgid "Center stocks updated."
+msgstr "केंद्र स्टॉक अपडेट हो गया है।"
+
+msgid "Center:"
+msgstr "केंद्र:"
+
+msgid "Central Urea Bag Token Service"
+msgstr "केंद्रीय यूरिया बैग टोकन सेवा"
+
+msgid "Central stock & QR minting"
+msgstr "केंद्रीय स्टॉक एवं क्यूआर टोकन जनरेशन"
+
+msgid "Centralized agricultural produce procurement with Janaadhaar household quota protection, dual-capacity PACS slots, weighbridge verification, and Direct Benefit Transfer (DBT)."
+msgstr "जनआधार परिवार कोटा सुरक्षा, PACS स्लॉट प्रबंधन, धर्मकांटा तौल सत्यापन और प्रत्यक्ष लाभ अंतरण (DBT) के साथ केंद्रीकृत कृषि उपज खरीद प्रणाली।"
+
+msgid "Change Center"
+msgstr "केंद्र बदलें"
+
+msgid "Check Individual Urea Bag Status"
+msgstr "व्यक्तिगत यूरिया बैग की स्थिति जांचें"
+
+msgid "Check Status"
+msgstr "स्थिति जांचें"
+
+msgid "Choose Portal"
+msgstr "पोर्टल चुनें"
+
+msgid "Choose how you would like to pay at the center"
+msgstr "चुनें कि आप केंद्र पर भुगतान कैसे करना चाहेंगे"
+
+msgid "Click any bag key to inspect its QR code and live lifecycle status."
+msgstr "किसी भी बैग कुंजी पर क्लिक करके उसका क्यूआर कोड और वर्तमान स्थिति देखें।"
+
+msgid "Complete Distribution Manually (Override)"
+msgstr "वितरण मैन्युअल रूप से पूर्ण करें (ओवरराइड)"
+
+msgid "Complete your booking within"
+msgstr "अपनी बुकिंग इस समय के भीतर पूरी करें"
+
+msgid "Confirm"
+msgstr "पुष्टि करें"
+
+msgid "Confirm Allocation"
+msgstr "आवंटन की पुष्टि करें"
+
+msgid "Copy Key"
+msgstr "कुंजी कॉपी करें"
+
+msgid "Could not decode QR code from image:"
+msgstr "छवि से क्यूआर कोड डिकोड नहीं हो सका:"
+
+msgid "Could not read QR code from image:"
+msgstr "छवि से क्यूआर कोड पढ़ा नहीं जा सका:"
+
+msgid "Could not scan Urea Bag."
+msgstr "यूरिया बैग स्कैन नहीं हो सका।"
+
+msgid "Create New Slot"
+msgstr "नया स्लॉट बनाएँ"
+
+msgid "Create Slot"
+msgstr "स्लॉट बनाएँ"
+
+msgid "Current Allocation Batch Fully Scanned!"
+msgstr "वर्तमान आवंटन बैच पूरी तरह से स्कैन हो गया!"
+
+msgid "Current Season:"
+msgstr "वर्तमान सीजन:"
+
+msgid "Current Status"
+msgstr "वर्तमान स्थिति"
+
+msgid "Dashboard"
+msgstr "डैशबोर्ड"
+
+msgid "Dashboard Overview"
+msgstr "डैशबोर्ड अवलोकन"
+
+msgid "Data manually synced to exact current status."
+msgstr "डेटा को वर्तमान स्थिति के साथ सफलतापूर्वक सिंक किया गया।"
+
+msgid "Date"
+msgstr "तारीख"
+
+msgid "Date & Time"
+msgstr "दिनांक और समय"
+
+msgid "Dispatched to a Central Hub"
+msgstr "केंद्रीय हब को भेजा गया"
+
+msgid "Dispatched to a Distribution Centre"
+msgstr "वितरण केंद्र को भेजा गया"
+
+msgid "Distribution Centers"
+msgstr "वितरण केंद्र"
+
+msgid "Distribution Centre"
+msgstr "वितरण केंद्र"
+
+msgid "Distribution Seva (Agent)"
+msgstr "वितरण सेवा (एजेंट)"
+
+msgid "Done — View Booking Receipt"
+msgstr "पूर्ण — बुकिंग रसीद देखें"
+
+msgid "Download QR to Device"
+msgstr "डिवाइस में क्यूआर डाउनलोड करें"
+
+msgid "ENTER OTP"
+msgstr "ओटीपी दर्ज करें"
+
+msgid "ERP Admin"
+msgstr "ईआरपी एडमिन"
+
+msgid "ERP Admin & Urea Bag Token (/newureabag)"
+msgstr "ईआरपी एडमिन और यूरिया बैग टोकन (/newureabag)"
+
+msgid "ERP Alloc. Scanned"
+msgstr "ईआरपी आवंटन स्कैन किया गया"
+
+msgid "ERP Dashboard - KisanSeva"
+msgstr "ईआरपी डैशबोर्ड - किसान सेवा"
+
+msgid "Each Urea Bag is a unique global token. Scan or download this QR code to track or accept this bag at a Distribution Centre or Farmer slot."
+msgstr "प्रत्येक यूरिया बैग एक अद्वितीय ग्लोबल टोकन है। वितरण केंद्र या किसान स्लॉट पर इस बैग को ट्रैक या स्वीकार करने के लिए इस क्यूआर कोड को स्कैन या डाउनलोड करें।"
+
+msgid "End Time"
+msgstr "समाप्ति समय"
+
 msgid "English"
 msgstr "अंग्रेज़ी"
 
-#: .\kisanseva\settings.py:137
+msgid "Enter Reference ID / Scan Booking QR"
+msgstr "संदर्भ आईडी दर्ज करें / बुकिंग क्यूआर स्कैन करें"
+
+msgid "Enter or scan Bag Key (e.g. UB-...)"
+msgstr "बैग कुंजी दर्ज करें या स्कैन करें (जैसे UB-...)"
+
+msgid "Enter password (Auth)"
+msgstr "पासवर्ड दर्ज करें (Auth)"
+
+msgid "Enter the authorization password to generate a new Urea Bag QR token in the central database and send it to your device."
+msgstr "केंद्रीय डेटाबेस में नया यूरिया बैग क्यूआर टोकन जनरेट करने और अपने डिवाइस पर प्राप्त करने के लिए प्राधिकरण पासवर्ड दर्ज करें।"
+
+msgid "Failed to accept Urea Bag."
+msgstr "यूरिया बैग स्वीकार करने में विफल।"
+
+msgid "Farmer"
+msgstr "किसान"
+
+msgid "Farmer 360 Janaadhaar tree & audit logs"
+msgstr "किसान 360 जनआधार परिवार वृक्ष और ऑडिट लॉग"
+
+msgid "Farmer ID"
+msgstr "किसान आईडी"
+
+msgid "Farmer ID not found in database."
+msgstr "डेटाबेस में किसान आईडी नहीं मिली।"
+
+msgid "Farmer Login"
+msgstr "किसान लॉगिन"
+
+msgid "Farmer Procurement Portal:"
+msgstr "किसान खरीद पोर्टल:"
+
+msgid "Farmer cannot collect bags before their allocated slot time."
+msgstr "किसान अपने आवंटित स्लॉट समय से पहले बैग प्राप्त नहीं कर सकते।"
+
+msgid "Farmer not found."
+msgstr "किसान नहीं मिला।"
+
+msgid "Farmer:"
+msgstr "किसान:"
+
+msgid "Farmers"
+msgstr "किसान"
+
+msgid "Farmers:"
+msgstr "किसान:"
+
+msgid "Fasal Setu (Farmer)"
+msgstr "फसल सेतु (किसान)"
+
+msgid "FasalSetu & DistributionSeva"
+msgstr "फसल सेतु एवं वितरण सेवा"
+
+msgid "Fertilizer Distribution Portal"
+msgstr "उर्वरक वितरण पोर्टल"
+
+msgid "Fertilizer Portal"
+msgstr "उर्वरक पोर्टल"
+
+msgid "File Late Notice"
+msgstr "विलंब सूचना दर्ज करें"
+
+msgid "Filter"
+msgstr "फ़िल्टर करें"
+
+msgid "Filter by Center"
+msgstr "केंद्र द्वारा फ़िल्टर करें"
+
+msgid "GSS Name"
+msgstr "जीएसएस (GSS) का नाम"
+
+msgid "Gate QR check-in, quality & weighbridge"
+msgstr "गेट क्यूआर चेक-इन, गुणवत्ता और धर्मकांटा तौल"
+
+msgid "Generate New Urea Bag QR Code"
+msgstr "नया यूरिया बैग क्यूआर कोड जनरेट करें"
+
+msgid "Generated Urea Bag QR Code"
+msgstr "जनरेट किया गया यूरिया बैग क्यूआर कोड"
+
+msgid "Global Bag Token Key"
+msgstr "ग्लोबल बैग टोकन कुंजी"
+
+msgid "Global Fertilizer Bag Minting & QR Lifecycle Verification"
+msgstr "ग्लोबल उर्वरक बैग टोकन जनरेशन एवं क्यूआर स्थिति सत्यापन"
+
+msgid "Global Token"
+msgstr "ग्लोबल टोकन"
+
 msgid "Hindi"
 msgstr "हिंदी"
 
-#~ msgid "bags un{%% trans "
-#~ msgstr "बैग अन{%% ट्रांस"
+msgid "Historical Slots"
+msgstr "पिछले स्लॉट"
 
-#~ msgid "Select an available slot from a distribution center closest to you"
-#~ msgstr "अपने निकटतम वितरण केंद्र से उपलब्ध स्लॉट का चयन करें"
+msgid "I consent to share my AgriStack data with UreaSeva to access agricultural services. Read Privacy Policy."
+msgstr "मैं कृषि सेवाओं तक पहुँचने के लिए यूरियासेवा के साथ अपने एग्रीस्टैक डेटा को साझा करने की सहमति देता हूँ। गोपनीयता नीति पढ़ें।"
+
+msgid "If delayed by distributor, file this to avoid 24hr ban."
+msgstr "यदि वितरक द्वारा देरी होती है, तो 24 घंटे के प्रतिबंध से बचने के लिए इसे दर्ज करें।"
+
+msgid "If time expires, your reserved bags will be released."
+msgstr "यदि समय समाप्त हो जाता है, तो आपके आरक्षित बैग जारी कर दिए जाएंगे।"
+
+msgid "Inspect"
+msgstr "निरीक्षण करें"
+
+msgid "Invalid OTP."
+msgstr "अमान्य ओटीपी।"
+
+msgid "Invalid OTP. Use 123456"
+msgstr "अमान्य ओटीपी। 123456 का प्रयोग करें"
+
+msgid "Invalid Urea Bag QR Code. Token not found in central database."
+msgstr "अमान्य यूरिया बैग क्यूआर कोड। केंद्रीय डेटाबेस में टोकन नहीं मिला।"
+
+msgid "Invalid date or time format."
+msgstr "अमान्य तिथि या समय प्रारूप।"
+
+msgid "Invalid number of bags requested."
+msgstr "अनुरोधित बैग की संख्या अमान्य है।"
+
+msgid "Invalid numeric values provided."
+msgstr "अमान्य संख्यात्मक मान प्रदान किए गए।"
+
+msgid "Inventory counts have changed."
+msgstr "स्टॉक की संख्या में परिवर्तन हुआ है।"
+
+msgid "KISAN ID/MOBILE NUMBER"
+msgstr "किसान आईडी / मोबाइल नंबर"
+
+msgid "Kharif"
+msgstr "खरीफ"
+
+msgid "KisanSeva - Fasal Setu"
+msgstr "किसान सेवा - फसल सेतु"
+
+msgid "KisanSeva MSP Portal"
+msgstr "किसान सेवा एमएसपी पोर्टल"
+
+msgid "KisanSeva Unified Digital Agriculture Platform • FasalSetu Fertilizer Distribution & MSP Crop Procurement"
+msgstr "किसान सेवा एकीकृत डिजिटल कृषि प्लेटफॉर्म • फसल सेतु उर्वरक वितरण एवं एमएसपी फसल खरीद"
+
+msgid "KisanSeva — Unified Agricultural Platform"
+msgstr "किसान सेवा — एकीकृत कृषि प्लेटफॉर्म"
+
+msgid "Land Area"
+msgstr "भूमि क्षेत्रफल"
+
+msgid "Land Area:"
+msgstr "भूमि क्षेत्रफल:"
+
+msgid "Late notice approved by agent."
+msgstr "एजेंट द्वारा विलंब सूचना स्वीकृत।"
+
+msgid "Late notice approved."
+msgstr "विलंब सूचना स्वीकृत।"
+
+msgid "Late notice filed successfully. Waiting for agent approval."
+msgstr "विलंब सूचना सफलतापूर्वक दर्ज की गई। एजेंट की स्वीकृति की प्रतीक्षा है।"
+
+msgid "Late notice pending agent approval."
+msgstr "विलंब सूचना एजेंट की स्वीकृति के लिए लंबित है।"
+
+msgid "Late notice rejected. Penalty will apply if uncollected."
+msgstr "विलंब सूचना अस्वीकृत। संग्रह न करने पर दंड लागू होगा।"
+
+msgid "Lock Console"
+msgstr "कंसोल लॉक करें"
+
+msgid "Log in"
+msgstr "लॉग इन"
+
+msgid "Login"
+msgstr "लॉगिन"
+
+msgid "Logout"
+msgstr "लॉग आउट"
+
+msgid "MSP Farmer"
+msgstr "एमएसपी किसान"
+
+msgid "MSP Master ERP"
+msgstr "एमएसपी मास्टर ईआरपी"
+
+msgid "Main Gateway"
+msgstr "मुख्य प्रवेश द्वार"
+
+msgid "Mark Dispatched to Distribution Centre"
+msgstr "वितरण केंद्र को भेजा गया चिह्नित करें"
+
+msgid "Max Farmers Allowed"
+msgstr "अधिकतम अनुमत किसान"
+
+msgid "Max Farmers Allowed must be greater than 0."
+msgstr "अधिकतम अनुमत किसानों की संख्या 0 से अधिक होनी चाहिए।"
+
+msgid "Minimum Support Price (MSP) Produce Procurement"
+msgstr "न्यूनतम समर्थन मूल्य (MSP) कृषि उपज खरीद"
+
+msgid "My Bookings"
+msgstr "मेरी बुकिंग"
+
+msgid "NEXT"
+msgstr "आगे बढ़ें"
+
+msgid "NO SHOW"
+msgstr "अनुपस्थित"
+
+msgid "Name"
+msgstr "नाम"
+
+msgid "National Master Admin ERP:"
+msgstr "राष्ट्रीय मास्टर एडमिन ईआरपी:"
+
+msgid "Network error while scanning Urea Bag QR code."
+msgstr "यूरिया बैग क्यूआर कोड स्कैन करते समय नेटवर्क त्रुटि।"
+
+msgid "Network error while verifying bag QR code."
+msgstr "बैग क्यूआर कोड सत्यापित करते समय नेटवर्क त्रुटि।"
+
+msgid "New Urea Bag & Global QR Token Status — KisanSeva"
+msgstr "नया यूरिया बैग और ग्लोबल क्यूआर टोकन स्थिति — किसान सेवा"
+
+msgid "No Pending ERP Stock Allocation"
+msgstr "कोई लंबित ईआरपी स्टॉक आवंटन नहीं"
+
+msgid "No Urea Bag found with key '{key}'."
+msgstr "कुंजी '{key}' के साथ कोई यूरिया बैग नहीं मिला।"
+
+msgid "No Urea Bags created yet."
+msgstr "अभी तक कोई यूरिया बैग नहीं बनाया गया है।"
+
+msgid "No active/upcoming slots."
+msgstr "कोई सक्रिय/आगामी स्लॉट नहीं है।"
+
+msgid "No agents assigned."
+msgstr "कोई एजेंट नियुक्त नहीं है।"
+
+msgid "No bookings found."
+msgstr "कोई बुकिंग नहीं मिली।"
+
+msgid "No centers available."
+msgstr "कोई केंद्र उपलब्ध नहीं है।"
+
+msgid "No farmers found matching the criteria."
+msgstr "मापदंड से मेल खाने वाला कोई किसान नहीं मिला।"
+
+msgid "No historical slots."
+msgstr "कोई पिछला स्लॉट नहीं है।"
+
+msgid "No pending ERP stock allocation remaining for this center. Bags can only be scanned up to the stock allocated via the ERP Admin portal."
+msgstr "इस केंद्र के लिए कोई लंबित ईआरपी स्टॉक आवंटन शेष नहीं है। ईआरपी एडमिन पोर्टल के माध्यम से आवंटित स्टॉक तक ही बैग स्कैन किए जा सकते हैं।"
+
+msgid "No pending late notices."
+msgstr "कोई लंबित विलंब सूचना नहीं है।"
+
+msgid "No slots available for this center."
+msgstr "इस केंद्र के लिए कोई स्लॉट उपलब्ध नहीं है।"
+
+msgid "Number of Bags to Book:"
+msgstr "बुक करने के लिए बैग की संख्या:"
+
+msgid "Number of bags must be at least 1."
+msgstr "बैग की संख्या कम से कम 1 होनी चाहिए।"
+
+msgid "OR"
+msgstr "या"
+
+msgid "OTP"
+msgstr "ओटीपी"
+
+msgid "Open Fertilizer Distribution App"
+msgstr "उर्वरक वितरण ऐप खोलें"
+
+msgid "Open MSP Procurement App"
+msgstr "एमएसपी खरीद ऐप खोलें"
+
+msgid "Or Enter / Scan Urea Bag QR Key:"
+msgstr "या यूरिया बैग क्यूआर कुंजी दर्ज / स्कैन करें:"
+
+msgid "Or Upload Urea Bag QR Image"
+msgstr "या यूरिया बैग क्यूआर छवि अपलोड करें"
+
+msgid "Or Upload Urea Bag QR Image File"
+msgstr "या यूरिया बैग क्यूआर छवि फ़ाइल अपलोड करें"
+
+msgid "Order Fulfilled"
+msgstr "आवंटन पूर्ण"
+
+msgid "Owned by a Distribution Centre"
+msgstr "वितरण केंद्र के स्वामित्व में"
+
+msgid "PACS Center Officer UI:"
+msgstr "PACS खरीद केंद्र अधिकारी पोर्टल:"
+
+msgid "PACS Officer"
+msgstr "PACS अधिकारी"
+
+msgid "Pay Online"
+msgstr "ऑनलाइन भुगतान करें"
+
+msgid "Payment"
+msgstr "भुगतान"
+
+msgid "Payment Method:"
+msgstr "भुगतान विधि:"
+
+msgid "Pending"
+msgstr "लंबित"
+
+msgid "Pending Agent Scan"
+msgstr "एजेंट स्कैन लंबित"
+
+msgid "Pending Farmer Scan"
+msgstr "किसान स्कैन लंबित"
+
+msgid "Pending Late Notices"
+msgstr "लंबित विलंब सूचनाएं"
+
+msgid "Physical Stock"
+msgstr "भौतिक स्टॉक"
+
+msgid "Please complete the CAPTCHA."
+msgstr "कृपया कैप्चा पूरा करें।"
+
+msgid "Please provide a Urea Bag QR key."
+msgstr "कृपया यूरिया बैग क्यूआर कुंजी प्रदान करें।"
+
+msgid "Please scan or enter a valid Urea Bag QR key."
+msgstr "कृपया एक मान्य यूरिया बैग क्यूआर कुंजी स्कैन या दर्ज करें।"
+
+msgid "Please select a distribution center and an available slot before proceeding."
+msgstr "कृपया आगे बढ़ने से पहले एक वितरण केंद्र और एक उपलब्ध स्लॉट चुनें।"
+
+msgid "Present the booking Reference ID / QR to the Agent at the Distribution Centre to unlock bag scanning."
+msgstr "बैग स्कैनिंग सक्रिय करने के लिए वितरण केंद्र पर एजेंट को बुकिंग संदर्भ आईडी / क्यूआर दिखाएं।"
+
+msgid "QR Token Inspector"
+msgstr "क्यूआर टोकन निरीक्षक"
+
+msgid "Rabi"
+msgstr "रबी"
+
+msgid "Recent Urea Bag Tokens in Central Database"
+msgstr "केंद्रीय डेटाबेस में हाल के यूरिया बैग टोकन"
+
+msgid "Ref:"
+msgstr "संदर्भ:"
+
+msgid "Reference ID"
+msgstr "संदर्भ आईडी"
+
+msgid "Registered Farmers"
+msgstr "पंजीकृत किसान"
+
+msgid "Registered farmer not found."
+msgstr "पंजीकृत किसान नहीं मिला।"
+
+msgid "Reject"
+msgstr "अस्वीकार करें"
+
+msgid "Remaining Quota"
+msgstr "शेष कोटा"
+
+msgid "Return to Agent Dashboard"
+msgstr "एजेंट डैशबोर्ड पर वापस जाएँ"
+
+msgid "SSOID"
+msgstr "SSOID"
+
+msgid "SSOID not found."
+msgstr "SSOID नहीं मिला।"
+
+msgid "Scan"
+msgstr "स्कैन करें"
+
+msgid "Scan Farmer Booking QR Code"
+msgstr "किसान बुकिंग क्यूआर कोड स्कैन करें"
+
+msgid "Scan QR with Camera"
+msgstr "कैमरे से क्यूआर स्कैन करें"
+
+msgid "Scan Urea Bag QR (Verify Slot ID with Agent First)"
+msgstr "यूरिया बैग क्यूआर स्कैन करें (पहले एजेंट से स्लॉट सत्यापित कराएं)"
+
+msgid "Scan Urea Bag QR Code"
+msgstr "यूरिया बैग क्यूआर कोड स्कैन करें"
+
+msgid "Scan Urea Bag QR Code (Camera)"
+msgstr "यूरिया बैग क्यूआर कोड स्कैन करें (कैमरा)"
+
+msgid "Scan Urea Bags"
+msgstr "यूरिया बैग स्कैन करें"
+
+msgid "Scan a Urea Bag's QR code or enter its key to view its live status in the central database."
+msgstr "केंद्रीय डेटाबेस में लाइव स्थिति देखने के लिए यूरिया बैग का क्यूआर कोड स्कैन करें या उसकी कुंजी दर्ज करें।"
+
+msgid "Scanned / Booked"
+msgstr "स्कैन / बुक किए गए"
+
+msgid "Scanned / Booked:"
+msgstr "स्कैन / बुक किए गए:"
+
+msgid "Scanned:"
+msgstr "स्कैन किए गए:"
+
+msgid "Search"
+msgstr "खोजें"
+
+msgid "Search Name or ID"
+msgstr "नाम या आईडी खोजें"
+
+msgid "Search center name..."
+msgstr "केंद्र का नाम खोजें..."
+
+msgid "Search centers..."
+msgstr "केंद्र खोजें..."
+
+msgid "Securing Indian Agriculture"
+msgstr "भारतीय कृषि को सशक्त बनाना"
+
+msgid "Select Distribution Centers"
+msgstr "वितरण केंद्र चुनें"
+
+msgid "Select Distribution centre closest to you"
+msgstr "अपने निकटतम वितरण केंद्र का चयन करें"
+
+msgid "Select Language"
+msgstr "भाषा चुनें"
+
+msgid "Selected slot does not have enough bags available."
+msgstr "चयनित स्लॉट में पर्याप्त बैग उपलब्ध नहीं हैं।"
+
+msgid "Sell Wheat, Mustard, Gram, Bajra at MSP"
+msgstr "गेहूं, सरसों, चना, बाजरा न्यूनतम समर्थन मूल्य (MSP) पर बेचें"
+
+msgid "Show this Booking QR code at the distribution center."
+msgstr "वितरण केंद्र पर यह बुकिंग क्यूआर कोड दिखाएं।"
+
+msgid "Sign in to continue."
+msgstr "जारी रखने के लिए साइन इन करें।"
+
+msgid "Sign in with SSOID."
+msgstr "SSOID के साथ साइन इन करें।"
+
+msgid "Slot availability has been updated."
+msgstr "स्लॉट की उपलब्धता अपडेट कर दी गई है।"
+
+msgid "Slot booking for subsidized Urea fertilizer bags, cryptographic QR bag token tracking, GSS distribution agent verification, and ERP stock allocation."
+msgstr "सब्सिडी वाले यूरिया उर्वरक बैग के लिए स्लॉट बुकिंग, क्रिप्टोग्राफिक क्यूआर बैग टोकन ट्रैकिंग, जीएसएस वितरण एजेंट सत्यापन और ईआरपी स्टॉक आवंटन।"
+
+msgid "Slot end time must be after the start time."
+msgstr "स्लॉट समाप्ति समय प्रारंभ समय के बाद होना चाहिए।"
+
+msgid "Slot start time must be at least 12 hours from now."
+msgstr "स्लॉट शुरू होने का समय अब से कम से कम 12 घंटे बाद होना चाहिए।"
+
+msgid "Slot:"
+msgstr "स्लॉट:"
+
+msgid "Slots Data"
+msgstr "स्लॉट डेटा"
+
+msgid "Slots can only be created for today or tomorrow."
+msgstr "स्लॉट केवल आज या कल के लिए बनाए जा सकते हैं।"
+
+msgid "Start Time"
+msgstr "प्रारंभ समय"
+
+msgid "Status"
+msgstr "स्थिति"
+
+msgid "Step 1: Select a Distribution Center"
+msgstr "चरण 1: वितरण केंद्र चुनें"
+
+msgid "Step 2: Select a Slot"
+msgstr "चरण 2: स्लॉट चुनें"
+
+msgid "Stock Updated"
+msgstr "स्टॉक अपडेट किया गया"
+
+msgid "Stock:"
+msgstr "स्टॉक:"
+
+msgid "Subsidized Fertilizer (Urea) Distribution System"
+msgstr "सब्सिडीयुक्त उर्वरक (यूरिया) वितरण प्रणाली"
+
+msgid "Successfully distributed {bags} bags. Physical stock updated."
+msgstr "सफलतापूर्वक {bags} बैग वितरित किए गए। भौतिक स्टॉक अपडेट किया गया।"
+
+msgid "Switch App"
+msgstr "ऐप बदलें"
+
+msgid "Sync Data"
+msgstr "डेटा सिंक करें"
+
+msgid "This Urea Bag belongs to {bag_center}, not {center}."
+msgstr "यह यूरिया बैग {bag_center} का है, {center} का नहीं।"
+
+msgid "This Urea Bag has already been scanned and accepted by a farmer."
+msgstr "यह यूरिया बैग पहले ही किसान द्वारा स्कैन और स्वीकार किया जा चुका है।"
+
+msgid "This bag has already been accepted by a farmer."
+msgstr "यह बैग पहले ही किसान द्वारा स्वीकार किया जा चुका है।"
+
+msgid "This bag is already owned by {owner}."
+msgstr "यह बैग पहले से ही {owner} के स्वामित्व में है।"
+
+msgid "This bag was dispatched to {bag_center}, not {center}."
+msgstr "यह बैग {bag_center} को भेजा गया था, {center} को नहीं।"
+
+msgid "Time expired! Your reserved bags have been released."
+msgstr "समय समाप्त! आपके आरक्षित बैग जारी कर दिए गए हैं।"
+
+msgid "Token Key"
+msgstr "टोकन कुंजी"
+
+msgid "Total Bags Available System-wide"
+msgstr "पूरे सिस्टम में उपलब्ध कुल बैग"
+
+msgid "Total Bags Distributed"
+msgstr "वितरित कुल बैग"
+
+msgid "Total Center Revenue"
+msgstr "कुल केंद्र राजस्व"
+
+msgid "Total Eligible Bags"
+msgstr "कुल पात्र बैग"
+
+msgid "Total Online Revenue"
+msgstr "कुल ऑनलाइन राजस्व"
+
+msgid "Txn ID"
+msgstr "लेनदेन आईडी"
+
+msgid "Unallocated"
+msgstr "अनावंटित"
+
+msgid "Unified Digital Agriculture Ecosystem"
+msgstr "एकीकृत डिजिटल कृषि पारिस्थितिकी तंत्र"
+
+msgid "Unknown distance"
+msgstr "अज्ञात दूरी"
+
+msgid "Upcoming Slots"
+msgstr "आगामी स्लॉट"
+
+msgid "Upload QR Image"
+msgstr "क्यूआर छवि अपलोड करें"
+
+msgid "Urea Allocation Complete!"
+msgstr "यूरिया आवंटन पूर्ण हुआ!"
+
+msgid "Urea Bag \"{key}\" not found in central database."
+msgstr "केंद्रीय डेटाबेस में यूरिया बैग \"{key}\" नहीं मिला।"
+
+msgid "Urea Bag QR"
+msgstr "यूरिया बैग क्यूआर"
+
+msgid "Urea Bag QR Console"
+msgstr "यूरिया बैग क्यूआर कंसोल"
+
+msgid "Urea Bag QR Generator & Status (/newureabag)"
+msgstr "यूरिया बैग क्यूआर जनरेटर एवं स्थिति (/newureabag)"
+
+msgid "Urea Bag not found."
+msgstr "यूरिया बैग नहीं मिला।"
+
+msgid "Urea Slot"
+msgstr "यूरिया स्लॉट"
+
+msgid "Use 123456 for test"
+msgstr "परीक्षण के लिए 123456 का उपयोग करें"
+
+msgid "Use Aadhar?"
+msgstr "आधार का उपयोग करें?"
+
+msgid "Use KISAN ID?"
+msgstr "किसान आईडी का उपयोग करें?"
+
+msgid "Valid Booking!"
+msgstr "मान्य बुकिंग!"
+
+msgid "Verified"
+msgstr "सत्यापित"
+
+msgid "Verify"
+msgstr "सत्यापित करें"
+
+msgid "Verify Booking"
+msgstr "बुकिंग सत्यापित करें"
+
+msgid "Verify OTP"
+msgstr "ओटीपी सत्यापित करें"
+
+msgid "Verify QR"
+msgstr "क्यूआर सत्यापित करें"
+
+msgid "Verify bookings & scan ERP-allocated stock"
+msgstr "बुकिंग सत्यापित करें और ईआरपी-आवंटित स्टॉक स्कैन करें"
+
+msgid "View Details"
+msgstr "विवरण देखें"
+
+msgid "View Farm details"
+msgstr "खेत का विवरण देखें"
+
+msgid "View My Bookings"
+msgstr "मेरी बुकिंग देखें"
+
+msgid "View Slot Details & Booking QR"
+msgstr "स्लॉट विवरण और बुकिंग क्यूआर देखें"
+
+msgid "View Slots Data"
+msgstr "स्लॉट डेटा देखें"
+
+msgid "View Today's Booking"
+msgstr "आज की बुकिंग देखें"
+
+msgid "WARNING: This booking belongs to {booking_center}. You cannot distribute it from {agent_center}."
+msgstr "चेतावनी: यह बुकिंग {booking_center} की है। आप इसे {agent_center} से वितरित नहीं कर सकते।"
+
+msgid "Welcome"
+msgstr "स्वागत है"
+
+msgid "Welcome Back!"
+msgstr "वापसी पर स्वागत है!"
+
+msgid "Welcome to the unified KisanSeva portal. Please select which application you would like to log into below."
+msgstr "एकीकृत किसान सेवा पोर्टल में आपका स्वागत है। कृपया नीचे चुनें कि आप किस एप्लिकेशन में लॉग इन करना चाहते हैं।"
+
+msgid "You are eligible for %(allocated)s bags. You have %(remaining)s remaining."
+msgstr "आप %(allocated)s बैग के लिए पात्र हैं। आपके पास %(remaining)s शेष हैं।"
+
+msgid "You can only book up to {remaining} more bags."
+msgstr "आप केवल {remaining} और बैग बुक कर सकते हैं।"
+
+msgid "You have no bookings."
+msgstr "आपकी कोई बुकिंग नहीं है।"
+
+msgid "You have successfully scanned and accepted all of your allocated Urea Bags."
+msgstr "आपने अपने सभी आवंटित यूरिया बैग सफलतापूर्वक स्कैन और स्वीकार कर लिए हैं।"
+
+msgid "You have successfully scanned and collected your assigned Urea bags."
+msgstr "आपने अपने आवंटित यूरिया बैग सफलतापूर्वक स्कैन और प्राप्त कर लिए हैं।"
+
+msgid "You missed a previous slot. You are forbidden from booking slots until"
+msgstr "आप पिछला स्लॉट चूक गए। आपको इस समय तक स्लॉट बुक करने से प्रतिबंधित किया गया है:"
+
+msgid "You missed a previous slot. You are forbidden from booking slots until "
+msgstr "आप पिछला स्लॉट चूक गए। आपको इस समय तक स्लॉट बुक करने से प्रतिबंधित किया गया है: "
+
+msgid "Your bag allocation for this booking is already complete."
+msgstr "इस बुकिंग के लिए आपका बैग आवंटन पहले ही पूरा हो चुका है।"
+
+msgid "Your bags are reserved!"
+msgstr "आपके बैग आरक्षित हैं!"
+
+msgid "Your slot booking must first be verified by the agent at the Distribution Centre before scanning Urea Bags."
+msgstr "यूरिया बैग स्कैन करने से पहले आपकी स्लॉट बुकिंग को वितरण केंद्र पर एजेंट द्वारा सत्यापित किया जाना आवश्यक है।"
+
+msgid "a Distribution Centre"
+msgstr "एक वितरण केंद्र"
+
+msgid "allocated Urea Bags have been scanned & accepted into physical stock."
+msgstr "आवंटित यूरिया बैग स्कैन कर भौतिक स्टॉक में स्वीकार किए गए हैं।"
+
+msgid "bags distributed"
+msgstr "बैग वितरित"
+
+msgid "bags unbooked"
+msgstr "बैग अनबुक (शेष)"
+
+msgid "booked"
+msgstr "बुक किए गए"
+
+msgid "collected /"
+msgstr "प्राप्त /"
+
+msgid "✓ Arrival verified by Agent! Tap above to scan each Urea Bag QR code."
+msgstr "✓ एजेंट द्वारा आगमन सत्यापित! प्रत्येक यूरिया बैग क्यूआर कोड स्कैन करने के लिए ऊपर टैप करें।"
+
+msgid "✓ Farmer's slot booking is verified. The Scan Urea Bag QR button is now active in the farmer's booked slot details view"
+msgstr "✓ किसान की स्लॉट बुकिंग सत्यापित हो गई है। किसान के बुक किए गए स्लॉट विवरण में यूरिया बैग क्यूआर स्कैन बटन अब सक्रिय है"

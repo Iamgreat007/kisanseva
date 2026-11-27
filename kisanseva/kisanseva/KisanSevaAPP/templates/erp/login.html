@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block extra_head %}
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+{% endblock %}
+
+{% block content %}
+<div class="logo-box">
+    <svg width="60" height="60" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 50 90 C 50 90 20 60 20 30 C 20 15 35 10 50 25 C 65 10 80 15 80 30 C 80 60 50 90 50 90 Z" fill="#4d7c2f"/>
+      <path d="M 50 25 C 40 40 45 70 50 90 C 55 70 60 40 50 25 Z" fill="#e0f2fe" opacity="0.3"/>
+    </svg>
+</div>
+
+<div class="white-card w-full rounded-t-[50px] bg-white flex flex-col items-center flex-grow pt-10 px-6 relative" style="margin-top: 220px;">
+    <div class="w-full max-w-md mx-auto flex flex-col items-center">
+        <h1 class="text-3xl font-black text-gray-900 leading-tight">{% trans "ERP Admin" %}</h1>
+        <h1 class="text-3xl font-black text-gray-900 leading-tight">{% trans "Login" %}</h1>
+        <p class="text-gray-500 mt-2 mb-6 text-sm">{% trans "Sign in to continue." %}</p>
+
+        {% if messages %}
+        <div class="w-full mb-4" role="alert" aria-live="polite">
+            {% for message in messages %}
+            <p class="text-red-600 bg-red-50 p-2.5 rounded-xl text-sm text-center font-semibold">{{ message }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form class="w-full" method="POST" action="{% url 'erp_login' %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next_url|default:'/erp/dashboard/' }}">
+
+            <label for="erp-username" class="block text-xs text-gray-500 font-bold uppercase tracking-wider ml-2">{% trans "SSOID" %} / Username</label>
+            <input
+                id="erp-username"
+                type="text"
+                name="username"
+                autocomplete="username"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                class="input-grey mt-2 mb-4"
+                required
+                autofocus
+            >
+
+            <label for="erp-password" class="block text-xs text-gray-500 font-bold uppercase tracking-wider ml-2">{% trans "Authorization Password" %}</label>
+            <input
+                id="erp-password"
+                type="password"
+                name="password"
+                autocomplete="current-password"
+                class="input-grey mt-2 mb-5"
+                required
+            >
+
+            <div class="g-recaptcha mb-6 flex justify-center w-full overflow-x-auto" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div>
+
+            <button type="submit" class="btn-black mt-2 mb-6">{% trans "Log in" %}</button>
+        </form>
+
+        <a href="{% url 'fertilizer_home' %}" class="text-xs text-gray-500 hover:text-black font-semibold mt-2">
+            &larr; {% trans "Back to Portal Selection" %}
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block logout_timer %}{% endblock %}

@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kisanseva-config
+  namespace: kisanseva
+data:
+  DEBUG: "False"
+  ALLOWED_HOSTS: "*"
+  TRUST_X_FORWARDED_FOR: "True"
+  USE_X_FORWARDED_HOST: "True"
+  SECURE_SSL_REDIRECT: "True"
+  SESSION_COOKIE_SECURE: "True"
+  CSRF_COOKIE_SECURE: "True"
+  SECURE_HSTS_SECONDS: "31536000"
+  DB_CONN_MAX_AGE: "60"
+  SESSION_COOKIE_AGE: "900"
+  GUNICORN_WORKERS: "4"
+  GUNICORN_THREADS: "4"
+  THROTTLE_ANON: "600/min"
+  THROTTLE_USER: "1200/min"
+  THROTTLE_AUTH: "60/min"
+  REDIS_URL: "redis://kisanseva-redis.kisanseva.svc.cluster.local:6379/1"

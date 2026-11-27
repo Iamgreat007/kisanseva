@@ -7,37 +7,42 @@
 
 {% block content %}
 <div class="logo-box">
-    <!-- SVG Leaf Logo -->
     <svg width="60" height="60" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
       <path d="M 50 90 C 50 90 20 60 20 30 C 20 15 35 10 50 25 C 65 10 80 15 80 30 C 80 60 50 90 50 90 Z" fill="#4d7c2f"/>
     </svg>
 </div>
 
-<div class="white-card w-full rounded-t-[50px] bg-white flex flex-col items-center flex-grow pt-10 px-8 relative" style="margin-top: 250px;">
-    <h1 class="text-4xl font-black text-gray-900 leading-tight">{% trans "Agent" %}</h1>
-    <h1 class="text-4xl font-black text-gray-900 leading-tight">{% trans "Login" %}</h1>
-    <p class="text-gray-500 mt-2 mb-8 text-sm">{% trans "Sign in with SSOID." %}</p>
+<div class="white-card w-full rounded-t-[50px] bg-white flex flex-col items-center flex-grow pt-10 px-6 sm:px-8 relative" style="margin-top: 220px;">
+    <div class="w-full max-w-md mx-auto flex flex-col items-center">
+        <h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight">{% trans "Agent" %}</h1>
+        <h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight">{% trans "Login" %}</h1>
+        <p class="text-gray-500 mt-2 mb-8 text-sm">{% trans "Sign in with SSOID." %}</p>
 
-    {% if messages %}
-    <div class="w-full mb-4">
-        {% for message in messages %}
-        <p class="text-red-500 text-sm text-center">{{ message }}</p>
-        {% endfor %}
-    </div>
-    {% endif %}
-
-    <form class="w-full" method="POST" action="{% url 'agent_login' %}">
-        {% csrf_token %}
-        <label class="text-xs text-gray-400 font-bold uppercase tracking-wider ml-2">{% trans "SSOID" %}</label>
-        <div class="mb-8">
-            <input type="text" name="ssoid" placeholder="Ex: RJ123456" class="input-grey w-full p-4 font-bold tracking-wider" required>
+        {% if messages %}
+        <div class="w-full mb-4">
+            {% for message in messages %}
+            <p class="text-red-500 text-sm text-center font-semibold">{{ message }}</p>
+            {% endfor %}
         </div>
+        {% endif %}
 
-        <!-- reCAPTCHA Widget (Test Keys) -->
-        <div class="g-recaptcha mb-6 flex justify-center w-full" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div>
-        
-        <button type="submit" class="btn-black">{% trans "Log in" %}</button>
-    </form>
+        <form class="w-full" method="POST" action="{% url 'agent_login' %}">
+            {% csrf_token %}
+            <label class="text-xs text-gray-400 font-bold uppercase tracking-wider ml-2">{% trans "SSOID" %}</label>
+            <div class="mb-6 mt-2">
+                <input type="text" name="ssoid" placeholder="Ex: RJ123456" class="input-grey w-full p-4 font-bold tracking-wider" required autocomplete="username">
+            </div>
+
+            <!-- reCAPTCHA Widget (Test Keys) -->
+            <div class="g-recaptcha mb-6 flex justify-center w-full overflow-x-auto" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div>
+
+            <button type="submit" class="btn-black">{% trans "Log in" %}</button>
+        </form>
+
+        <div class="w-full text-center mt-6">
+            <a href="{% url 'fertilizer_home' %}" class="text-xs text-gray-400 hover:text-gray-700 font-semibold">&larr; {% trans "Back to Portal Selection" %}</a>
+        </div>
+    </div>
 </div>
 {% endblock %}
 

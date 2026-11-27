@@ -1,34 +1,39 @@
 {% load i18n %}
+{% get_current_language as CURRENT_LANG %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ CURRENT_LANG|default:'en' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ farmer.name }} - ERP Dashboard</title>
+    <title>{{ farmer.name }} - KisanSeva ERP</title>
+    <link rel="stylesheet" href="/assets/tailwind-local.css">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-[#6b8e83] pt-24 pb-12">
+<body class="bg-[#6b8e83] min-h-[100dvh] pb-12">
     {% include "splash_screen_include.html" %}
 
-    <nav class="bg-white shadow-md px-6 py-4 fixed w-full top-0 z-50 left-0">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <div class="flex items-center gap-2">
-                <h1 class="text-2xl font-black text-[#6b8e83]">KisanSeva ERP</h1>
+    <nav class="bg-white shadow-md px-4 sm:px-6 py-3.5 sticky top-0 z-50 w-full">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-3">
+            <div class="flex items-center gap-3">
+                <h1 class="text-xl sm:text-2xl font-black text-[#6b8e83]">KisanSeva ERP</h1>
+                <a href="{% url 'home' %}" class="text-xs font-bold bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition">&larr; {% trans "Switch App" %}</a>
             </div>
-            <div class="flex items-center gap-6">
-                <a href="{% url 'erp_dashboard' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition">Dashboard</a>
-                <a href="{% url 'erp_allocate' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition">Allocate Stock</a>
-                <a href="{% url 'erp_farmers_list' %}" class="bg-[#7ed957] text-black px-5 py-2 rounded-lg font-bold hover:bg-[#6ec24c] transition shadow-sm">Farmers</a>
-                <a href="{% url 'erp_logout' %}" class="bg-red-500 text-white font-bold px-4 py-2 rounded-full shadow-sm hover:bg-red-600 transition text-sm">Logout</a>
+            <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm">
+                <a href="{% url 'erp_dashboard' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition px-2 py-1">{% trans "Dashboard" %}</a>
+                <a href="{% url 'erp_allocate' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition px-2 py-1">{% trans "Allocate Stock" %}</a>
+                <a href="{% url 'erp_farmers_list' %}" class="bg-[#7ed957] text-black px-4 py-2 rounded-lg font-bold hover:bg-[#6ec24c] transition shadow-sm">{% trans "Farmers" %}</a>
+                <a href="{% url 'erp_blacklist' %}" class="font-bold text-red-700 hover:text-red-900 transition px-2 py-1">{% trans "Blacklisted IPs" %}</a>
+
+                <a href="{% url 'erp_logout' %}" class="bg-red-500 text-white font-bold px-3.5 py-1.5 rounded-full shadow-sm hover:bg-red-600 transition text-xs">{% trans "Logout" %}</a>
             </div>
         </div>
     </nav>
 
-    <div class="max-w-5xl mx-auto p-6">
-        <a href="{% url 'erp_farmers_list' %}" class="text-white font-bold hover:underline mb-4 inline-block">&larr; Back to Farmers List</a>
-        
-        <div class="flex justify-between items-center mb-6">
-            <h1 class="text-4xl font-black text-white">{{ farmer.name }}</h1>
+    <div class="max-w-5xl mx-auto p-4 sm:p-6">
+        <a href="{% url 'erp_farmers_list' %}" class="text-white font-bold hover:underline mb-4 inline-block">&larr; {% trans "Back to Farmers List" %}</a>
+
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
+            <h1 class="text-3xl sm:text-4xl font-black text-white">{{ farmer.name }}</h1>
             <span class="bg-white text-[#6b8e83] px-4 py-2 rounded-full font-black shadow-md">{{ farmer.farmer_id }}</span>
         </div>
 
@@ -36,12 +41,12 @@
             {% now "Y-m-d H:i:s" as current_time %}
             {% if farmer.penalty_until|date:"Y-m-d H:i:s" > current_time %}
             <div class="bg-red-500 text-white p-6 rounded-xl shadow-lg mb-6 flex items-center gap-4">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                 </svg>
                 <div>
-                    <h2 class="text-xl font-black">Account Penalized</h2>
-                    <p class="font-semibold">Forbidden from booking slots until {{ farmer.penalty_until|date:"d F Y" }}. Reason: Missed previous slot (No-Show).</p>
+                    <h2 class="text-xl font-black">{% trans "Account Penalized" %}</h2>
+                    <p class="font-semibold">{% trans "You missed a previous slot. You are forbidden from booking slots until" %} {{ farmer.penalty_until|date:"d F Y" }}.</p>
                 </div>
             </div>
             {% endif %}
@@ -49,44 +54,44 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
             <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-                <h3 class="text-gray-400 font-bold uppercase text-xs tracking-wider mb-4">Farm Details</h3>
+                <h3 class="text-gray-400 font-bold uppercase text-xs tracking-wider mb-4">{% trans "View Farm details" %}</h3>
                 <div class="space-y-4">
                     <div>
-                        <p class="text-gray-500 text-sm font-semibold">Registered Center</p>
-                        <p class="text-xl font-black text-gray-800">{{ farmer.gss_center.name|default:"Unassigned" }}</p>
+                        <p class="text-gray-500 text-sm font-semibold">{% trans "Center" %}</p>
+                        <p class="text-xl font-black text-gray-800">{{ farmer.gss_center.name|default:"—" }}</p>
                     </div>
                     <div>
-                        <p class="text-gray-500 text-sm font-semibold">Total Land Area</p>
-                        <p class="text-xl font-black text-gray-800">{{ farmer.land_area }} Acres</p>
+                        <p class="text-gray-500 text-sm font-semibold">{% trans "Land Area" %}</p>
+                        <p class="text-xl font-black text-gray-800">{{ farmer.land_area }} {% trans "Bigha" %}</p>
                     </div>
                 </div>
             </div>
-            
+
             <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-                <h3 class="text-gray-400 font-bold uppercase text-xs tracking-wider mb-4">Fertilizer Allocation</h3>
+                <h3 class="text-gray-400 font-bold uppercase text-xs tracking-wider mb-4">{% trans "Bags" %}</h3>
                 <div class="space-y-4">
                     <div>
-                        <p class="text-gray-500 text-sm font-semibold">Total Allocated Bags</p>
+                        <p class="text-gray-500 text-sm font-semibold">{% trans "Total Eligible Bags" %}</p>
                         <p class="text-2xl font-black text-blue-600">{{ farmer.allocated_bags }}</p>
                     </div>
                     <div>
-                        <p class="text-gray-500 text-sm font-semibold">Remaining Balance</p>
+                        <p class="text-gray-500 text-sm font-semibold">{% trans "Remaining Quota" %}</p>
                         <p class="text-2xl font-black text-green-600">{{ farmer.remaining_allocation }}</p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <h2 class="text-2xl font-black text-white mb-4">Booking History</h2>
-        
-        <div class="bg-white rounded-[30px] shadow-lg overflow-hidden border border-gray-100">
-            <table class="w-full text-left border-collapse">
+        <h2 class="text-2xl font-black text-white mb-4">{% trans "My Bookings" %}</h2>
+
+        <div class="bg-white rounded-[30px] shadow-lg overflow-x-auto border border-gray-100">
+            <table class="w-full text-left border-collapse min-w-[560px]">
                 <thead>
                     <tr class="bg-gray-50 border-b border-gray-200 text-gray-500 uppercase text-xs tracking-wider">
                         <th class="p-4 font-black">{% trans "Date" %}</th>
-                        <th class="p-4 font-black">Center</th>
-                        <th class="p-4 font-black text-center">Bags</th>
-                        <th class="p-4 font-black">Status</th>
+                        <th class="p-4 font-black">{% trans "Center" %}</th>
+                        <th class="p-4 font-black text-center">{% trans "Bags" %}</th>
+                        <th class="p-4 font-black">{% trans "Status" %}</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
@@ -97,22 +102,22 @@
                             <span class="text-xs text-gray-500">{{ b.slot.start_time|time:"H:i" }} - {{ b.slot.end_time|time:"H:i" }}</span>
                         </td>
                         <td class="p-4 text-gray-600 font-semibold">{{ b.slot.gss_center.name }}</td>
-                        <td class="p-4 text-center font-black text-gray-800">{{ b.bags_booked }}</td>
+                        <td class="p-4 text-center font-black text-gray-800">{{ b.bags_scanned }}/{{ b.bags_booked }}</td>
                         <td class="p-4">
                             {% if b.status == 'DISTRIBUTED' %}
-                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full font-bold text-xs">Distributed</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full font-bold text-xs">{% trans "COLLECTED" %}</span>
                             {% elif b.status == 'NO_SHOW' %}
-                            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full font-bold text-xs">No Show</span>
+                            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full font-bold text-xs">{% trans "NO SHOW" %}</span>
                             {% elif b.status == 'CANCELLED' %}
-                            <span class="bg-gray-200 text-gray-800 px-3 py-1 rounded-full font-bold text-xs">Cancelled</span>
+                            <span class="bg-gray-200 text-gray-800 px-3 py-1 rounded-full font-bold text-xs">{% trans "CANCELLED" %}</span>
                             {% else %}
-                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full font-bold text-xs">Booked</span>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full font-bold text-xs">{% trans "BOOKED" %}</span>
                             {% endif %}
                         </td>
                     </tr>
                     {% empty %}
                     <tr>
-                        <td colspan="4" class="p-8 text-center text-gray-500 font-bold">No historical bookings found for this farmer.</td>
+                        <td colspan="4" class="p-8 text-center text-gray-500 font-bold">{% trans "You have no bookings." %}</td>
                     </tr>
                     {% endfor %}
                 </tbody>

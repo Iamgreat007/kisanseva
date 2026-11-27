@@ -1,0 +1,51 @@
+# ==========================================
+# KisanSeva Vercel Deployment Ignore Rules
+# Keeps the @vercel/python Lambda bundle lean & well under the 250 MB limit
+# ==========================================
+
+# Git & local CLI metadata
+.git
+.gitignore
+.vercel
+.dockerignore
+
+# Local Windows Python virtual environments
+kisanseva/Lib
+kisanseva/Scripts
+kisanseva/Include
+kisanseva/pyvenv.cfg
+.venv
+venv
+env
+
+# Python caches & tests
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+kisanseva/kisanseva/KisanSevaAPP/tests.py
+MSP/kisanseva_backend/procurement/tests.py
+
+# Local SQLite database & collected staticfiles (rebuilt or served directly)
+**/*.sqlite3
+**/*.sqlite3-journal
+kisanseva/kisanseva/staticfiles
+
+# Frontend source & node_modules (compiled MSP/kisanseva_frontend/dist IS included!)
+MSP/kisanseva_frontend/node_modules
+MSP/kisanseva_frontend/src
+MSP/kisanseva_frontend/public
+MSP/kisanseva_frontend/package-lock.json
+MSP/kisanseva_frontend/vite.config.js
+
+# Offline seed scripts, raw Excel datasets & non-Vercel infra manifests
+MSP/seed
+k8s
+Dockerfile
+gunicorn.conf.py
+requirements-seed.txt
+*.xlsx
+*.md
+*.log
+*.zip
+.env
+.env.*

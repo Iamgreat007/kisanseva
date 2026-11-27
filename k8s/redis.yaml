@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kisanseva-redis
+  namespace: kisanseva
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kisanseva-redis
+  template:
+    metadata:
+      labels:
+        app: kisanseva-redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          args: ["--appendonly", "yes", "--maxmemory", "512mb", "--maxmemory-policy", "allkeys-lru"]
+          ports:
+            - containerPort: 6379
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "1000m"
+              memory: "768Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kisanseva-redis
+  namespace: kisanseva
+spec:
+  selector:
+    app: kisanseva-redis
+  ports:
+    - port: 6379
+      targetPort: 6379

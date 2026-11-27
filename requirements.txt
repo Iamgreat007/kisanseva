@@ -1,36 +1,22 @@
 # ==========================================
-# KisanSeva / FasalSetu Dependencies
+# KisanSeva Unified Platform Production Dependencies
+# Lean runtime set optimized for Vercel Serverless Python & Kubernetes
+# (Optional offline Excel seeding deps live in requirements-seed.txt)
 # ==========================================
 
-# Core Django Web Framework
+# Core Django & REST API
 Django>=5.0,<6.1
+djangorestframework>=3.15.0
+django-cors-headers>=4.3.1
 asgiref>=3.8.0
 sqlparse>=0.5.0
 tzdata>=2024.1
 
-# Production WSGI & Static File Serving
-waitress>=3.0.0
-whitenoise>=6.6.0
-django-sslserver>=0.22
-
-# Data Processing & Excel Import
-pandas>=2.2.0
-openpyxl>=3.1.2
-et_xmlfile>=1.1.0
-
-# HTTP & Security
-requests>=2.31.0
-urllib3>=2.0.0
+# Security & Session AES-256-GCM Transport Encryption
 cryptography>=42.0.0
 
-# QR Code Generation for Verification Tickets
-qrcode>=7.4.2
-pillow>=10.2.0
-
-# Multilingual Translation & Utilities
-deep-translator>=1.11.4
-beautifulsoup4>=4.12.0
-lxml>=5.1.0
-
-# Desktop PC Client (Optional / Wrapper)
-pywebview>=5.0.0
+# High-Scale Production WSGI, DB, Caching & Static Delivery
+whitenoise>=6.6.0
+psycopg2-binary>=2.9.9
+redis>=5.0.4
+gunicorn>=22.0.0

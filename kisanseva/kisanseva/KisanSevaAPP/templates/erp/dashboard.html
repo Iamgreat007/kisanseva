@@ -1,71 +1,79 @@
 {% load i18n %}
+{% get_current_language as CURRENT_LANG %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ CURRENT_LANG|default:'en' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ERP Dashboard - KisanSeva</title>
+    <title>{% trans "ERP Dashboard - KisanSeva" %}</title>
+    <link rel="stylesheet" href="/assets/tailwind-local.css">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-[#6b8e83] pt-24">
+<body class="bg-[#6b8e83] min-h-[100dvh]">
     {% include "splash_screen_include.html" %}
 
-    <nav class="bg-white shadow-md px-6 py-4 fixed w-full top-0 z-50 left-0">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <div class="flex items-center gap-2">
-                <h1 class="text-2xl font-black text-[#6b8e83]">KisanSeva ERP</h1>
+    <nav class="bg-white shadow-md px-4 sm:px-6 py-3.5 sticky top-0 z-50 w-full">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-3">
+            <div class="flex items-center gap-3">
+                <h1 class="text-xl sm:text-2xl font-black text-[#6b8e83]">KisanSeva ERP</h1>
+                <a href="{% url 'home' %}" class="text-xs font-bold bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition">&larr; {% trans "Switch App" %}</a>
             </div>
-            <div class="flex items-center gap-6">
-                <a href="{% url 'erp_dashboard' %}" class="bg-[#7ed957] text-black px-5 py-2 rounded-lg font-bold hover:bg-[#6ec24c] transition shadow-sm">Dashboard</a>
-                <a href="{% url 'erp_allocate' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition">Allocate Stock</a>
-                <a href="{% url 'erp_farmers_list' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition">Farmers</a>
-                <button onclick="manualSync()" id="sync-btn" class="bg-blue-500 text-white font-bold px-4 py-2 rounded-full shadow-sm hover:bg-blue-600 transition text-sm flex items-center gap-1">
-                    <svg id="sync-icon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm">
+                <a href="{% url 'erp_dashboard' %}" class="bg-[#7ed957] text-black px-4 py-2 rounded-lg font-bold hover:bg-[#6ec24c] transition shadow-sm">{% trans "Dashboard" %}</a>
+                <a href="{% url 'erp_allocate' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition px-2 py-1">{% trans "Allocate Stock" %}</a>
+                <a href="{% url 'erp_farmers_list' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition px-2 py-1">{% trans "Farmers" %}</a>
+                <a href="{% url 'erp_blacklist' %}" class="font-bold text-red-600 hover:text-red-800 transition px-2 py-1">Blacklisted IPs ({{ blacklisted_count }})</a>
+                <a href="{% url 'newureabag' %}" class="font-bold text-emerald-700 hover:text-emerald-900 transition px-2 py-1">{% trans "Urea Bag QR" %}</a>
+
+                <button onclick="manualSync()" id="sync-btn" class="bg-blue-500 text-white font-bold px-3.5 py-1.5 rounded-full shadow-sm hover:bg-blue-600 transition text-xs flex items-center gap-1">
+                    <svg id="sync-icon" xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                     </svg>
-                    Sync Data
+                    <span class="hidden md:inline">{% trans "Sync Data" %}</span>
                 </button>
-                <div id="session-timer" class="text-white font-bold bg-black bg-opacity-80 px-4 py-2 rounded-full text-sm shadow-sm">15:00</div>
-                <a href="{% url 'erp_logout' %}" class="bg-red-500 text-white font-bold px-4 py-2 rounded-full shadow-sm hover:bg-red-600 transition text-sm">Logout</a>
+                <div id="session-timer" class="text-white font-bold bg-black bg-opacity-80 px-3 py-1.5 rounded-full text-xs shadow-sm font-mono">15:00</div>
+                <a href="{% url 'erp_logout' %}" class="bg-red-500 text-white font-bold px-3.5 py-1.5 rounded-full shadow-sm hover:bg-red-600 transition text-xs">{% trans "Logout" %}</a>
             </div>
         </div>
     </nav>
-    <div class="max-w-6xl mx-auto p-6">
-        <div class="mb-8">
-            <h1 class="text-3xl font-black text-white">Dashboard Overview</h1>
+
+    <div class="max-w-6xl mx-auto p-4 sm:p-6">
+        <div class="mb-6">
+            <h1 class="text-2xl sm:text-3xl font-black text-white">{% trans "Dashboard Overview" %}</h1>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
-                <p class="text-gray-500 font-semibold uppercase tracking-wider text-sm">Total Bags Available System-wide</p>
-                <p id="total-bags" class="text-5xl font-black text-gray-900 mt-2">{{ total_bags_available }}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-8">
+            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-200">
+                <p class="text-gray-500 font-semibold uppercase tracking-wider text-xs sm:text-sm">{% trans "Total Bags Available System-wide" %}</p>
+                <p id="total-bags" class="text-4xl sm:text-5xl font-black text-gray-900 mt-2">{{ total_bags_available }}</p>
             </div>
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
-                <p class="text-gray-500 font-semibold uppercase tracking-wider text-sm">Total Bags Distributed</p>
-                <p id="total-distributed" class="text-5xl font-black text-blue-600 mt-2">{{ total_distributed_bags }}</p>
+            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-200">
+                <p class="text-gray-500 font-semibold uppercase tracking-wider text-xs sm:text-sm">{% trans "Total Bags Distributed" %}</p>
+                <p id="total-distributed" class="text-4xl sm:text-5xl font-black text-blue-600 mt-2">{{ total_distributed_bags }}</p>
             </div>
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
-                <p class="text-gray-500 font-semibold uppercase tracking-wider text-sm">Total Online Revenue</p>
-                <p class="text-5xl font-black text-green-600 mt-2">₹{{ total_revenue }}</p>
+            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-200">
+                <p class="text-gray-500 font-semibold uppercase tracking-wider text-xs sm:text-sm">{% trans "Total Online Revenue" %}</p>
+                <p class="text-4xl sm:text-5xl font-black text-green-600 mt-2">₹{{ total_revenue }}</p>
             </div>
         </div>
 
-        <div class="flex justify-between items-center mb-4">
-            <h2 class="text-xl font-bold text-white">Distribution Centers</h2>
-            <form method="GET" action="{% url 'erp_dashboard' %}" class="flex gap-2 shadow-sm">
-                <input type="text" name="search" value="{{ search_query }}" placeholder="Search center name..." class="px-4 py-2 rounded-lg outline-none font-semibold text-gray-700 w-64 border-transparent focus:border-gray-300 border">
-                <button type="submit" class="bg-[#7ed957] text-black font-bold px-4 py-2 rounded-lg hover:bg-[#6ec24c] transition">Search</button>
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+            <h2 class="text-xl font-bold text-white">{% trans "Distribution Centers" %}</h2>
+            <form method="GET" action="{% url 'erp_dashboard' %}" class="flex gap-2 shadow-sm w-full sm:w-auto">
+                <input type="text" name="search" value="{{ search_query }}" placeholder="{% trans 'Search center name...' %}" class="px-4 py-2 rounded-lg outline-none font-semibold text-gray-700 flex-1 sm:w-64 border-transparent focus:border-gray-300 border">
+                <button type="submit" class="bg-[#7ed957] text-black font-bold px-4 py-2 rounded-lg hover:bg-[#6ec24c] transition">{% trans "Search" %}</button>
             </form>
         </div>
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
-            <table class="w-full text-left">
+
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-x-auto">
+            <table class="w-full text-left min-w-[600px]">
                 <thead class="bg-gray-50 border-b border-gray-200">
                     <tr>
-                        <th class="p-4 font-bold text-gray-600">GSS Name</th>
-                        <th class="p-4 font-bold text-gray-600">Branch</th>
-                        <th class="p-4 font-bold text-gray-600 text-center">Physical Stock</th>
-                        <th class="p-4 font-bold text-gray-600 text-center">Unallocated</th>
-                        <th class="p-4 font-bold text-gray-600 text-right">Actions</th>
+                        <th class="p-4 font-bold text-gray-600">{% trans "GSS Name" %}</th>
+                        <th class="p-4 font-bold text-gray-600">{% trans "Branch" %}</th>
+                        <th class="p-4 font-bold text-gray-600 text-center">{% trans "Physical Stock" %}</th>
+                        <th class="p-4 font-bold text-gray-600 text-center">{% trans "Unallocated" %}</th>
+                        <th class="p-4 font-bold text-gray-600 text-right">{% trans "Actions" %}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -84,7 +92,7 @@
                             </span>
                         </td>
                         <td class="p-4 text-right">
-                            <a href="{% url 'erp_center_detail' center.id %}" class="text-black font-bold underline hover:text-green-800">View Details</a>
+                            <a href="{% url 'erp_center_detail' center.id %}" class="text-black font-bold underline hover:text-green-800">{% trans "View Details" %}</a>
                         </td>
                     </tr>
                     {% endfor %}
@@ -96,15 +104,13 @@
     <script>
         let expiryTime = sessionStorage.getItem('erp_session_expiry_time');
         if (!expiryTime) {
-            expiryTime = Date.now() + 900 * 1000; // 15 minutes from now
+            expiryTime = Date.now() + 900 * 1000;
             sessionStorage.setItem('erp_session_expiry_time', expiryTime);
         }
 
         const timerEl = document.getElementById('session-timer');
         const interval = setInterval(() => {
             let timeLeft = Math.floor((expiryTime - Date.now()) / 1000);
-
-            
             if (timeLeft <= 0) {
                 clearInterval(interval);
                 sessionStorage.removeItem('erp_session_expiry_time');
@@ -126,7 +132,7 @@
                         document.getElementById('total-distributed').innerText = data.total_distributed_bags;
                     }
                 }
-                
+
                 let syncResp = await fetch("/api/stock-sync/");
                 if (syncResp.ok) {
                     let syncData = await syncResp.json();
@@ -150,7 +156,7 @@
                             }
                         });
                         if (changed) {
-                            showStockNotification('Center stocks updated.');
+                            showStockNotification('{% trans "Center stocks updated." %}');
                         }
                         return true;
                     }
@@ -166,7 +172,7 @@
             if (icon) icon.style.animation = 'spin 1s linear infinite';
             let success = await fetchStockData();
             if (success) {
-                showStockNotification('Data manually synced to exact current status.');
+                showStockNotification('{% trans "Data manually synced to exact current status." %}');
             }
             if (icon) icon.style.animation = 'none';
         }
@@ -184,8 +190,8 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
         <div>
-            <p class="font-bold text-sm tracking-wide">Stock Updated</p>
-            <p class="text-xs" id="stock-notification-msg">Inventory counts have changed.</p>
+            <p class="font-bold text-sm tracking-wide">{% trans "Stock Updated" %}</p>
+            <p class="text-xs" id="stock-notification-msg">{% trans "Inventory counts have changed." %}</p>
         </div>
     </div>
     <script>

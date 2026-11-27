@@ -1,0 +1,306 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block extra_head %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+{% endblock %}
+
+{% block content %}
+<style>
+    .logo-box { display: none !important; }
+    .white-card { margin-top: 145px; }
+</style>
+
+<div class="absolute top-12 left-6 z-20">
+    <h1 class="text-2xl sm:text-3xl font-black text-black leading-tight">{% trans "Central Urea Bag Token Service" %}</h1>
+    <p class="text-xs sm:text-sm font-bold text-gray-800 mt-0.5">newureabag</p>
+</div>
+
+<div class="white-card w-full rounded-t-[50px] bg-white flex flex-col items-center flex-grow pt-8 px-6 relative">
+    <div class="w-full mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <a href="{% url 'fertilizer_home' %}" class="text-gray-500 hover:text-black font-bold text-sm inline-flex items-center gap-2 transition">
+                &larr; {% trans "Back to Portal Selection" %}
+            </a>
+            {% if authenticated %}
+            <form method="POST" action="{% url 'newureabag' %}" class="inline">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="logout_auth">
+                <button type="submit" class="px-3.5 py-1.5 rounded-full bg-red-100 hover:bg-red-200 text-xs font-bold text-red-700 transition">
+                    {% trans "Lock Console" %}
+                </button>
+            </form>
+            {% endif %}
+        </div>
+
+        {% if messages %}
+        <div class="w-full mb-5 space-y-2">
+            {% for message in messages %}
+            <div class="p-3 rounded-2xl {% if message.tags == 'error' %}bg-red-100 text-red-800{% else %}bg-green-100 text-green-800{% endif %} text-xs font-bold text-center">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if not authenticated %}
+        <div class="w-full max-w-md mx-auto flex flex-col items-center pt-2">
+            <h2 class="text-2xl font-black text-gray-900 mb-1 text-center">{% trans "Authenticate to Mint Urea Bag" %}</h2>
+            <p class="text-xs text-gray-500 mb-6 text-center">
+                {% trans "Enter the authorization password to generate a new Urea Bag QR token in the central database and send it to your device." %}
+            </p>
+
+            <form method="POST" action="{% url 'newureabag' %}" class="w-full">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="auth_and_create">
+                <label class="text-xs text-gray-400 font-bold uppercase tracking-wider ml-2">{% trans "Authorization Password" %}</label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="{% trans 'Enter password (Auth)' %}"
+                    class="input-grey mt-2 mb-4"
+                    required
+                    autofocus
+                >
+                <button type="submit" class="btn-black mt-2">
+                    {% trans "Authenticate & Generate New Urea Bag QR" %}
+                </button>
+            </form>
+        </div>
+
+        {% else %}
+        <div class="space-y-6">
+            <!-- Left Column: Generate & Download Urea Bag QR -->
+            <div class="bg-gray-50 border border-gray-200 rounded-3xl p-6 flex flex-col items-center text-center shadow-sm">
+                <h2 class="text-lg font-bold text-gray-900 mb-1">{% trans "Generated Urea Bag QR Code" %}</h2>
+                <p class="text-xs text-gray-500 mb-4">
+                    {% trans "Each Urea Bag is a unique global token. Scan or download this QR code to track or accept this bag at a Distribution Centre or Farmer slot." %}
+                </p>
+
+                {% if created_bag %}
+                <div class="bg-white border border-gray-200 rounded-2xl p-5 flex flex-col items-center w-full mb-4 shadow-sm">
+                    <div id="qrcode-container" class="p-2 bg-white rounded-xl flex items-center justify-center"></div>
+                    <noscript>
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data={{ created_bag.bag_key }}" alt="QR Code {{ created_bag.bag_key }}" class="w-44 h-44">
+                    </noscript>
+
+                    <p class="text-[11px] font-bold uppercase tracking-widest text-gray-400 mt-3">{% trans "Global Bag Token Key" %}</p>
+                    <p id="current-bag-key" class="text-xl font-black font-mono text-gray-900 mt-0.5 select-all">{{ created_bag.bag_key }}</p>
+
+                    <span class="mt-2 px-3 py-1 rounded-full bg-green-100 text-green-800 text-xs font-bold">
+                        {% trans "Status" %}: {{ created_bag.get_status_display }}
+                    </span>
+
+                    <div class="flex gap-2 mt-4 w-full">
+                        <button
+                            type="button"
+                            onclick="downloadQRCode('{{ created_bag.bag_key }}')"
+                            class="btn-black mt-0 py-2.5 text-xs flex-1"
+                        >
+                            {% trans "Download QR to Device" %}
+                        </button>
+                        <button
+                            type="button"
+                            onclick="navigator.clipboard.writeText('{{ created_bag.bag_key }}'); this.textContent='Copied!';"
+                            class="px-4 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold rounded-xl text-xs transition"
+                        >
+                            {% trans "Copy Key" %}
+                        </button>
+                    </div>
+                </div>
+                {% endif %}
+
+                <form method="POST" action="{% url 'newureabag' %}" class="w-full">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="create">
+                    <button type="submit" class="btn-green mt-0 py-3.5 text-sm">
+                        + {% trans "Generate New Urea Bag QR Code" %}
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right Column: Check Individual Urea Bag Status -->
+            <div class="bg-gray-50 border border-gray-200 rounded-3xl p-6 shadow-sm space-y-4">
+                <div>
+                    <h2 class="text-lg font-bold text-gray-900">{% trans "Check Individual Urea Bag Status" %}</h2>
+                    <p class="text-xs text-gray-500 mt-0.5">
+                        {% trans "Scan a Urea Bag's QR code or enter its key to view its live status in the central database." %}
+                    </p>
+                </div>
+
+                <form id="check-bag-form" method="POST" action="{% url 'newureabag' %}" class="space-y-3">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="check_status">
+                    <div class="flex gap-2">
+                        <input
+                            type="text"
+                            id="check-key-input"
+                            name="bag_key"
+                            value="{{ checked_bag.bag_key|default:created_bag.bag_key|default:'' }}"
+                            placeholder="{% trans 'Enter or scan Bag Key (e.g. UB-...)' %}"
+                            class="input-grey flex-1 font-mono text-sm"
+                            required
+                        >
+                        <button type="submit" class="bg-black text-white px-4 rounded-2xl font-bold text-xs shrink-0">
+                            {% trans "Check Status" %}
+                        </button>
+                    </div>
+                </form>
+
+                <div class="flex gap-2">
+                    <button
+                        type="button"
+                        id="btn-scan-camera"
+                        onclick="startInspectorScanner()"
+                        class="flex-1 py-2.5 px-3 rounded-xl bg-white border border-gray-300 hover:bg-gray-100 text-gray-800 font-bold text-xs transition"
+                    >
+                        {% trans "Scan QR with Camera" %}
+                    </button>
+                    <label class="flex-1 py-2.5 px-3 rounded-xl bg-white border border-gray-300 hover:bg-gray-100 text-gray-800 font-bold text-xs transition text-center cursor-pointer">
+                        <input type="file" accept="image/*" class="hidden" onchange="scanInspectorFile(this)">
+                        <span>{% trans "Upload QR Image" %}</span>
+                    </label>
+                </div>
+                <div id="inspector-reader" class="w-full rounded-2xl overflow-hidden border border-gray-200 hidden"></div>
+
+                {% with target_bag=checked_bag|default:created_bag %}
+                {% if target_bag %}
+                <div id="bag-status-card" class="bg-white border border-gray-200 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between gap-2 border-b border-gray-100 pb-2">
+                        <div>
+                            <span class="text-[10px] uppercase font-bold text-gray-400 block">{% trans "Token Key" %}</span>
+                            <strong class="text-base font-mono text-gray-900">{{ target_bag.bag_key }}</strong>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-green-100 text-green-800">
+                            {{ target_bag.get_status_display }}
+                        </span>
+                    </div>
+
+                    <div class="space-y-2 text-xs">
+                        <div class="p-2.5 rounded-xl border {% if target_bag.status == 'DISPATCHED_TO_CENTRAL_HUB' %}bg-green-50 border-green-300 text-green-900 font-bold{% else %}bg-gray-50 border-gray-200 text-gray-600{% endif %} flex justify-between">
+                            <span>1. {% trans "Dispatched to a Central Hub" %}</span>
+                            <span class="font-mono text-[11px]">✓</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl border {% if target_bag.status == 'DISPATCHED_TO_CENTER' %}bg-green-50 border-green-300 text-green-900 font-bold{% else %}bg-gray-50 border-gray-200 text-gray-600{% endif %} flex justify-between">
+                            <span>2. {% trans "Dispatched to a Distribution Centre" %}</span>
+                            <span class="font-mono text-[11px]">{% if target_bag.dispatched_to_center_at %}✓{% else %}{% trans "Pending" %}{% endif %}</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl border {% if target_bag.status == 'OWNED_BY_CENTER' %}bg-green-50 border-green-300 text-green-900 font-bold{% else %}bg-gray-50 border-gray-200 text-gray-600{% endif %} flex justify-between">
+                            <span>3. {% trans "Owned by a Distribution Centre" %} {% if target_bag.gss_center %}({{ target_bag.gss_center.name }}){% endif %}</span>
+                            <span class="font-mono text-[11px]">{% if target_bag.received_by_center_at %}✓{% else %}{% trans "Pending" %}{% endif %}</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl border {% if target_bag.status == 'ACCEPTED_BY_FARMER' %}bg-green-50 border-green-300 text-green-900 font-bold{% else %}bg-gray-50 border-gray-200 text-gray-600{% endif %} flex justify-between">
+                            <span>4. {% trans "Accepted by a Farmer" %}</span>
+                            <span class="font-mono text-[11px]">{% if target_bag.accepted_by_farmer_at %}✓{% else %}{% trans "Pending" %}{% endif %}</span>
+                        </div>
+                    </div>
+
+                    {% if target_bag.status == 'DISPATCHED_TO_CENTRAL_HUB' %}
+                    <form method="POST" action="{% url 'newureabag' %}" class="pt-2 border-t border-gray-100 flex flex-wrap gap-2">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="dispatch_bag">
+                        <input type="hidden" name="bag_key" value="{{ target_bag.bag_key }}">
+                        <select name="center_id" class="flex-1 bg-gray-100 border border-gray-300 rounded-xl px-3 py-2 text-xs text-gray-800">
+                            <option value="">{% trans "Any Distribution Centre (In Transit)" %}</option>
+                            {% for c in centers %}
+                            <option value="{{ c.id }}">{{ c.name }} ({{ c.branch }})</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit" class="px-3 py-2 bg-black text-white font-bold rounded-xl text-xs">
+                            {% trans "Mark Dispatched to Distribution Centre" %}
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+                {% endif %}
+                {% endwith %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    {% if created_bag %}
+    document.addEventListener('DOMContentLoaded', function() {
+        const container = document.getElementById('qrcode-container');
+        if (container && typeof QRCode !== 'undefined') {
+            container.replaceChildren();
+            new QRCode(container, {
+                text: "{{ created_bag.bag_key }}",
+                width: 180,
+                height: 180,
+                colorDark : "#111827",
+                colorLight : "#ffffff",
+                correctLevel : QRCode.CorrectLevel.H
+            });
+
+            {% if auto_download %}
+            setTimeout(() => {
+                downloadQRCode("{{ created_bag.bag_key }}");
+            }, 400);
+            {% endif %}
+        }
+    });
+    {% endif %}
+
+    function downloadQRCode(bagKey) {
+        const container = document.getElementById('qrcode-container');
+        if (!container) return;
+        const canvas = container.querySelector('canvas');
+        const img = container.querySelector('img');
+        let dataUrl = null;
+        if (canvas) {
+            dataUrl = canvas.toDataURL('image/png');
+        } else if (img && img.src) {
+            dataUrl = img.src;
+        }
+        if (dataUrl) {
+            const link = document.createElement('a');
+            link.download = `${bagKey}.png`;
+            link.href = dataUrl;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    }
+
+    let inspectorScanner = null;
+    function startInspectorScanner() {
+        const readerEl = document.getElementById('inspector-reader');
+        readerEl.classList.remove('hidden');
+        if (inspectorScanner) {
+            inspectorScanner.clear();
+        }
+        inspectorScanner = new Html5QrcodeScanner(
+            "inspector-reader",
+            { fps: 10, qrbox: { width: 200, height: 200 } },
+            false
+        );
+        inspectorScanner.render((decodedText) => {
+            inspectorScanner.clear().then(() => {
+                readerEl.classList.add('hidden');
+                document.getElementById('check-key-input').value = decodedText.trim();
+                document.getElementById('check-bag-form').submit();
+            });
+        });
+    }
+
+    function scanInspectorFile(input) {
+        if (!input.files || input.files.length === 0) return;
+        const file = input.files[0];
+        const html5QrCode = new Html5Qrcode("inspector-reader");
+        html5QrCode.scanFile(file, true)
+            .then(decodedText => {
+                document.getElementById('check-key-input').value = decodedText.trim();
+                document.getElementById('check-bag-form').submit();
+            })
+            .catch(err => {
+                alert("{% trans 'Could not decode QR code from image:' %} " + err);
+            });
+    }
+</script>
+{% endblock %}
+
+{% block logout_timer %}{% endblock %}

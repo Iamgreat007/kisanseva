@@ -2,29 +2,29 @@
 {% load i18n %}
 
 {% block content %}
-<!-- Remove the default margin and logo-box from base by overriding or adding absolute styles -->
 <style>
     .white-card {
-        margin-top: 150px; /* Less margin for dashboard */
+        margin-top: 150px;
     }
     .dashboard-header {
         position: absolute;
-        top: 60px;
-        left: 30px;
+        top: 52px;
+        left: 24px;
+        right: 24px;
         z-index: 20;
     }
+    .logo-box { display: none !important; }
 </style>
 
 <div class="dashboard-header">
-    <h1 class="text-4xl font-black text-black leading-tight">{% trans "Welcome Back!" %}</h1>
-    <h2 class="text-xl font-bold text-black mt-2">{{ farmer.name|upper }}</h2>
+    <h1 class="text-3xl font-black text-black leading-tight">{% trans "Welcome Back!" %}</h1>
+    <h2 class="text-xl font-bold text-black mt-1">{{ farmer.name|upper }}</h2>
 </div>
 
-<div class="white-card w-full rounded-t-[50px] bg-white flex flex-col items-center flex-grow pt-10 px-8 relative">
-    <!-- Small horizontal line at top of white card -->
+<div class="white-card w-full rounded-t-[50px] bg-white flex flex-col items-center flex-grow pt-8 px-6 relative">
     <div class="w-24 h-1 bg-black rounded-full mb-8"></div>
-    
-    <div class="mb-6">
+
+    <div class="mb-4">
         <svg width="60" height="60" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <path d="M 50 90 C 50 90 20 60 20 30 C 20 15 35 10 50 25 C 65 10 80 15 80 30 C 80 60 50 90 50 90 Z" fill="#4d7c2f"/>
           <path d="M 50 25 C 40 40 45 70 50 90 C 55 70 60 40 50 25 Z" fill="#e0f2fe" opacity="0.3"/>
@@ -32,7 +32,7 @@
     </div>
 
     <h3 class="text-xl font-bold text-black text-center mb-10 leading-snug">
-        {% trans "Current Season:" %} {{ season }}
+        {% trans "Current Season:" %}<br>{{ season }}
     </h3>
 
     {% if messages %}
@@ -44,43 +44,39 @@
     {% endif %}
 
     {% if is_penalized %}
-    <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-4 rounded w-full shadow-sm">
+    <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-6 rounded w-full shadow-sm">
         <p class="font-bold">{% trans "Account Penalized" %}</p>
         <p class="text-sm">{% trans "You missed a previous slot. You are forbidden from booking slots until" %} {{ farmer.penalty_until|date:"d F Y" }}.</p>
     </div>
     {% endif %}
 
-    <div class="w-full flex flex-col gap-6 relative">
+    <div class="w-full space-y-4 px-2 relative">
         {% if existing_booking %}
-        <a href="{% url 'farmer_success' ref_id=existing_booking.reference_id %}" class="btn-green relative overflow-hidden text-center block" style="padding: 18px;">
-            {% trans "View Today's Booking" %}
+        <a href="{% url 'farmer_success' ref_id=existing_booking.reference_id %}" class="btn-green block relative overflow-hidden text-center" style="padding: 18px;">
+            <span>{% trans "View Today's Booking" %}</span>
             <svg class="absolute -bottom-4 -right-4 w-16 h-16 opacity-80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
               <path d="M 20 80 C 20 80 80 80 90 40 C 90 20 70 10 50 20 C 30 10 20 20 20 80 Z" fill="#166534"/>
             </svg>
         </a>
         {% else %}
-        <a href="{% url 'farmer_book_slot' %}" class="btn-green relative overflow-hidden block" style="padding: 18px;">
-            {% trans "Book a Slot for Urea" %}
+        <a href="{% url 'farmer_book_slot' %}" class="btn-green block relative overflow-hidden" style="padding: 18px;">
+            <span>{% trans "Book a Slot for Urea" %}</span>
             <svg class="absolute -bottom-4 -right-4 w-16 h-16 opacity-80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
               <path d="M 20 80 C 20 80 80 80 90 40 C 90 20 70 10 50 20 C 30 10 20 20 20 80 Z" fill="#166534"/>
             </svg>
         </a>
         {% endif %}
 
-        <button class="btn-green relative overflow-hidden" style="padding: 18px;" onclick="alert('Allocated bags: {{ farmer.allocated_bags }}\nLand Area: {{ farmer.land_area }} Bigha')">
-            {% trans "View Farm details" %}
+        <button type="button" class="btn-green block relative overflow-hidden" style="padding: 18px;" onclick="alert('{% trans "Allocated bags:" %} {{ farmer.allocated_bags }}\n{% trans "Land Area:" %} {{ farmer.land_area }} {% trans "Bigha" %}')">
+            <span>{% trans "View Farm details" %}</span>
             <svg class="absolute -bottom-4 -right-4 w-16 h-16 opacity-80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
               <path d="M 20 80 C 20 80 80 80 90 40 C 90 20 70 10 50 20 C 30 10 20 20 20 80 Z" fill="#166534"/>
             </svg>
         </button>
 
-        <a href="{% url 'farmer_bookings' %}" class="btn-black relative overflow-hidden block text-center mt-2" style="padding: 18px;">
-            {% trans "View My Bookings" %}
+        <a href="{% url 'farmer_bookings' %}" class="btn-black block relative overflow-hidden text-center rounded-[20px]" style="padding: 18px;">
+            <span>{% trans "View My Bookings" %}</span>
         </a>
     </div>
 </div>
-<!-- Hide the logo box from base layout using CSS inline -->
-<style>
-    .logo-box { display: none !important; }
-</style>
 {% endblock %}
