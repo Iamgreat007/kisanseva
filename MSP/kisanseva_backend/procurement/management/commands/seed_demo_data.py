@@ -24,7 +24,7 @@ class Command(BaseCommand):
             self.stdout.write(self.style.WARNING("=" * 60 + "\n"))
             return
 
-        seed_dir = settings.BASE_DIR.parent / 'seed'
+        seed_dir = getattr(settings, 'MSP_ROOT_DIR', settings.BASE_DIR.parent) / 'seed'
         sys.path.insert(0, str(seed_dir))
 
         from seed_demo_data import seed_demo_data

@@ -35,6 +35,23 @@ MSP_BACKEND_DIR = MSP_ROOT_DIR / 'kisanseva_backend'
 if MSP_BACKEND_DIR.exists() and str(MSP_BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(MSP_BACKEND_DIR))
 
+# Load local .env / .env.local (e.g. pulled by `neon deploy`) without overriding platform env vars
+if not (os.environ.get('VERCEL') or os.environ.get('VERCEL_ENV')):
+    for _env_file in (BASE_DIR.parent.parent / '.env.local', BASE_DIR.parent.parent / '.env'):
+        if _env_file.is_file():
+            try:
+                for _line in _env_file.read_text(encoding='utf-8').splitlines():
+                    _line = _line.strip()
+                    if not _line or _line.startswith('#') or '=' not in _line:
+                        continue
+                    _k, _v = _line.split('=', 1)
+                    _k = _k.strip()
+                    _v = _v.strip().strip('"').strip("'")
+                    if _k and _k not in os.environ:
+                        os.environ[_k] = _v
+            except Exception:
+                pass
+
 SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-dyxxl=&ydlqe2qsa3+@yr1_$!vbs*n-cxllh+u#&5g=^%p_)yo')
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
@@ -122,8 +139,11 @@ def _parse_database_url(url: str) -> dict:
     if scheme in ('postgres', 'postgresql', 'pgsql'):
         query = urllib.parse.parse_qs(parsed.query)
         options = {}
-        if 'sslmode' in query and query['sslmode']:
-            options['sslmode'] = query['sslmode'][0]
+        for opt_key in ('sslmode', 'channel_binding', 'connect_timeout'):
+            if opt_key in query and query[opt_key]:
+                options[opt_key] = query[opt_key][0]
+        # On Vercel serverless + Neon PgBouncer pooler, default CONN_MAX_AGE=0 prevents stale frozen sockets
+        default_conn_age = '0' if IS_VERCEL else '60'
         return {
             'ENGINE': 'django.db.backends.postgresql',
             'NAME': parsed.path.lstrip('/'),
@@ -131,7 +151,7 @@ def _parse_database_url(url: str) -> dict:
             'PASSWORD': urllib.parse.unquote(parsed.password or ''),
             'HOST': parsed.hostname or 'localhost',
             'PORT': str(parsed.port or 5432),
-            'CONN_MAX_AGE': int(os.environ.get('DB_CONN_MAX_AGE', '60')),
+            'CONN_MAX_AGE': int(os.environ.get('DB_CONN_MAX_AGE', default_conn_age)),
             'CONN_HEALTH_CHECKS': True,
             'OPTIONS': options,
         }

@@ -96,9 +96,11 @@ pnpm-debug.log*
 !MSP/kisanseva_frontend/dist/
 !MSP/kisanseva_frontend/dist/**
 
-# Cloud / Vercel local CLI artifacts
+# Cloud / Vercel / Neon local CLI artifacts
 .vercel/
 .vercel_build_output/
+.neon/
+.neon
 
 # IDE, Editor & Agent artifacts
 .vscode/
@@ -116,3 +118,4 @@ pnpm-debug.log*
 *.key
 *.cert
 *.crt
+.neon

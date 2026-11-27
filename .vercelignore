@@ -8,6 +8,11 @@
 .gitignore
 .vercel
 .dockerignore
+.neon
+neon.ts
+node_modules
+package.json
+package-lock.json
 
 # Local Windows Python virtual environments
 kisanseva/Lib

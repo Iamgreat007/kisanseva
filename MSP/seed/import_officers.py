@@ -185,41 +185,55 @@ def import_officers(xlsx_path=None):
     wb.close()
     print(f"Parsed {len(centers_dict)} distinct PACS centers and {len(officer_records)} officers.")
 
-    # 1. Upsert Centers
+    # 1. Bulk-insert Centers & crop links (fast over remote Neon Postgres)
     print("Populating Centers into database...")
-    created_centers = {}
-    for pacs_name, c_data in centers_dict.items():
-        center, _ = Center.objects.update_or_create(
+    existing_centers = {c.name: c for c in Center.objects.all()}
+    new_centers = [
+        Center(
+            center_code=c_data['center_code'],
             name=c_data['name'],
-            defaults={
-                'center_code': c_data['center_code'],
-                'branch_name': c_data['branch_name'],
-                'latitude': c_data['latitude'],
-                'longitude': c_data['longitude'],
-                'address': c_data['address'],
-                'is_active': True,
-            }
+            branch_name=c_data['branch_name'],
+            latitude=c_data['latitude'],
+            longitude=c_data['longitude'],
+            address=c_data['address'],
+            is_active=True,
         )
-        center.crops.set(all_crops)
-        created_centers[pacs_name] = center
+        for pacs_name, c_data in centers_dict.items()
+        if pacs_name not in existing_centers
+    ]
+    if new_centers:
+        Center.objects.bulk_create(new_centers, batch_size=500, ignore_conflicts=True)
 
-    # 2. Upsert Officers with full Center Manager operational authority
+    created_centers = {c.name: c for c in Center.objects.all()}
+    through_model = Center.crops.through
+    crop_links = [
+        through_model(center_id=c.id, crop_id=crop.id)
+        for c in created_centers.values()
+        for crop in all_crops
+    ]
+    if crop_links:
+        through_model.objects.bulk_create(crop_links, batch_size=1000, ignore_conflicts=True)
+
+    # 2. Bulk-insert Officers with full Center Manager operational authority
     print("Populating Officers into database...")
-    officer_objs = []
-    for idx, o in enumerate(officer_records):
+    existing_officers = set(Officer.objects.values_list('sso_id', 'center_id'))
+    new_officers = []
+    for o in officer_records:
         center_obj = created_centers.get(o['pacs_name'])
-        role = 'CENTER_MANAGER'
-        officer, _ = Officer.objects.update_or_create(
+        key = (o['sso_id'], center_obj.id if center_obj else None)
+        if key in existing_officers:
+            continue
+        existing_officers.add(key)
+        new_officers.append(Officer(
             sso_id=o['sso_id'],
             center=center_obj,
-            defaults={
-                'officer_name': o['officer_name'],
-                'mobile_no': o['mobile_no'],
-                'role': role,
-                'is_active': True,
-            }
-        )
-        officer_objs.append(officer)
+            officer_name=o['officer_name'],
+            mobile_no=o['mobile_no'],
+            role='CENTER_MANAGER',
+            is_active=True,
+        ))
+    if new_officers:
+        Officer.objects.bulk_create(new_officers, batch_size=500, ignore_conflicts=True)
 
     final_centers = Center.objects.count()
     final_officers = Officer.objects.count()
