@@ -61,7 +61,7 @@
 
             <div class="mt-4">
                 <label class="font-bold text-gray-700">{% t "Number of Bags to Book:" %}</label>
-                <p class="text-xs text-gray-500 mb-2">{% blocktrans with allocated=farmer.allocated_bags remaining=farmer.remaining_allocation %}You are eligible for {{ allocated }} bags. You have {{ remaining }} remaining.{% endblocktrans %}</p>
+                <p class="text-xs text-gray-500 mb-2">{% t "booking.eligibility_summary" allocated=farmer.allocated_bags remaining=farmer.remaining_allocation %}</p>
                 <input type="number" name="bags" class="w-full p-3 bg-gray-100 rounded-xl font-semibold outline-none text-gray-700" min="1" max="{{ farmer.remaining_allocation }}" value="1" required>
             </div>
 
@@ -108,7 +108,7 @@
             div.className = "bg-white p-4 rounded-xl border border-gray-200 cursor-pointer hover:border-green-500 hover:shadow-md transition flex justify-between items-center";
             div.onclick = () => selectCenter(center);
 
-            const distText = center.distance === -1 ? '{% t "Unknown distance" %}' : center.distance.toFixed(1) + ' km';
+            const distText = center.distance === -1 ? '{% t "Unknown distance" %}' : center.distance.toFixed(1) + ' {% t "unit.km" %}';
 
             const leftDiv = document.createElement('div');
             const nameP = document.createElement('p');

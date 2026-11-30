@@ -1118,5 +1118,36 @@ class ERPAuthBlacklistAndEncryptedV1APITests(TestCase):
         r_dash, _ = f_get(f'/api/farmer/dashboard/?farmer_id={shared_fid}', bearer=msp_token)
         self.assertEqual(r_dash.status_code, 200)
 
+    def test_all_templates_compile_and_book_slot_renders(self):
+        import os
+        from django.conf import settings
+        from django.template.loader import get_template
+
+        # 1. Every single HTML template in KisanSevaAPP/templates MUST parse cleanly
+        tpl_root = os.path.join(settings.BASE_DIR, 'KisanSevaAPP', 'templates')
+        compiled_count = 0
+        for dp, _, fns in os.walk(tpl_root):
+            for fn in fns:
+                if fn.endswith('.html'):
+                    rel = os.path.relpath(os.path.join(dp, fn), tpl_root).replace('\\', '/')
+                    get_template(rel)
+                    compiled_count += 1
+        self.assertGreaterEqual(compiled_count, 25)
+
+        # 2. /farmer/book-slot/ renders 200 in both English and Hindi with interpolated bag quota
+        session = self.client.session
+        session['farmer_logged_in'] = True
+        session['farmer_id'] = self.farmer.farmer_id
+        session.save()
+
+        en_res = self.client.get(reverse('farmer_book_slot'))
+        self.assertEqual(en_res.status_code, 200)
+        self.assertContains(en_res, f"You are eligible for {self.farmer.allocated_bags} bags.")
+
+        self.client.post(reverse('set_app_language'), {'language': 'hi', 'next': '/'})
+        hi_res = self.client.get(reverse('farmer_book_slot'))
+        self.assertEqual(hi_res.status_code, 200)
+        self.assertContains(hi_res, f"आप {self.farmer.allocated_bags} बोरियों के लिए पात्र हैं।")
+
 
 
