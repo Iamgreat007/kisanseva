@@ -352,14 +352,14 @@ class SecurityHandshakeView(APIView):
 
 class MSPAuthLogoutView(APIView):
     """
-    Terminates the MSP session, revokes active token in distributed cache,
-    and emits Clear-Site-Data for complete client-side cleanup.
+    Terminates ONLY the MSP session and revokes its active token in distributed cache,
+    leaving independent FasalSetu sessions and the user's chosen language untouched.
     """
     def post(self, request):
         record = request.session.get('msp_auth')
         if record:
             cache.delete(f"msp_active_session:{record.get('actor_type')}:{record.get('actor_id')}")
-        request.session.flush()
-        response = Response({'message': 'Logged out securely.'})
-        response['Clear-Site-Data'] = '"cookies", "storage", "cache"'
-        return response
+        request.session.pop('msp_auth', None)
+        request.session.pop('msp_pending_farmer_id', None)
+        request.session.save()
+        return Response({'message': 'Logged out securely.'})

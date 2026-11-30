@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import RecaptchaWidget from './RecaptchaWidget';
 import { secureFetch, setAuthToken } from './apiClient';
+import { t, tCrop, tStatus, tUnit } from './i18n';
 
 function LeafBadge() {
   return (
@@ -14,9 +15,9 @@ function LeafBadge() {
 }
 
 export default function AgentPortal({ lang, navigate, onAuthChange, logoutTrigger }) {
-  const isHi = lang === 'hi';
+  const tr = (key, vars) => t(lang, key, vars);
+  const qUnit = tUnit(lang, 'Q');
 
-  // Auth state
   const [officer, setOfficer] = useState(null);
   const [ssoIdInput, setSsoIdInput] = useState('');
   const [otpInput, setOtpInput] = useState('');
@@ -25,18 +26,15 @@ export default function AgentPortal({ lang, navigate, onAuthChange, logoutTrigge
   const [error, setError] = useState('');
   const [statusMsg, setStatusMsg] = useState('');
 
-  // Dashboard state
   const [centerData, setCenterData] = useState(null);
   const [activeTab, setActiveTab] = useState('queue');
 
-  // Scan & Evaluation state
   const [tokenInput, setTokenInput] = useState('');
   const [scannedBooking, setScannedBooking] = useState(null);
   const [provisionalWeight, setProvisionalWeight] = useState('');
   const [finalWeight, setFinalWeight] = useState('');
   const [rejectionReason, setRejectionReason] = useState('');
 
-  // Create Slot state
   const [slotDate, setSlotDate] = useState(new Date().toISOString().split('T')[0]);
   const [slotStart, setSlotStart] = useState('10:00');
   const [slotEnd, setSlotEnd] = useState('13:00');
@@ -44,10 +42,9 @@ export default function AgentPortal({ lang, navigate, onAuthChange, logoutTrigge
   const [slotMaxWeight, setSlotMaxWeight] = useState(400);
   const [slotCrop, setSlotCrop] = useState('WHEAT');
 
-  // Delay Broadcaster state
   const [delaySlotId, setDelaySlotId] = useState('');
   const [delayMinutes, setDelayMinutes] = useState(30);
-  const [delayReason, setDelayReason] = useState('Weighbridge recalibration');
+  const [delayReason, setDelayReason] = useState(() => t(lang, 'msp.agent.defaultDelayReason'));
 
   useEffect(() => {
     if (logoutTrigger > 0) {
@@ -61,7 +58,7 @@ export default function AgentPortal({ lang, navigate, onAuthChange, logoutTrigge
     e.preventDefault();
     setError('');
     if (!recaptchaToken) {
-      setError(isHi ? 'कृपया कैप्चा पूरा करें।' : 'Please complete the CAPTCHA.');
+      setError(tr('msp.farmer.captchaRequired'));
       return;
     }
     setLoading(true);
@@ -74,7 +71,7 @@ export default function AgentPortal({ lang, navigate, onAuthChange, logoutTrigge
           'g-recaptcha-response': recaptchaToken,
         },
       });
-      if (!ok) throw new Error(data.error || 'Agent login failed');
+      if (!ok) throw new Error(data.error || tr('msp.farmer.loginFailed'));
       setAuthToken('AGENT', data.token);
       setOfficer(data.officer);
       onAuthChange(true);
@@ -199,7 +196,7 @@ export default function AgentPortal({ lang, navigate, onAuthChange, logoutTrigge
         },
       });
       if (!ok) throw new Error(data.error || 'Slot creation failed');
-      setStatusMsg(isHi ? 'नया स्लॉट सफलतापूर्वक बनाया गया।' : 'Slot created successfully.');
+      setStatusMsg(tr('msp.agent.slotCreated'));
       await loadDashboard(officer.center_id);
       setActiveTab('queue');
     } catch (err) {
@@ -234,18 +231,15 @@ export default function AgentPortal({ lang, navigate, onAuthChange, logoutTrigge
     }
   };
 
-  // --- LOGIN SCREEN (Identical layout to DistributionSeva agent/login.html) ---
   if (!officer) {
     return (
       <>
         <LeafBadge />
         <div className="white-card w-full rounded-t-[50px] bg-white flex flex-col items-center flex-grow pt-10 px-6 relative" style={{ marginTop: '220px' }}>
           <div className="w-full max-w-md mx-auto flex flex-col items-center">
-            <h1 className="text-3xl font-black text-gray-900 leading-tight">{isHi ? 'अधिकारी' : 'Agent'}</h1>
-            <h1 className="text-3xl font-black text-gray-900 leading-tight">{isHi ? 'लॉगिन' : 'Login'}</h1>
-            <p className="text-gray-500 mt-2 mb-6 text-sm">
-              {isHi ? 'SSOID के साथ साइन इन करें।' : 'Sign in with SSOID.'}
-            </p>
+            <h1 className="text-3xl font-black text-gray-900 leading-tight">{tr('msp.agent.title1')}</h1>
+            <h1 className="text-3xl font-black text-gray-900 leading-tight">{tr('msp.agent.title2')}</h1>
+            <p className="text-gray-500 mt-2 mb-6 text-sm">{tr('msp.agent.signInSub')}</p>
 
             {error && (
               <div role="alert" aria-live="polite" className="w-full mb-4 p-3 rounded-xl bg-red-50 text-red-600 text-xs font-bold text-center">
@@ -255,14 +249,14 @@ export default function AgentPortal({ lang, navigate, onAuthChange, logoutTrigge
 
             <form className="w-full" onSubmit={handleLogin}>
               <label htmlFor="msp-agent-sso" className="block text-xs text-gray-500 font-bold uppercase tracking-wider ml-2">
-                SSOID
+                {tUnit(lang, 'SSOID')}
               </label>
               <input
                 id="msp-agent-sso"
                 type="text"
                 value={ssoIdInput}
                 onChange={(e) => setSsoIdInput(e.target.value)}
-                placeholder="rajendra.sso"
+                placeholder="vijaypal.sso"
                 autoComplete="username"
                 autoCorrect="off"
                 autoCapitalize="none"
@@ -272,10 +266,10 @@ export default function AgentPortal({ lang, navigate, onAuthChange, logoutTrigge
               />
 
               <label htmlFor="msp-agent-otp" className="block text-xs text-gray-500 font-bold uppercase tracking-wider ml-2">
-                {isHi ? 'ओटीपी दर्ज करें' : 'ENTER OTP'}
+                {tr('msp.farmer.enterOtp')}
               </label>
               <p id="msp-agent-otp-hint" className="text-xs text-gray-400 ml-2 mt-1">
-                {isHi ? 'परीक्षण के लिए 123456 का उपयोग करें' : 'Use 123456 for test'}
+                {tr('msp.farmer.otpHint')}
               </p>
               <input
                 id="msp-agent-otp"
@@ -297,7 +291,7 @@ export default function AgentPortal({ lang, navigate, onAuthChange, logoutTrigge
               </div>
 
               <button type="submit" disabled={loading} className="btn-black mt-2 mb-6">
-                {loading ? '...' : isHi ? 'लॉग इन' : 'Log in'}
+                {loading ? '...' : tr('msp.agent.loginBtn')}
               </button>
             </form>
 
@@ -306,7 +300,7 @@ export default function AgentPortal({ lang, navigate, onAuthChange, logoutTrigge
               onClick={() => navigate('/')}
               className="text-xs text-gray-500 hover:text-black font-semibold mt-2"
             >
-              &larr; {isHi ? 'पोर्टल चयन पर वापस जाएँ' : 'Back to Portal Selection'}
+              &larr; {tr('msp.farmer.backPortal')}
             </button>
           </div>
         </div>
@@ -314,7 +308,6 @@ export default function AgentPortal({ lang, navigate, onAuthChange, logoutTrigge
     );
   }
 
-  // --- AUTHENTICATED OFFICER DASHBOARD ---
   const totalProcured = (centerData?.crop_procurement_totals || []).reduce(
     (sum, c) => sum + parseFloat(c.total_quintals || 0),
     0
@@ -323,9 +316,7 @@ export default function AgentPortal({ lang, navigate, onAuthChange, logoutTrigge
   return (
     <>
       <div className="absolute top-12 left-6 right-32 z-20">
-        <h1 className="text-2xl font-black text-black leading-tight">
-          {isHi ? 'अधिकारी डैशबोर्ड' : 'Agent Dashboard'}
-        </h1>
+        <h1 className="text-2xl font-black text-black leading-tight">{tr('msp.agent.dashboard')}</h1>
         <p className="text-xs font-bold text-gray-900 mt-0.5 truncate">
           {centerData?.center?.name || officer.center_name} ({officer.sso_id})
         </p>
@@ -348,29 +339,27 @@ export default function AgentPortal({ lang, navigate, onAuthChange, logoutTrigge
           </div>
         )}
 
-        {/* KPI Cards */}
         <div className="grid grid-cols-3 gap-2 w-full mb-5 text-center">
           <div className="bg-gray-100 rounded-2xl p-3">
-            <p className="text-[10px] font-bold uppercase text-gray-500">{isHi ? 'कुल खरीद' : 'Procured'}</p>
-            <p className="text-lg font-black text-gray-900">{totalProcured.toFixed(1)} Q</p>
+            <p className="text-[10px] font-bold uppercase text-gray-500">{tr('msp.agent.procured')}</p>
+            <p className="text-lg font-black text-gray-900">{totalProcured.toFixed(1)} {qUnit}</p>
           </div>
           <div className="bg-green-100 rounded-2xl p-3">
-            <p className="text-[10px] font-bold uppercase text-green-700">{isHi ? 'कतार' : 'Queue'}</p>
+            <p className="text-[10px] font-bold uppercase text-green-700">{tr('msp.agent.queue')}</p>
             <p className="text-lg font-black text-green-900">{centerData?.total_queue_count || 0}</p>
           </div>
           <div className="bg-blue-50 rounded-2xl p-3">
-            <p className="text-[10px] font-bold uppercase text-blue-700">{isHi ? 'स्लॉट' : 'Slots'}</p>
+            <p className="text-[10px] font-bold uppercase text-blue-700">{tr('msp.agent.slots')}</p>
             <p className="text-lg font-black text-blue-900">{centerData?.today_slots?.length || 0}</p>
           </div>
         </div>
 
-        {/* 4 Tabs */}
         <div className="grid grid-cols-4 gap-1.5 w-full bg-gray-100 p-1 rounded-2xl mb-5 text-xs font-bold">
           {[
-            { id: 'queue', label: isHi ? 'कतार' : 'Queue' },
-            { id: 'scan', label: isHi ? 'क्यूआर' : 'Verify QR' },
-            { id: 'create', label: isHi ? 'नया स्लॉट' : 'New Slot' },
-            { id: 'delay', label: isHi ? 'विलंब' : 'Delay' },
+            { id: 'queue', label: tr('msp.agent.tabQueue') },
+            { id: 'scan', label: tr('msp.agent.tabScan') },
+            { id: 'create', label: tr('msp.agent.tabCreate') },
+            { id: 'delay', label: tr('msp.agent.tabDelay') },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -400,24 +389,25 @@ export default function AgentPortal({ lang, navigate, onAuthChange, logoutTrigge
           </div>
         )}
 
-        {/* TAB: QUEUE & SLOTS */}
         {activeTab === 'queue' && (
           <div className="w-full space-y-4 pb-6">
             <div>
-              <h3 className="text-xs font-bold uppercase text-gray-500 mb-2">
-                {isHi ? 'आज के स्लॉट' : "Today's Slots"}
-              </h3>
+              <h3 className="text-xs font-bold uppercase text-gray-500 mb-2">{tr('msp.agent.todaysSlots')}</h3>
               {(centerData?.today_slots || []).length === 0 ? (
-                <p className="text-xs text-gray-500">{isHi ? 'कोई सक्रिय स्लॉट नहीं।' : 'No slots today.'}</p>
+                <p className="text-xs text-gray-500">{tr('msp.agent.noSlotsToday')}</p>
               ) : (
                 (centerData?.today_slots || []).map((s) => (
                   <div key={s.id} className="p-3.5 bg-gray-50 rounded-2xl border border-gray-200 mb-2 flex justify-between items-center text-xs">
                     <div>
-                      <p className="font-bold text-gray-900">{s.crop_name} &bull; {s.start_time?.slice(0, 5)}-{s.end_time?.slice(0, 5)}</p>
-                      <p className="text-gray-500">{s.booked_farmers}/{s.max_farmers} F &bull; {s.booked_weight}/{s.max_weight} Q</p>
+                      <p className="font-bold text-gray-900">
+                        {tCrop(lang, s.crop_name)} &bull; {s.start_time?.slice(0, 5)}-{s.end_time?.slice(0, 5)}
+                      </p>
+                      <p className="text-gray-500">
+                        {s.booked_farmers}/{s.max_farmers} {tUnit(lang, 'F')} &bull; {s.booked_weight}/{s.max_weight} {qUnit}
+                      </p>
                     </div>
                     <span className="px-2 py-0.5 rounded-full bg-green-100 text-green-800 font-bold text-[10px]">
-                      {s.status}
+                      {tStatus(lang, s.status)}
                     </span>
                   </div>
                 ))
@@ -425,17 +415,15 @@ export default function AgentPortal({ lang, navigate, onAuthChange, logoutTrigge
             </div>
 
             <div>
-              <h3 className="text-xs font-bold uppercase text-gray-500 mb-2">
-                {isHi ? 'लाइव किसान कतार' : 'Live Farmer Queue'}
-              </h3>
+              <h3 className="text-xs font-bold uppercase text-gray-500 mb-2">{tr('msp.agent.liveQueue')}</h3>
               {(centerData?.live_queue || []).length === 0 ? (
-                <p className="text-xs text-gray-500">{isHi ? 'कतार खाली है।' : 'Queue is empty.'}</p>
+                <p className="text-xs text-gray-500">{tr('msp.agent.queueEmpty')}</p>
               ) : (
                 (centerData?.live_queue || []).map((q) => (
                   <div key={q.reference_id} className="p-3 bg-white rounded-xl border border-gray-200 mb-2 flex justify-between items-center text-xs">
                     <div>
                       <p className="font-bold text-gray-900">{q.farmer_name}</p>
-                      <p className="font-mono text-gray-500">{q.reference_id} &bull; {q.declared_weight} Q</p>
+                      <p className="font-mono text-gray-500">{q.reference_id} &bull; {q.declared_weight} {qUnit}</p>
                     </div>
                     <button
                       type="button"
@@ -445,7 +433,7 @@ export default function AgentPortal({ lang, navigate, onAuthChange, logoutTrigge
                       }}
                       className="px-3 py-1.5 bg-gray-900 text-white font-bold rounded-lg text-[11px]"
                     >
-                      {isHi ? 'जांचें' : 'Inspect'}
+                      {tr('msp.agent.inspect')}
                     </button>
                   </div>
                 ))
@@ -454,12 +442,11 @@ export default function AgentPortal({ lang, navigate, onAuthChange, logoutTrigge
           </div>
         )}
 
-        {/* TAB: VERIFY QR & COMPLETE PROCUREMENT */}
         {activeTab === 'scan' && (
           <div className="w-full space-y-4 pb-6">
             <form onSubmit={handleScanToken} className="space-y-3">
               <label htmlFor="agent-token-input" className="block text-xs font-bold text-gray-700">
-                {isHi ? 'बुकिंग संदर्भ आईडी / QR टोकन दर्ज करें' : 'Enter Reference ID / QR Token'}
+                {tr('msp.agent.enterToken')}
               </label>
               <input
                 id="agent-token-input"
@@ -471,17 +458,17 @@ export default function AgentPortal({ lang, navigate, onAuthChange, logoutTrigge
                 required
               />
               <button type="submit" disabled={loading} className="btn-black mt-0 py-3.5 text-sm">
-                {isHi ? 'सत्यापित करें व चेक-इन करें' : 'Verify & Check In'}
+                {tr('msp.agent.verifyCheckIn')}
               </button>
             </form>
 
             {scannedBooking && (
               <div className="p-4 bg-green-50 border border-green-200 rounded-2xl space-y-3 text-xs">
                 <p className="font-black text-green-900 text-sm">
-                  {scannedBooking.reference_id} ({scannedBooking.status})
+                  {scannedBooking.reference_id} ({tStatus(lang, scannedBooking.status)})
                 </p>
-                <p><strong>{isHi ? 'किसान:' : 'Farmer:'}</strong> {scannedBooking.farmer?.full_name}</p>
-                <p><strong>{isHi ? 'फसल:' : 'Crop:'}</strong> {scannedBooking.crop_name} ({scannedBooking.declared_weight} Q)</p>
+                <p><strong>{tr('msp.agent.farmerLabel')}</strong> {scannedBooking.farmer?.full_name}</p>
+                <p><strong>{tr('msp.agent.cropLabel')}</strong> {tCrop(lang, scannedBooking.crop_name)} ({scannedBooking.declared_weight} {qUnit})</p>
 
                 {['CHECKED_IN', 'CONFIRMED', 'VERIFICATION'].includes(scannedBooking.status) && (
                   <div className="space-y-2 pt-2 border-t border-green-200">
@@ -490,22 +477,22 @@ export default function AgentPortal({ lang, navigate, onAuthChange, logoutTrigge
                       step="0.5"
                       value={provisionalWeight}
                       onChange={(e) => setProvisionalWeight(e.target.value)}
-                      placeholder="Provisional Weight (Q)"
+                      placeholder={tr('msp.agent.provisionalWeightPlaceholder')}
                       className="input-grey text-xs"
                     />
                     <input
                       type="text"
                       value={rejectionReason}
                       onChange={(e) => setRejectionReason(e.target.value)}
-                      placeholder={isHi ? 'अस्वीकृति कारण (यदि लागू हो)' : 'Rejection reason (if rejecting)'}
+                      placeholder={tr('msp.agent.rejectionPlaceholder')}
                       className="input-grey text-xs"
                     />
                     <div className="grid grid-cols-2 gap-2">
                       <button type="button" onClick={() => handleEvaluate('APPROVED')} className="py-2.5 bg-green-600 text-white font-bold rounded-xl">
-                        {isHi ? 'स्वीकृत करें' : 'Approve'}
+                        {tr('msp.agent.approve')}
                       </button>
                       <button type="button" onClick={() => handleEvaluate('REJECTED')} className="py-2.5 bg-red-500 text-white font-bold rounded-xl">
-                        {isHi ? 'अस्वीकार करें' : 'Reject'}
+                        {tr('msp.agent.reject')}
                       </button>
                     </div>
                   </div>
@@ -513,9 +500,7 @@ export default function AgentPortal({ lang, navigate, onAuthChange, logoutTrigge
 
                 {scannedBooking.status === 'ACCEPTED' && (
                   <div className="space-y-2 pt-2 border-t border-green-200">
-                    <label className="block font-bold text-gray-700">
-                      {isHi ? 'अंतिम धर्मकांटा वजन (क्विंटल)' : 'Final Weighbridge Weight (Q)'}
-                    </label>
+                    <label className="block font-bold text-gray-700">{tr('msp.agent.finalWeightLabel')}</label>
                     <input
                       type="number"
                       step="0.5"
@@ -524,7 +509,7 @@ export default function AgentPortal({ lang, navigate, onAuthChange, logoutTrigge
                       className="input-grey text-xs"
                     />
                     <button type="button" onClick={handleCompleteProcurement} className="btn-black mt-0 py-3 text-xs">
-                      {isHi ? 'खरीद पूर्ण करें व DBT भेजें' : 'Complete Procurement & Push DBT'}
+                      {tr('msp.agent.completeDbt')}
                     </button>
                   </div>
                 )}
@@ -533,71 +518,69 @@ export default function AgentPortal({ lang, navigate, onAuthChange, logoutTrigge
           </div>
         )}
 
-        {/* TAB: CREATE SLOT */}
         {activeTab === 'create' && (
           <form onSubmit={handleCreateSlot} className="w-full space-y-3 pb-6">
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">{isHi ? 'फसल' : 'Crop'}</label>
+              <label className="block text-xs font-bold text-gray-700 mb-1">{tr('msp.agent.crop')}</label>
               <select value={slotCrop} onChange={(e) => setSlotCrop(e.target.value)} className="input-grey text-sm">
-                <option value="WHEAT">Wheat (गेहूं)</option>
-                <option value="MUSTARD">Mustard (सरसों)</option>
-                <option value="GRAM">Gram (चना)</option>
-                <option value="BAJRA">Bajra (बाजरा)</option>
+                <option value="WHEAT">{tCrop(lang, 'WHEAT')}</option>
+                <option value="MUSTARD">{tCrop(lang, 'MUSTARD')}</option>
+                <option value="GRAM">{tCrop(lang, 'GRAM')}</option>
+                <option value="BAJRA">{tCrop(lang, 'BAJRA')}</option>
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">{isHi ? 'तारीख' : 'Date'}</label>
+              <label className="block text-xs font-bold text-gray-700 mb-1">{tr('msp.agent.date')}</label>
               <input type="date" value={slotDate} onChange={(e) => setSlotDate(e.target.value)} className="input-grey text-sm" required />
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">{isHi ? 'प्रारंभ समय' : 'Start'}</label>
+                <label className="block text-xs font-bold text-gray-700 mb-1">{tr('msp.agent.start')}</label>
                 <input type="time" value={slotStart} onChange={(e) => setSlotStart(e.target.value)} className="input-grey text-sm" required />
               </div>
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">{isHi ? 'समाप्ति समय' : 'End'}</label>
+                <label className="block text-xs font-bold text-gray-700 mb-1">{tr('msp.agent.end')}</label>
                 <input type="time" value={slotEnd} onChange={(e) => setSlotEnd(e.target.value)} className="input-grey text-sm" required />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">{isHi ? 'अधिकतम किसान' : 'Max Farmers'}</label>
+                <label className="block text-xs font-bold text-gray-700 mb-1">{tr('msp.agent.maxFarmers')}</label>
                 <input type="number" min="1" value={slotMaxFarmers} onChange={(e) => setSlotMaxFarmers(e.target.value)} className="input-grey text-sm" required />
               </div>
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">{isHi ? 'अधिकतम वजन (Q)' : 'Max Weight (Q)'}</label>
+                <label className="block text-xs font-bold text-gray-700 mb-1">{tr('msp.agent.maxWeight')}</label>
                 <input type="number" min="1" value={slotMaxWeight} onChange={(e) => setSlotMaxWeight(e.target.value)} className="input-grey text-sm" required />
               </div>
             </div>
             <button type="submit" disabled={loading} className="btn-green mt-2">
-              {isHi ? 'स्लॉट बनाएँ' : 'Create Slot'}
+              {tr('msp.agent.createSlot')}
             </button>
           </form>
         )}
 
-        {/* TAB: DELAY BROADCAST */}
         {activeTab === 'delay' && (
           <form onSubmit={handleBroadcastDelay} className="w-full space-y-3 pb-6">
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">{isHi ? 'स्लॉट चुनें' : 'Select Slot'}</label>
+              <label className="block text-xs font-bold text-gray-700 mb-1">{tr('msp.agent.selectSlot')}</label>
               <select value={delaySlotId} onChange={(e) => setDelaySlotId(e.target.value)} className="input-grey text-sm" required>
                 {(centerData?.today_slots || []).map((s) => (
                   <option key={s.id} value={s.id}>
-                    {s.crop_name} ({s.start_time?.slice(0, 5)}-{s.end_time?.slice(0, 5)})
+                    {tCrop(lang, s.crop_name)} ({s.start_time?.slice(0, 5)}-{s.end_time?.slice(0, 5)})
                   </option>
                 ))}
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">{isHi ? 'विलंब (मिनट)' : 'Delay (Minutes)'}</label>
+              <label className="block text-xs font-bold text-gray-700 mb-1">{tr('msp.agent.delayMinutes')}</label>
               <input type="number" min="5" max="360" value={delayMinutes} onChange={(e) => setDelayMinutes(e.target.value)} className="input-grey text-sm" required />
             </div>
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">{isHi ? 'कारण' : 'Reason'}</label>
+              <label className="block text-xs font-bold text-gray-700 mb-1">{tr('msp.agent.reason')}</label>
               <input type="text" value={delayReason} onChange={(e) => setDelayReason(e.target.value)} className="input-grey text-sm" required />
             </div>
             <button type="submit" disabled={loading} className="btn-black mt-2">
-              {isHi ? 'विलंब सूचना प्रसारित करें' : 'Broadcast Delay'}
+              {tr('msp.agent.broadcastDelay')}
             </button>
           </form>
         )}

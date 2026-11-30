@@ -1,11 +1,10 @@
-{% load i18n %}
-{% get_current_language as CURRENT_LANG %}
+{% load ks_i18n %}
 <!DOCTYPE html>
 <html lang="{{ CURRENT_LANG|default:'en' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% trans "Allocate Stock - ERP Dashboard" %}</title>
+    <title>{% t "Allocate Stock - ERP Dashboard" %}</title>
     <link rel="stylesheet" href="/assets/tailwind-local.css">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -16,57 +15,57 @@
         <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-3">
             <div class="flex items-center gap-3">
                 <h1 class="text-xl sm:text-2xl font-black text-[#6b8e83]">KisanSeva ERP</h1>
-                <a href="{% url 'home' %}" class="text-xs font-bold bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition">&larr; {% trans "Switch App" %}</a>
+                <a href="{% url 'home' %}" class="text-xs font-bold bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition">&larr; {% t "Switch App" %}</a>
             </div>
             <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm">
-                <a href="{% url 'erp_dashboard' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition px-2 py-1">{% trans "Dashboard" %}</a>
-                <a href="{% url 'erp_allocate' %}" class="bg-[#7ed957] text-black px-4 py-2 rounded-lg font-bold hover:bg-[#6ec24c] transition shadow-sm">{% trans "Allocate Stock" %}</a>
-                <a href="{% url 'erp_farmers_list' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition px-2 py-1">{% trans "Farmers" %}</a>
-                <a href="{% url 'erp_blacklist' %}" class="font-bold text-red-700 hover:text-red-900 transition px-2 py-1">{% trans "Blacklisted IPs" %}</a>
-                <a href="{% url 'newureabag' %}" class="font-bold text-emerald-700 hover:text-emerald-900 transition px-2 py-1">{% trans "Urea Bag QR" %}</a>
+                <a href="{% url 'erp_dashboard' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition px-2 py-1">{% t "Dashboard" %}</a>
+                <a href="{% url 'erp_allocate' %}" class="bg-[#7ed957] text-black px-4 py-2 rounded-lg font-bold hover:bg-[#6ec24c] transition shadow-sm">{% t "Allocate Stock" %}</a>
+                <a href="{% url 'erp_farmers_list' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition px-2 py-1">{% t "Farmers" %}</a>
+                <a href="{% url 'erp_blacklist' %}" class="font-bold text-red-700 hover:text-red-900 transition px-2 py-1">{% t "Blacklisted IPs" %}</a>
+                <a href="{% url 'newureabag' %}" class="font-bold text-emerald-700 hover:text-emerald-900 transition px-2 py-1">{% t "Urea Bag QR" %}</a>
 
                 <div id="session-timer" class="text-white font-bold bg-black bg-opacity-80 px-3 py-1.5 rounded-full text-xs shadow-sm font-mono">15:00</div>
-                <a href="{% url 'erp_logout' %}" class="bg-red-500 text-white font-bold px-3.5 py-1.5 rounded-full shadow-sm hover:bg-red-600 transition text-xs">{% trans "Logout" %}</a>
+                <a href="{% url 'erp_logout' %}" class="bg-red-500 text-white font-bold px-3.5 py-1.5 rounded-full shadow-sm hover:bg-red-600 transition text-xs">{% t "Logout" %}</a>
             </div>
         </div>
     </nav>
 
     <div class="max-w-3xl mx-auto p-4 sm:p-6">
-        <a href="{% url 'erp_dashboard' %}" class="text-white font-bold hover:underline mb-4 inline-block">&larr; {% trans "Back to Dashboard" %}</a>
+        <a href="{% url 'erp_dashboard' %}" class="text-white font-bold hover:underline mb-4 inline-block">&larr; {% t "Back to Dashboard" %}</a>
 
-        <h1 class="text-2xl sm:text-3xl font-black text-white mb-2">{% trans "Allocate Stock to Distribution Centres" %}</h1>
+        <h1 class="text-2xl sm:text-3xl font-black text-white mb-2">{% t "Allocate Stock to Distribution Centres" %}</h1>
         <p class="text-sm text-white/90 mb-6 font-medium">
-            {% trans "Allocating stock authorizes the selected Distribution Centre Agent(s) to scan and accept up to the allocated number of Urea Bag QR codes into physical stock." %}
+            {% t "Allocating stock authorizes the selected Distribution Centre Agent(s) to scan and accept up to the allocated number of Urea Bag QR codes into physical stock." %}
         </p>
 
         <form method="POST" action="{% url 'erp_allocate' %}" class="bg-white p-6 sm:p-8 rounded-[30px] shadow-lg border border-gray-100">
             {% csrf_token %}
             <div class="mb-6">
-                <label class="block font-bold text-gray-700 mb-2">{% trans "Bags to Allocate" %}</label>
+                <label class="block font-bold text-gray-700 mb-2">{% t "Bags to Allocate" %}</label>
                 <input type="number" min="1" name="bags" class="w-full bg-gray-100 border border-transparent focus:border-gray-300 rounded-xl p-4 font-semibold outline-none" required>
             </div>
 
             <div class="mb-8">
                 <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
-                    <label class="block font-bold text-gray-700">{% trans "Select Distribution Centers" %}</label>
-                    <input type="text" id="center-search" placeholder="{% trans 'Search centers...' %}" class="w-full sm:w-1/2 bg-gray-100 border border-transparent focus:border-gray-300 rounded-lg p-2 font-semibold outline-none text-sm" onkeyup="filterCenters()">
+                    <label class="block font-bold text-gray-700">{% t "Select Distribution Centers" %}</label>
+                    <input type="text" id="center-search" placeholder="{% t 'Search centers...' %}" class="w-full sm:w-1/2 bg-gray-100 border border-transparent focus:border-gray-300 rounded-lg p-2 font-semibold outline-none text-sm" onkeyup="filterCenters()">
                 </div>
                 <div class="max-h-64 overflow-y-auto border border-gray-100 rounded-xl p-3 sm:p-4 bg-gray-50" id="center-list">
                     {% for center in centers %}
                     <label class="center-item flex flex-wrap items-center justify-between gap-3 mb-2 cursor-pointer p-3 hover:bg-gray-200 rounded-lg transition">
                         <div class="flex items-center gap-3">
                             <input type="checkbox" name="center_ids" value="{{ center.id }}" class="w-5 h-5 text-[#7ed957] rounded border-gray-300 focus:ring-[#7ed957]">
-                            <span class="font-semibold text-gray-800 center-name">{{ center.name }} ({% trans "Stock:" %} <span id="alloc-total-{{ center.id }}">{{ center.total_stock }}</span>)</span>
+                            <span class="font-semibold text-gray-800 center-name">{{ center.name }} ({% t "Stock:" %} <span id="alloc-total-{{ center.id }}">{{ center.total_stock }}</span>)</span>
                         </div>
                         <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-purple-100 text-purple-800" id="alloc-scan-{{ center.id }}">
-                            {% trans "Scanned:" %} {{ center.allocated_bags_scanned }}/{{ center.allocated_bags_target }}
+                            {% t "Scanned:" %} {{ center.allocated_bags_scanned }}/{{ center.allocated_bags_target }}
                         </span>
                     </label>
                     {% endfor %}
                 </div>
             </div>
 
-            <button type="submit" class="w-full bg-[#7ed957] text-black font-black py-4 rounded-xl hover:bg-[#6ec24c] transition shadow-md text-xl">{% trans "Confirm Allocation" %}</button>
+            <button type="submit" class="w-full bg-[#7ed957] text-black font-black py-4 rounded-xl hover:bg-[#6ec24c] transition shadow-md text-xl">{% t "Confirm Allocation" %}</button>
         </form>
     </div>
 

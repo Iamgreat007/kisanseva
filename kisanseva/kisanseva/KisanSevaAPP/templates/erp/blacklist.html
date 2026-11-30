@@ -1,5 +1,4 @@
-{% load i18n %}
-{% get_current_language as CURRENT_LANG %}
+{% load ks_i18n %}
 <!DOCTYPE html>
 <html lang="{{ CURRENT_LANG|default:'en' }}">
 <head>
@@ -16,15 +15,15 @@
         <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-3">
             <div class="flex items-center gap-3">
                 <h1 class="text-xl sm:text-2xl font-black text-[#6b8e83]">KisanSeva ERP</h1>
-                <a href="{% url 'home' %}" class="text-xs font-bold bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition">&larr; {% trans "Switch App" %}</a>
+                <a href="{% url 'home' %}" class="text-xs font-bold bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition">&larr; {% t "Switch App" %}</a>
             </div>
             <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm">
-                <a href="{% url 'erp_dashboard' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition px-2 py-1">{% trans "Dashboard" %}</a>
-                <a href="{% url 'erp_allocate' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition px-2 py-1">{% trans "Allocate Stock" %}</a>
-                <a href="{% url 'erp_farmers_list' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition px-2 py-1">{% trans "Farmers" %}</a>
+                <a href="{% url 'erp_dashboard' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition px-2 py-1">{% t "Dashboard" %}</a>
+                <a href="{% url 'erp_allocate' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition px-2 py-1">{% t "Allocate Stock" %}</a>
+                <a href="{% url 'erp_farmers_list' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition px-2 py-1">{% t "Farmers" %}</a>
                 <a href="{% url 'erp_blacklist' %}" class="bg-red-600 text-white px-4 py-2 rounded-lg font-bold shadow-sm">Blacklisted IPs ({{ devices|length }})</a>
-                <a href="{% url 'newureabag' %}" class="font-bold text-emerald-700 hover:text-emerald-900 transition px-2 py-1">{% trans "Urea Bag QR" %}</a>
-                <a href="{% url 'erp_logout' %}" class="bg-red-500 text-white font-bold px-3.5 py-1.5 rounded-full shadow-sm hover:bg-red-600 transition text-xs">{% trans "Logout" %}</a>
+                <a href="{% url 'newureabag' %}" class="font-bold text-emerald-700 hover:text-emerald-900 transition px-2 py-1">{% t "Urea Bag QR" %}</a>
+                <a href="{% url 'erp_logout' %}" class="bg-red-500 text-white font-bold px-3.5 py-1.5 rounded-full shadow-sm hover:bg-red-600 transition text-xs">{% t "Logout" %}</a>
             </div>
         </div>
     </nav>
@@ -39,7 +38,7 @@
             </div>
             <form method="GET" action="{% url 'erp_blacklist' %}" class="flex gap-2">
                 <input type="text" name="search" value="{{ search_query }}" placeholder="Search IP or reason..." class="px-4 py-2 rounded-lg bg-white text-gray-800 text-sm font-semibold outline-none">
-                <button type="submit" class="bg-[#7ed957] text-black font-bold px-4 py-2 rounded-lg text-sm">{% trans "Search" %}</button>
+                <button type="submit" class="bg-[#7ed957] text-black font-bold px-4 py-2 rounded-lg text-sm">{% t "Search" %}</button>
             </form>
         </div>
 
@@ -61,7 +60,7 @@
                         <th class="p-4 font-black">Device Fingerprint</th>
                         <th class="p-4 font-black">Reason</th>
                         <th class="p-4 font-black">Blocked At</th>
-                        <th class="p-4 font-black text-right">{% trans "Action" %}</th>
+                        <th class="p-4 font-black text-right">{% t "Action" %}</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100 text-sm">

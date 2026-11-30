@@ -161,7 +161,4 @@ class SecurityMiddleware:
         )
         response['Vary'] = 'Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site'
 
-        if request.path in self.LOGOUT_ROUTES:
-            response['Clear-Site-Data'] = '"cookies", "storage", "cache"'
-
         return response

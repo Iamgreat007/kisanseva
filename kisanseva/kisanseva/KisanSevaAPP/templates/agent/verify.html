@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load ks_i18n %}
 
 {% block extra_head %}
 <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
@@ -12,7 +12,7 @@
 </style>
 
 <div class="absolute top-12 left-6 z-20">
-    <h1 class="text-3xl sm:text-4xl font-black text-black leading-tight">{% trans "Verify Booking" %}</h1>
+    <h1 class="text-3xl sm:text-4xl font-black text-black leading-tight">{% t "Verify Booking" %}</h1>
 </div>
 
 <div class="white-card w-full rounded-t-[50px] bg-white flex flex-col flex-grow pt-10 px-6 relative">
@@ -21,18 +21,18 @@
             <div>
                 <form method="POST" action="{% url 'agent_verify' %}" class="w-full mb-6">
                     {% csrf_token %}
-                    <label class="font-bold text-gray-700 text-sm mb-2 block">{% trans "Enter Reference ID / Scan Booking QR" %}</label>
+                    <label class="font-bold text-gray-700 text-sm mb-2 block">{% t "Enter Reference ID / Scan Booking QR" %}</label>
                     <div class="flex gap-2">
                         <input type="text" id="ref_input" name="reference_id" value="{{ booking.reference_id|default:'' }}" class="input-grey w-full" required placeholder="e.g. B1A2B3C4">
-                        <button type="submit" class="bg-black text-white px-6 rounded-xl font-bold">{% trans "Verify" %}</button>
+                        <button type="submit" class="bg-black text-white px-6 rounded-xl font-bold">{% t "Verify" %}</button>
                     </div>
                 </form>
 
                 <div class="w-full flex flex-col items-center">
-                    <p class="text-xs text-gray-400 font-bold uppercase mb-2">{% trans "OR" %}</p>
+                    <p class="text-xs text-gray-400 font-bold uppercase mb-2">{% t "OR" %}</p>
                     <button type="button" id="start-scan" class="btn-green mt-0 bg-blue-600 hover:bg-blue-700 w-full flex items-center justify-center gap-2">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
-                        {% trans "Scan Farmer Booking QR Code" %}
+                        {% t "Scan Farmer Booking QR Code" %}
                     </button>
                     <div id="reader" class="w-full mt-4 rounded-2xl overflow-hidden" style="display: none;"></div>
                 </div>
@@ -50,39 +50,39 @@
                 {% if booking %}
                 <div class="bg-green-50 p-6 rounded-2xl w-full border border-green-200">
                     <div class="flex justify-between items-center mb-3">
-                        <h3 class="text-xl font-black text-green-800">{% trans "Valid Booking!" %}</h3>
+                        <h3 class="text-xl font-black text-green-800">{% t "Valid Booking!" %}</h3>
                         {% if booking.agent_verified %}
-                        <span class="bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full">{% trans "Arrival Verified" %} ✓</span>
+                        <span class="bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full">{% t "Arrival Verified" %} ✓</span>
                         {% endif %}
                     </div>
-                    <p class="text-sm mb-1"><strong>{% trans "Center:" %}</strong> {{ booking.slot.gss_center.name }}</p>
-                    <p class="text-sm mb-1"><strong>{% trans "Farmer:" %}</strong> {{ booking.farmer.name }} ({{ booking.farmer.farmer_id }})</p>
-                    <p class="text-sm mb-1"><strong>{% trans "Date" %}:</strong> {{ booking.slot.date }} {% if booking.slot.start_time and booking.slot.end_time %}{{ booking.slot.start_time }} - {{ booking.slot.end_time }}{% endif %}</p>
-                    <p class="text-sm mb-1"><strong>{% trans "Scanned / Booked:" %}</strong> <span class="font-mono font-black text-lg text-green-900">{{ booking.bags_scanned }} / {{ booking.bags_booked }}</span></p>
-                    <p class="text-sm mb-1"><strong>{% trans "Payment" %}:</strong> {{ booking.get_payment_status_display }}</p>
-                    <p class="text-sm mb-3"><strong>{% trans "Status" %}:</strong> <span class="{% if booking.status == 'DISTRIBUTED' %}text-green-600{% else %}text-orange-500{% endif %} font-bold">{{ booking.get_status_display }}</span></p>
+                    <p class="text-sm mb-1"><strong>{% t "Center:" %}</strong> {{ booking.slot.gss_center.name }}</p>
+                    <p class="text-sm mb-1"><strong>{% t "Farmer:" %}</strong> {{ booking.farmer.name }} ({{ booking.farmer.farmer_id }})</p>
+                    <p class="text-sm mb-1"><strong>{% t "Date" %}:</strong> {{ booking.slot.date }} {% if booking.slot.start_time and booking.slot.end_time %}{{ booking.slot.start_time }} - {{ booking.slot.end_time }}{% endif %}</p>
+                    <p class="text-sm mb-1"><strong>{% t "Scanned / Booked:" %}</strong> <span class="font-mono font-black text-lg text-green-900">{{ booking.bags_scanned }} / {{ booking.bags_booked }}</span></p>
+                    <p class="text-sm mb-1"><strong>{% t "Payment" %}:</strong> {{ booking.get_payment_status_display }}</p>
+                    <p class="text-sm mb-3"><strong>{% t "Status" %}:</strong> <span class="{% if booking.status == 'DISTRIBUTED' %}text-green-600{% else %}text-orange-500{% endif %} font-bold">{{ booking.get_status_display }}</span></p>
 
                     {% if booking.status != 'DISTRIBUTED' %}
                     <div class="p-3 bg-white rounded-xl border border-green-300 text-xs text-green-900 font-semibold mb-3">
-                        {% trans "✓ Farmer's slot booking is verified. The Scan Urea Bag QR button is now active in the farmer's booked slot details view" %} ({{ booking.bags_scanned }}/{{ booking.bags_booked }}).
+                        {% t "✓ Farmer's slot booking is verified. The Scan Urea Bag QR button is now active in the farmer's booked slot details view" %} ({{ booking.bags_scanned }}/{{ booking.bags_booked }}).
                     </div>
                     <form method="POST" action="{% url 'agent_verify' %}" class="mt-2">
                         {% csrf_token %}
                         <input type="hidden" name="reference_id" value="{{ booking.reference_id }}">
                         <input type="hidden" name="action" value="distribute">
                         <button type="submit" class="w-full py-2.5 px-4 bg-gray-800 hover:bg-black text-white rounded-xl text-xs font-bold transition">
-                            {% trans "Complete Distribution Manually (Override)" %}
+                            {% t "Complete Distribution Manually (Override)" %}
                         </button>
                     </form>
                     {% else %}
-                    <p class="text-center font-bold text-green-700 bg-green-100 py-2 rounded-xl mt-3">{{ booking.bags_booked }}/{{ booking.bags_booked }} {% trans "bags distributed" %} ✓</p>
+                    <p class="text-center font-bold text-green-700 bg-green-100 py-2 rounded-xl mt-3">{{ booking.bags_booked }}/{{ booking.bags_booked }} {% t "bags distributed" %} ✓</p>
                     {% endif %}
                 </div>
                 {% endif %}
             </div>
         </div>
 
-        <a href="{% url 'agent_dashboard' %}" class="btn-black mt-auto mb-8 max-w-md mx-auto block text-center">{% trans "Back to Dashboard" %}</a>
+        <a href="{% url 'agent_dashboard' %}" class="btn-black mt-auto mb-8 max-w-md mx-auto block text-center">{% t "Back to Dashboard" %}</a>
     </div>
 </div>
 

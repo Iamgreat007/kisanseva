@@ -212,8 +212,8 @@ export async function secureFetch(url, options = {}, _retried = false) {
     data = rawJson;
   }
 
-  // Auto-retry once if the session handshake rotated on the server
-  if (res.status === 403 && data?.code === 'ENCRYPTION_HANDSHAKE_REQUIRED' && !_retried) {
+  // Auto-retry once if the session handshake or CSRF token rotated (e.g. switching between FasalSetu and MSP)
+  if (res.status === 403 && !_retried) {
     await ensureSecurityHandshake(true);
     return secureFetch(url, options, true);
   }

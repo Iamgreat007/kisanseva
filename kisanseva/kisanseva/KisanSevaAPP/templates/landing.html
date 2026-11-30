@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load ks_i18n %}
 
 {% block content %}
 <style>
@@ -7,30 +7,30 @@
     .white-card { margin-top: 145px; }
 </style>
 <div class="absolute top-12 left-6 z-20">
-    <h1 class="text-3xl font-black text-black leading-tight">{% trans "Welcome" %}</h1>
-    <p class="text-xs font-bold text-gray-900 mt-0.5">{% trans "Fertilizer Distribution Portal" %}</p>
+    <h1 class="text-3xl font-black text-black leading-tight">{% t "Welcome" %}</h1>
+    <p class="text-xs font-bold text-gray-900 mt-0.5">{% t "Fertilizer Distribution Portal" %}</p>
 </div>
 
 <div class="white-card w-full rounded-t-[50px] bg-white flex flex-col flex-grow pt-8 px-6 relative">
     <div class="w-full max-w-md mx-auto">
         <a href="{% url 'home' %}" class="text-gray-500 hover:text-black mb-6 font-bold text-sm inline-flex items-center gap-2 transition">
-            &larr; {% trans "Switch App" %}
+            &larr; {% t "Switch App" %}
         </a>
 
-        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">{% trans "Choose Portal" %}</h2>
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">{% t "Choose Portal" %}</h2>
 
         <div class="w-full space-y-4">
             <a href="{% url 'farmer_login' %}" class="btn-black block text-center shadow-lg mt-0">
-                {% trans "Fasal Setu (Farmer)" %}
+                {% t "Fasal Setu (Farmer)" %}
             </a>
             <a href="{% url 'agent_login' %}" class="btn-green block text-center shadow-lg mt-0">
-                {% trans "Distribution Seva (Agent)" %}
+                {% t "Distribution Seva (Agent)" %}
             </a>
             <a href="{% url 'erp_dashboard' %}" class="bg-teal-700 hover:bg-teal-800 text-white rounded-2xl w-full py-4 font-bold text-base text-center shadow-lg block transition">
-                {% trans "Admin Seva (ERP Portal)" %}
+                {% t "Admin Seva (ERP Portal)" %}
             </a>
             <a href="{% url 'newureabag' %}" class="bg-gray-100 hover:bg-gray-200 text-gray-800 border border-gray-300 rounded-2xl w-full py-3.5 font-bold text-sm text-center block transition">
-                {% trans "Central Urea Bag Token Service" %} (/newureabag)
+                {% t "Central Urea Bag Token Service" %} (/newureabag)
             </a>
         </div>
     </div>

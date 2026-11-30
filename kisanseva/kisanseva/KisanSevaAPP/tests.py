@@ -365,7 +365,7 @@ class SystemWideLanguageAndResponsiveUITests(TestCase):
         # Switch back to English and verify
         self.client.post(reverse('set_language'), {'language': 'en', 'next': '/'})
         home_en = self.client.get(reverse('home'))
-        self.assertContains(home_en, 'FasalSetu & DistributionSeva')
+        self.assertContains(home_en, 'FasalSetu &amp; DistributionSeva')
 
     def test_multi_device_responsive_classes_present(self):
         res = self.client.get(reverse('fertilizer_home'))
@@ -1037,6 +1037,86 @@ class ERPAuthBlacklistAndEncryptedV1APITests(TestCase):
         bl_clear = c_admin.post(f'/api/admin/blacklist/{bl.id}/clear/', data='{}', content_type='application/json', HTTP_AUTHORIZATION=f'Bearer {adm_token}')
         self.assertEqual(bl_clear.status_code, 200)
         self.assertFalse(BlacklistedDevice.objects.filter(ip_address='198.51.100.88').exists())
+
+    def test_json_translations_and_cross_app_urea_msp_independence(self):
+        from decimal import Decimal
+        from unittest.mock import patch
+        from procurement.models import (
+            JanaadhaarFamilyGroup, Farmer as MspFarmer, Crop, Center,
+            Slot as MspSlot, Booking as MspBooking,
+        )
+
+        # 1. Unified translations.json API serves EN & HI keys including MSP statuses, crops, units & ERP strings
+        tr_res = self.client.get(reverse('api_i18n_translations'))
+        self.assertEqual(tr_res.status_code, 200)
+        tr_json = tr_res.json()
+        self.assertEqual(tr_json['hi']['crop.MUSTARD'], 'सरसों')
+        self.assertEqual(tr_json['hi']['status.CONFIRMED'], 'पुष्ट')
+        self.assertEqual(tr_json['hi']['unit.Q'], 'क्विंटल')
+        self.assertEqual(tr_json['hi']['Blacklisted IPs'], 'ब्लैकलिस्ट किए गए आईपी')
+
+        # Switch language via unified JSON switcher -> persists across pages
+        lang_res = self.client.post(reverse('set_app_language'), {'language': 'hi', 'next': '/'})
+        self.assertEqual(lang_res.status_code, 302)
+        home_hi = self.client.get(reverse('home'))
+        self.assertContains(home_hi, 'फसल सेतु एवं वितरण सेवा')
+
+        # 2. Same Farmer ID books Urea in FasalSetu AND books MSP slot independently in the SAME browser session!
+        shared_fid = "V1_FARMER_01"
+        fam = JanaadhaarFamilyGroup.objects.create(janaadhaar_no="9988776655")
+        MspFarmer.objects.create(
+            farmer_id=shared_fid,
+            family_group=fam,
+            full_name="Ramesh Kumar",
+            mobile_no="9876543210",
+            assigned_gss_area="Center Alpha",
+            branch_area="Jaipur North",
+            land_bigha=Decimal('10.00'),
+        )
+        crop = Crop.objects.create(
+            crop_code='MUSTARD', name='Mustard', name_hi='सरसों',
+            department_agency='TILAM', msp_rate=Decimal('5650.00'), yield_multiplier_per_bigha=Decimal('2.20'),
+        )
+        pacs = Center.objects.create(center_code='PACS-IND-1', name='Center Alpha', branch_name='Jaipur North')
+        msp_slot = MspSlot.objects.create(
+            center=pacs, crop=crop, date=timezone.localdate() + timedelta(days=1),
+            start_time=time(9, 0), end_time=time(13, 0), max_farmers=10, max_weight=Decimal('300.00'), status='OPEN',
+        )
+
+        # Book Urea in FasalSetu
+        with patch('KisanSevaAPP.views.verify_recaptcha', return_value=True):
+            self.client.post(reverse('farmer_login'), {'farmer_id': shared_fid, 'g-recaptcha-response': 'ok'})
+        self.client.post(reverse('farmer_otp'), {'otp': '123456'})
+        hold_urea = self.client.post(reverse('farmer_book_slot'), {
+            'slot_id': str(self.slot.id),
+            'bags': '1',
+            'payment_method': 'ONLINE',
+        })
+        self.assertEqual(hold_urea.status_code, 302)
+        self.assertEqual(Booking.objects.filter(farmer=self.farmer).count(), 1)
+
+        # In the EXACT SAME browser session, log into MSP and book an MSP slot -> MUST succeed!
+        f_get, f_post = self._make_encrypted_helpers(self.client)
+        with patch('procurement.views.verify_msp_recaptcha', return_value=True):
+            r_ml, _ = f_post('/api/farmer/auth/login/', {'farmer_id': shared_fid, 'g-recaptcha-response': 'ok'})
+        self.assertEqual(r_ml.status_code, 200)
+        r_mo, d_mo = f_post('/api/farmer/auth/verify-otp/', {'farmer_id': shared_fid, 'otp': '123456'})
+        self.assertEqual(r_mo.status_code, 200)
+        msp_token = d_mo['token']
+
+        r_hold, d_hold = f_post('/api/farmer/bookings/hold/', {
+            'farmer_id': shared_fid,
+            'slot_id': msp_slot.id,
+            'declared_weight': '10.0',
+        }, bearer=msp_token)
+        self.assertEqual(r_hold.status_code, 201)
+        self.assertEqual(MspBooking.objects.filter(farmer__farmer_id=shared_fid).count(), 1)
+
+        # Logging out of FasalSetu MUST NOT wipe the MSP session or reset Hindi language!
+        self.client.get(reverse('farmer_logout'))
+        self.assertEqual(self.client.cookies['django_language'].value, 'hi')
+        r_dash, _ = f_get(f'/api/farmer/dashboard/?farmer_id={shared_fid}', bearer=msp_token)
+        self.assertEqual(r_dash.status_code, 200)
 
 
 

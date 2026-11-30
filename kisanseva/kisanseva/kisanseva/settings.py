@@ -125,6 +125,7 @@ TEMPLATES = [
                 'django.template.context_processors.i18n',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'KisanSevaAPP.i18n.translations_context',
             ],
         },
     },
@@ -162,7 +163,8 @@ def _parse_database_url(url: str) -> dict:
     }
 
 
-DATABASE_URL = os.environ.get('DATABASE_URL', '').strip()
+IS_TEST_RUN = 'test' in sys.argv
+DATABASE_URL = '' if IS_TEST_RUN else os.environ.get('DATABASE_URL', '').strip()
 if DATABASE_URL:
     DATABASES = {'default': _parse_database_url(DATABASE_URL)}
 else:

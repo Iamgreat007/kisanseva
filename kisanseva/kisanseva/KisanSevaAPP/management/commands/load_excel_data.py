@@ -1,9 +1,43 @@
+import hashlib
 import os
 import openpyxl
 from django.core.management.base import BaseCommand
 from django.conf import settings
 from django.db import transaction
 from KisanSevaAPP.models import GSSCenter, Farmer, DistributorAgent
+
+BRANCH_COORDINATES = {
+    'Bagru': (26.8145, 75.5458),
+    'Bassi': (26.8331, 76.0428),
+    'Chaksu': (26.6022, 75.9525),
+    'Chomu': (27.1728, 75.7222),
+    'Dudu': (26.6806, 75.2347),
+    'Govindgarh': (27.2882, 75.6667),
+    'Harmara': (26.9944, 75.7656),
+    'J. Ramgarh': (27.0267, 76.0125),
+    'Jalsu': (27.1350, 75.6880),
+    'Jhotwara': (26.9482, 75.7511),
+    'Kishanpole': (26.9200, 75.8200),
+    'Kotkhawda': (26.5412, 76.0350),
+    'Kotputli': (27.7037, 76.2014),
+    'Paota': (27.5367, 76.1044),
+    'Phagi': (26.5794, 75.5714),
+    'Renwal': (27.1611, 75.3614),
+    'Sambhar': (26.9103, 75.1925),
+    'Sanganer': (26.8042, 75.7725),
+    'Shahpura': (27.3872, 75.9614),
+    'Tunga': (26.7900, 76.1500),
+    'Viratnagar': (27.4300, 76.1800),
+}
+DEFAULT_COORDINATE = (26.9124, 75.7873)
+
+
+def deterministic_coords(seed_text: str, branch: str = '', spread: float = 0.0008):
+    base_lat, base_lon = BRANCH_COORDINATES.get((branch or '').strip(), DEFAULT_COORDINATE)
+    h = int(hashlib.md5(seed_text.encode('utf-8')).hexdigest()[:6], 16)
+    off_lat = ((h % 100) - 50) * spread
+    off_lon = (((h // 100) % 100) - 50) * spread
+    return round(base_lat + off_lat, 6), round(base_lon + off_lon, 6)
 
 
 def _read_sheet_rows(filepath, header_row_1based=1, sheet_name=None):
@@ -70,7 +104,16 @@ class Command(BaseCommand):
                 stock = int(float(raw_stock))
             except (TypeError, ValueError):
                 stock = 0
-            new_centers.append(GSSCenter(name=name, branch=branch, total_stock=stock, cumulative_stock=stock))
+            lat, lon = deterministic_coords(name, branch, spread=0.0009)
+            new_centers.append(GSSCenter(
+                name=name,
+                branch=branch,
+                total_stock=stock,
+                cumulative_stock=stock,
+                latitude=lat,
+                longitude=lon,
+                city=branch or 'Jaipur',
+            ))
 
         if new_centers:
             with transaction.atomic():
@@ -98,12 +141,24 @@ class Command(BaseCommand):
             except (TypeError, ValueError):
                 land_area = 0.0
             gss_name = str(row.get('Assigned GSS Area') or '').strip()
+            center_obj = center_map.get(gss_name)
+            f_lat, f_lon = deterministic_coords(
+                fid,
+                center_obj.branch if center_obj else '',
+                spread=0.0005,
+            )
+            if center_obj and center_obj.latitude and center_obj.longitude:
+                h_f = int(hashlib.md5(fid.encode('utf-8')).hexdigest()[:4], 16)
+                f_lat = round(center_obj.latitude + ((h_f % 40) - 20) * 0.0006, 6)
+                f_lon = round(center_obj.longitude + (((h_f // 40) % 40) - 20) * 0.0006, 6)
             new_farmers.append(Farmer(
                 farmer_id=fid,
                 name=name,
                 gender=gender,
                 land_area=land_area,
-                gss_center=center_map.get(gss_name),
+                gss_center=center_obj,
+                latitude=f_lat,
+                longitude=f_lon,
             ))
 
         if new_farmers:

@@ -1,16 +1,15 @@
 import React from 'react';
+import { t } from './i18n';
 
 export default function LandingPage({ lang, navigate }) {
-  const isHi = lang === 'hi';
-
   return (
     <>
       <div className="absolute top-12 left-6 right-28 z-20">
         <h1 className="text-3xl font-black text-black leading-tight">
-          {isHi ? 'स्वागत है' : 'Welcome'}
+          {t(lang, 'msp.welcome')}
         </h1>
         <p className="text-xs font-bold text-gray-900 mt-1">
-          {isHi ? 'किसान सेवा एमएसपी पोर्टल' : 'KisanSeva MSP Portal'}
+          {t(lang, 'msp.portalTitle')}
         </p>
       </div>
 
@@ -20,11 +19,11 @@ export default function LandingPage({ lang, navigate }) {
             href="/"
             className="text-gray-500 hover:text-black mb-6 font-bold text-sm inline-flex items-center gap-2 transition"
           >
-            &larr; {isHi ? 'ऐप बदलें' : 'Switch App'}
+            &larr; {t(lang, 'msp.switchApp')}
           </a>
 
           <h2 className="text-2xl font-bold text-gray-800 mb-6 text-center">
-            {isHi ? 'पोर्टल चुनें' : 'Choose Portal'}
+            {t(lang, 'msp.choosePortal')}
           </h2>
 
           <div className="w-full space-y-4">
@@ -33,7 +32,7 @@ export default function LandingPage({ lang, navigate }) {
               onClick={() => navigate('/farmer')}
               className="btn-black block text-center shadow-lg mt-0"
             >
-              {isHi ? 'किसान पोर्टल (MSP)' : 'MSP Farmer Portal'}
+              {t(lang, 'msp.farmerPortalBtn')}
             </button>
 
             <button
@@ -41,7 +40,7 @@ export default function LandingPage({ lang, navigate }) {
               onClick={() => navigate('/agent')}
               className="btn-green block text-center shadow-lg mt-0"
             >
-              {isHi ? 'खरीद केंद्र अधिकारी (PACS)' : 'PACS Center Officer'}
+              {t(lang, 'msp.officerPortalBtn')}
             </button>
 
             <button
@@ -49,7 +48,7 @@ export default function LandingPage({ lang, navigate }) {
               onClick={() => navigate('/admin')}
               className="bg-teal-700 hover:bg-teal-800 text-white rounded-2xl w-full py-4 font-bold text-base text-center shadow-lg block transition"
             >
-              {isHi ? 'मास्टर एडमिन (MSP ERP)' : 'Master Admin (MSP ERP)'}
+              {t(lang, 'msp.adminPortalBtn')}
             </button>
           </div>
         </div>

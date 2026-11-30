@@ -4,6 +4,7 @@ import FarmerPortal from './FarmerPortal';
 import AgentPortal from './AgentPortal';
 import MasterAdminPortal from './MasterAdminPortal';
 import { ensureSecurityHandshake, secureLogout } from './apiClient';
+import { getInitialLang, t } from './i18n';
 
 function LeafLogo({ className = 'w-16 h-16' }) {
   return (
@@ -32,21 +33,8 @@ export default function App() {
     return p === '' ? '/' : p;
   };
 
-  // Read unified language chosen once on the first gateway screen (/)
-  const [lang] = useState(() => {
-    try {
-      const cookieMatch = document.cookie.match(/(?:^|;\s*)django_language=([a-zA-Z-]+)/);
-      if (cookieMatch) {
-        const code = cookieMatch[1].toLowerCase().startsWith('hi') ? 'hi' : 'en';
-        localStorage.setItem('kisanseva_lang', code);
-        return code;
-      }
-      const saved = (localStorage.getItem('kisanseva_lang') || 'en').toLowerCase();
-      return saved.startsWith('hi') ? 'hi' : 'en';
-    } catch {
-      return 'en';
-    }
-  });
+  // Read unified language chosen once on the first gateway screen (/) from translations.json
+  const [lang] = useState(() => getInitialLang());
 
   const [currentPath, setCurrentPath] = useState(getCleanPath());
   const [showSplash, setShowSplash] = useState(true);
@@ -150,10 +138,10 @@ export default function App() {
               <LeafLogo className="w-16 h-16 animate-sway" />
             </div>
             <h1 className="text-white text-4xl font-extrabold tracking-widest drop-shadow-md animate-fade-in-up">
-              KisanSeva
+              {t(lang, 'msp.brandName')}
             </h1>
             <p className="text-white text-xs opacity-90 font-semibold mt-2 tracking-wider">
-              {lang === 'hi' ? 'भारतीय कृषि को सशक्त बनाना' : 'Securing Indian Agriculture'}
+              {t(lang, 'msp.tagline')}
             </p>
           </div>
           <div className="w-48 h-1.5 bg-green-800 rounded-full mt-12 overflow-hidden relative">
@@ -179,7 +167,7 @@ export default function App() {
               href="/"
               className="bg-black/80 hover:bg-black text-white font-bold px-3.5 py-1.5 rounded-full shadow-md transition text-xs"
             >
-              &larr; {lang === 'hi' ? 'ऐप बदलें' : 'Switch App'}
+              &larr; {t(lang, 'msp.switchApp')}
             </a>
           ) : (
             <>
@@ -191,7 +179,7 @@ export default function App() {
                 onClick={handleGlobalLogout}
                 className="bg-red-500 hover:bg-red-600 text-white font-bold px-3.5 py-1.5 rounded-full shadow-md transition text-xs"
               >
-                {lang === 'hi' ? 'लॉग आउट' : 'Logout'}
+                {t(lang, 'msp.logout')}
               </button>
             </>
           )}

@@ -1,11 +1,10 @@
-{% load i18n %}
-{% get_current_language as CURRENT_LANG %}
+{% load ks_i18n %}
 <!DOCTYPE html>
 <html lang="{{ CURRENT_LANG|default:'en' }}" dir="{{ LANGUAGE_BIDI|yesno:'rtl,ltr' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% trans "KisanSeva - Fasal Setu" %}</title>
+    <title>{% t "KisanSeva - Fasal Setu" %}</title>
     <link rel="stylesheet" href="/assets/tailwind-local.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -195,7 +194,7 @@
                 </svg>
             </div>
             <h1 class="text-white text-4xl font-extrabold tracking-widest drop-shadow-md animate-fade-in-up">FasalSetu</h1>
-            <p class="text-white text-xs opacity-75 font-semibold mt-2 tracking-wider">{% trans "Securing Indian Agriculture" %}</p>
+            <p class="text-white text-xs opacity-75 font-semibold mt-2 tracking-wider">{% t "Securing Indian Agriculture" %}</p>
         </div>
 
         <div class="w-48 h-1.5 bg-green-800 rounded-full mt-12 overflow-hidden relative">
@@ -220,7 +219,7 @@
             {% block top_controls %}
             {% if not request.session.farmer_logged_in and not request.session.agent_logged_in and not request.user.is_authenticated %}
             <a href="{% url 'home' %}" class="bg-black/80 hover:bg-black text-white font-bold px-3.5 py-1.5 rounded-full shadow-md transition text-xs">
-                &larr; {% trans "Switch App" %}
+                &larr; {% t "Switch App" %}
             </a>
             {% endif %}
             {% endblock %}
@@ -231,13 +230,13 @@
                 <svg id="sync-icon" xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                 </svg>
-                <span class="hidden sm:inline">{% trans "Sync Data" %}</span>
+                <span class="hidden sm:inline">{% t "Sync Data" %}</span>
             </button>
             <div id="session-timer" class="text-white font-bold bg-black/75 px-3 py-1.5 rounded-full text-xs shadow-md font-mono">15:00</div>
             {% if 'agent' in request.path %}
-                <a href="{% url 'agent_logout' %}" class="bg-red-500 text-white font-bold px-3.5 py-1.5 rounded-full shadow-md hover:bg-red-600 transition text-xs">{% trans "Logout" %}</a>
+                <a href="{% url 'agent_logout' %}" class="bg-red-500 text-white font-bold px-3.5 py-1.5 rounded-full shadow-md hover:bg-red-600 transition text-xs">{% t "Logout" %}</a>
             {% else %}
-                <a href="{% url 'farmer_logout' %}" class="bg-red-500 text-white font-bold px-3.5 py-1.5 rounded-full shadow-md hover:bg-red-600 transition text-xs">{% trans "Logout" %}</a>
+                <a href="{% url 'farmer_logout' %}" class="bg-red-500 text-white font-bold px-3.5 py-1.5 rounded-full shadow-md hover:bg-red-600 transition text-xs">{% t "Logout" %}</a>
             {% endif %}
             <script>
                 let expiryTime = sessionStorage.getItem('session_expiry_time');
@@ -274,8 +273,8 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
         <div>
-            <p class="font-bold text-sm tracking-wide">{% trans "Stock Updated" %}</p>
-            <p class="text-xs" id="stock-notification-msg">{% trans "Inventory counts have changed." %}</p>
+            <p class="font-bold text-sm tracking-wide">{% t "Stock Updated" %}</p>
+            <p class="text-xs" id="stock-notification-msg">{% t "Inventory counts have changed." %}</p>
         </div>
     </div>
 
@@ -289,10 +288,10 @@
             }).catch(function() {});
         }
 
-        // Keep localStorage language and cookie in sync with Django's active language
+        // Keep localStorage language and cookie in sync with unified JSON translations active language
         try {
-            const activeDjangoLang = "{{ CURRENT_LANG|default:'en'|slice:':2' }}";
-            if (activeDjangoLang === 'hi' || activeDjangoLang === 'en') {
+            const activeDjangoLang = "{{ CURRENT_LANG|default:'en'|escapejs }}";
+            if (activeDjangoLang) {
                 localStorage.setItem('kisanseva_lang', activeDjangoLang);
                 document.cookie = 'django_language=' + activeDjangoLang + '; path=/; max-age=31536000; SameSite=Lax';
             }
@@ -327,7 +326,7 @@
             if (icon) icon.style.animation = 'spin 1s linear infinite';
             let success = await fetchStockData();
             if (success) {
-                showStockNotification("{% trans 'Data manually synced to exact current status.' %}");
+                showStockNotification("{% t 'Data manually synced to exact current status.' %}");
             }
             if (icon) icon.style.animation = 'none';
         }

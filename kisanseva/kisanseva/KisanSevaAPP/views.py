@@ -18,6 +18,7 @@ from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 
+from .i18n import get_supported_languages, load_translations, normalize_lang
 from .middleware import clear_blacklisted_device_cache
 from .models import BlacklistedDevice, Booking, DistributorAgent, Farmer, GSSCenter, Slot, UreaBag
 
@@ -88,6 +89,41 @@ def language_select(request):
     ):
         raw_next = '/fertilizer/'
     return render(request, 'language_select.html', {'next_url': raw_next})
+
+
+def set_app_language(request):
+    """
+    Unified language switcher backed by KisanSevaAPP/translations.json.
+    Supports any language code defined under `translations.json["languages"]`
+    without requiring Django .po/.mo recompilation.
+    """
+    raw_next = request.POST.get('next') or request.GET.get('next') or '/'
+    if not url_has_allowed_host_and_scheme(
+        url=raw_next,
+        allowed_hosts={request.get_host()},
+        require_https=request.is_secure(),
+    ):
+        raw_next = '/'
+
+    chosen = normalize_lang(request.POST.get('language') or request.GET.get('language'))
+    if chosen not in get_supported_languages():
+        chosen = 'en'
+
+    request.session['ks_language'] = chosen
+    response = redirect(raw_next)
+    response.set_cookie(
+        'django_language',
+        chosen,
+        max_age=365 * 24 * 3600,
+        path='/',
+        samesite='Lax',
+    )
+    return response
+
+
+def api_i18n_translations(request):
+    """Returns the master translations.json dictionary for unified multi-app i18n."""
+    return JsonResponse(load_translations())
 
 
 # --- UREA BAG GLOBAL TOKEN SYSTEM (newureabag) ---
@@ -832,7 +868,15 @@ def farmer_file_late_notice(request, booking_id):
 
 
 def farmer_logout(request):
-    request.session.flush()
+    """Logs out ONLY FasalSetu farmer state without disturbing independent MSP sessions or language."""
+    fid = request.session.get('farmer_id')
+    if fid:
+        Farmer.objects.filter(farmer_id=fid, current_session_key=request.session.session_key).update(
+            current_session_key=None
+        )
+    for k in ('farmer_logged_in', 'farmer_id', 'pending_farmer_id'):
+        request.session.pop(k, None)
+    request.session.save()
     return redirect('farmer_login')
 
 
@@ -1220,7 +1264,15 @@ def agent_handle_late_notice(request, booking_id):
 
 
 def agent_logout(request):
-    request.session.flush()
+    """Logs out ONLY DistributionSeva agent state without disturbing independent MSP sessions or language."""
+    ssoid = request.session.get('agent_ssoid')
+    if ssoid:
+        DistributorAgent.objects.filter(ssoid=ssoid, current_session_key=request.session.session_key).update(
+            current_session_key=None
+        )
+    for k in ('agent_logged_in', 'agent_ssoid', 'pending_agent_ssoid'):
+        request.session.pop(k, None)
+    request.session.save()
     return redirect('agent_login')
 
 
@@ -1402,8 +1454,16 @@ def erp_allocate(request):
 
 
 def erp_logout(request):
+    """Logs out ONLY Django ERP superuser while preserving language and independent MSP state."""
+    preserved = {
+        k: request.session.get(k)
+        for k in ('ks_language', 'msp_auth', '_msp_aes_key_b64', '_msp_aes_kid', '_msp_aes_ua')
+        if k in request.session
+    }
     logout(request)
-    request.session.flush()
+    for k, v in preserved.items():
+        request.session[k] = v
+    request.session.save()
     return redirect('erp_login')
 
 

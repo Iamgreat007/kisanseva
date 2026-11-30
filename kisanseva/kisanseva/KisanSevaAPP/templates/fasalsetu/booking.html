@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load ks_i18n %}
 
 {% block content %}
 <style>
@@ -16,17 +16,17 @@
 </style>
 
 <div class="booking-header">
-    <h1 class="text-4xl font-black text-black leading-tight">{% trans "Urea Slot" %}</h1>
-    <h1 class="text-4xl font-black text-black leading-tight">{% trans "Booking" %}</h1>
+    <h1 class="text-4xl font-black text-black leading-tight">{% t "Urea Slot" %}</h1>
+    <h1 class="text-4xl font-black text-black leading-tight">{% t "Booking" %}</h1>
 </div>
 
 <div class="white-card w-full rounded-t-[50px] bg-white flex flex-col flex-grow pt-10 px-6 relative">
     <div class="w-full flex flex-col flex-grow">
         <div class="flex flex-wrap justify-between items-center gap-2 mb-6">
             <h3 class="text-xl font-bold text-black leading-tight">
-                {% trans "Select Distribution centre closest to you" %}
+                {% t "Select Distribution centre closest to you" %}
             </h3>
-            <a href="{% url 'farmer_dashboard' %}" class="text-xs font-bold text-gray-600 hover:text-black underline">&larr; {% trans "Back to Dashboard" %}</a>
+            <a href="{% url 'farmer_dashboard' %}" class="text-xs font-bold text-gray-600 hover:text-black underline">&larr; {% t "Back to Dashboard" %}</a>
         </div>
 
         {% if messages %}
@@ -42,7 +42,7 @@
             <input type="hidden" name="slot_id" id="selected_slot_id" required>
 
             <div id="step1-centers" class="bg-gray-50 rounded-[30px] p-5 mb-4 shadow-sm border border-gray-100">
-                <p class="text-sm font-bold text-gray-800 mb-4">{% trans "Step 1: Select a Distribution Center" %}</p>
+                <p class="text-sm font-bold text-gray-800 mb-4">{% t "Step 1: Select a Distribution Center" %}</p>
                 <div id="centers-list" class="space-y-3 max-h-[280px] overflow-y-auto pr-1">
                     <!-- Centers populated safely via DOM API -->
                 </div>
@@ -50,8 +50,8 @@
 
             <div id="step2-slots" class="bg-[#6b8e83] rounded-[30px] p-5 mb-4 shadow-md hidden">
                 <div class="flex justify-between items-center mb-4">
-                    <p class="text-sm font-bold text-white">{% trans "Step 2: Select a Slot" %}</p>
-                    <button type="button" onclick="showCenters()" class="text-xs bg-white text-gray-800 px-3 py-1 rounded-full font-bold">{% trans "Change Center" %}</button>
+                    <p class="text-sm font-bold text-white">{% t "Step 2: Select a Slot" %}</p>
+                    <button type="button" onclick="showCenters()" class="text-xs bg-white text-gray-800 px-3 py-1 rounded-full font-bold">{% t "Change Center" %}</button>
                 </div>
                 <p id="selected-center-name" class="text-xs text-white mb-4 opacity-90 font-semibold"></p>
                 <div id="slots-grid" class="grid grid-cols-2 gap-3 max-h-[280px] overflow-y-auto pr-1">
@@ -60,22 +60,22 @@
             </div>
 
             <div class="mt-4">
-                <label class="font-bold text-gray-700">{% trans "Number of Bags to Book:" %}</label>
+                <label class="font-bold text-gray-700">{% t "Number of Bags to Book:" %}</label>
                 <p class="text-xs text-gray-500 mb-2">{% blocktrans with allocated=farmer.allocated_bags remaining=farmer.remaining_allocation %}You are eligible for {{ allocated }} bags. You have {{ remaining }} remaining.{% endblocktrans %}</p>
                 <input type="number" name="bags" class="w-full p-3 bg-gray-100 rounded-xl font-semibold outline-none text-gray-700" min="1" max="{{ farmer.remaining_allocation }}" value="1" required>
             </div>
 
             <div class="mt-4">
-                <label class="font-bold text-gray-700">{% trans "Payment Method:" %}</label>
-                <p class="text-xs text-gray-500 mb-2">{% trans "Choose how you would like to pay at the center" %}</p>
+                <label class="font-bold text-gray-700">{% t "Payment Method:" %}</label>
+                <p class="text-xs text-gray-500 mb-2">{% t "Choose how you would like to pay at the center" %}</p>
                 <select name="payment_method" class="w-full p-3 bg-gray-100 rounded-xl font-semibold outline-none text-gray-700">
-                    <option value="ONLINE">{% trans "Pay Online" %}</option>
-                    <option value="COD">{% trans "Cash on Delivery" %}</option>
+                    <option value="ONLINE">{% t "Pay Online" %}</option>
+                    <option value="COD">{% t "Cash on Delivery" %}</option>
                 </select>
             </div>
 
             <button type="submit" class="btn-green text-black font-black text-xl py-4 rounded-[40px] shadow-lg bg-[#7ed957] hover:bg-[#6ec24c] transition mt-8 mb-6">
-                {% trans "NEXT" %}
+                {% t "NEXT" %}
             </button>
         </form>
     </div>
@@ -99,7 +99,7 @@
         if (centersData.length === 0) {
             const emptyP = document.createElement('p');
             emptyP.className = 'text-sm text-gray-500 col-span-full';
-            emptyP.textContent = '{% trans "No centers available." %}';
+            emptyP.textContent = '{% t "No centers available." %}';
             centersListEl.appendChild(emptyP);
             return;
         }
@@ -108,7 +108,7 @@
             div.className = "bg-white p-4 rounded-xl border border-gray-200 cursor-pointer hover:border-green-500 hover:shadow-md transition flex justify-between items-center";
             div.onclick = () => selectCenter(center);
 
-            const distText = center.distance === -1 ? '{% trans "Unknown distance" %}' : center.distance.toFixed(1) + ' km';
+            const distText = center.distance === -1 ? '{% t "Unknown distance" %}' : center.distance.toFixed(1) + ' km';
 
             const leftDiv = document.createElement('div');
             const nameP = document.createElement('p');
@@ -153,7 +153,7 @@
         if (selectedCenter.slots.length === 0) {
             const emptyP = document.createElement('p');
             emptyP.className = 'text-sm text-white col-span-full';
-            emptyP.textContent = '{% trans "No slots available for this center." %}';
+            emptyP.textContent = '{% t "No slots available for this center." %}';
             slotsGridEl.appendChild(emptyP);
             return;
         }
@@ -177,7 +177,7 @@
 
             const stockP = document.createElement('p');
             stockP.className = 'text-xs mt-2 bg-black bg-opacity-20 px-2 py-1 rounded-full font-bold';
-            stockP.textContent = `{% trans "Stock:" %} ${slot.available_bags}`;
+            stockP.textContent = `{% t "Stock:" %} ${slot.available_bags}`;
 
             div.appendChild(dateP);
             div.appendChild(timeP);
@@ -205,7 +205,7 @@
     document.querySelector('form').addEventListener('submit', function(e) {
         if (!selectedSlotId) {
             e.preventDefault();
-            alert('{% trans "Please select a distribution center and an available slot before proceeding." %}');
+            alert('{% t "Please select a distribution center and an available slot before proceeding." %}');
         }
     });
 
@@ -229,7 +229,7 @@
 
         if (changed) {
             if (typeof showStockNotification === 'function') {
-                showStockNotification('{% trans "Slot availability has been updated." %}');
+                showStockNotification('{% t "Slot availability has been updated." %}');
             }
             if (!step2El.classList.contains('hidden') && selectedCenter) {
                 renderSlots();

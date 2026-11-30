@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load ks_i18n %}
 
 {% block content %}
 <style>
@@ -8,7 +8,7 @@
 </style>
 
 <div class="absolute top-12 left-6 z-20">
-    <h1 class="text-3xl sm:text-4xl font-black text-black leading-tight">{% trans "Create Slot" %}</h1>
+    <h1 class="text-3xl sm:text-4xl font-black text-black leading-tight">{% t "Create Slot" %}</h1>
 </div>
 
 <div class="white-card w-full rounded-t-[50px] bg-white flex flex-col flex-grow pt-10 px-6 relative">
@@ -24,31 +24,31 @@
         <form method="POST" action="{% url 'agent_create_slot' %}" class="w-full">
             {% csrf_token %}
             <div class="mb-4">
-                <label class="font-bold text-gray-700 text-sm mb-2 block">{% trans "Date" %}</label>
+                <label class="font-bold text-gray-700 text-sm mb-2 block">{% t "Date" %}</label>
                 <input type="date" name="date" id="date_input" class="input-grey w-full" required>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                 <div>
-                    <label class="font-bold text-gray-700 text-sm mb-2 block">{% trans "Start Time" %}</label>
+                    <label class="font-bold text-gray-700 text-sm mb-2 block">{% t "Start Time" %}</label>
                     <input type="time" name="start_time" class="input-grey w-full" required>
                 </div>
                 <div>
-                    <label class="font-bold text-gray-700 text-sm mb-2 block">{% trans "End Time" %}</label>
+                    <label class="font-bold text-gray-700 text-sm mb-2 block">{% t "End Time" %}</label>
                     <input type="time" name="end_time" class="input-grey w-full" required>
                 </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                 <div>
-                    <label class="font-bold text-gray-700 text-sm mb-2 block">{% trans "Max Farmers Allowed" %}</label>
+                    <label class="font-bold text-gray-700 text-sm mb-2 block">{% t "Max Farmers Allowed" %}</label>
                     <input type="number" name="max_farmers" class="input-grey w-full" min="1" required>
                 </div>
                 <div>
-                    <label class="font-bold text-gray-700 text-sm mb-2 block">{% trans "Bags to Allocate" %} (Max: {{ agent.gss_center.unallocated_stock }})</label>
+                    <label class="font-bold text-gray-700 text-sm mb-2 block">{% t "Bags to Allocate" %} (Max: {{ agent.gss_center.unallocated_stock }})</label>
                     <input type="number" name="max_bags" class="input-grey w-full" min="1" max="{{ agent.gss_center.unallocated_stock }}" required>
                 </div>
             </div>
-            <button type="submit" class="btn-green mt-2">{% trans "Create Slot" %}</button>
-            <a href="{% url 'agent_dashboard' %}" class="btn-black block text-center mt-3 mb-6">{% trans "Cancel" %}</a>
+            <button type="submit" class="btn-green mt-2">{% t "Create Slot" %}</button>
+            <a href="{% url 'agent_dashboard' %}" class="btn-black block text-center mt-3 mb-6">{% t "Cancel" %}</a>
         </form>
     </div>
     <script>

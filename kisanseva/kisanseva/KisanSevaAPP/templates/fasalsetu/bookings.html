@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load ks_i18n %}
 
 {% block content %}
 <style>
@@ -16,8 +16,8 @@
 </style>
 
 <div class="header-box">
-    <h1 class="text-3xl sm:text-4xl font-black text-black leading-tight">{% trans "My Bookings" %}</h1>
-    <a href="{% url 'farmer_dashboard' %}" class="text-black font-bold text-sm sm:text-base mt-1 inline-block underline">&larr; {% trans "Back to Dashboard" %}</a>
+    <h1 class="text-3xl sm:text-4xl font-black text-black leading-tight">{% t "My Bookings" %}</h1>
+    <a href="{% url 'farmer_dashboard' %}" class="text-black font-bold text-sm sm:text-base mt-1 inline-block underline">&larr; {% t "Back to Dashboard" %}</a>
 </div>
 
 <div class="white-card w-full rounded-t-[50px] bg-white flex flex-col flex-grow pt-10 px-6 relative">
@@ -41,19 +41,19 @@
                         </div>
                         <div>
                             {% if b.status == 'BOOKED' %}
-                            <span class="bg-blue-100 text-blue-800 px-2.5 py-1 rounded-full font-bold text-xs">{% trans "BOOKED" %}</span>
+                            <span class="bg-blue-100 text-blue-800 px-2.5 py-1 rounded-full font-bold text-xs">{% t "BOOKED" %}</span>
                             {% elif b.status == 'DISTRIBUTED' %}
-                            <span class="bg-green-100 text-green-800 px-2.5 py-1 rounded-full font-bold text-xs">{% trans "COLLECTED" %}</span>
+                            <span class="bg-green-100 text-green-800 px-2.5 py-1 rounded-full font-bold text-xs">{% t "COLLECTED" %}</span>
                             {% elif b.status == 'CANCELLED' %}
-                            <span class="bg-gray-200 text-gray-800 px-2.5 py-1 rounded-full font-bold text-xs">{% trans "CANCELLED" %}</span>
+                            <span class="bg-gray-200 text-gray-800 px-2.5 py-1 rounded-full font-bold text-xs">{% t "CANCELLED" %}</span>
                             {% elif b.status == 'NO_SHOW' %}
-                            <span class="bg-red-100 text-red-800 px-2.5 py-1 rounded-full font-bold text-xs">{% trans "NO SHOW" %}</span>
+                            <span class="bg-red-100 text-red-800 px-2.5 py-1 rounded-full font-bold text-xs">{% t "NO SHOW" %}</span>
                             {% endif %}
                         </div>
                     </div>
 
                     <p class="text-sm font-semibold text-gray-600 mb-3">
-                        {% trans "Scanned / Booked:" %} <strong class="font-mono text-gray-900">{{ b.bags_scanned }}/{{ b.bags_booked }}</strong> | {% trans "Ref:" %} {{ b.reference_id }}
+                        {% t "Scanned / Booked:" %} <strong class="font-mono text-gray-900">{{ b.bags_scanned }}/{{ b.bags_booked }}</strong> | {% t "Ref:" %} {{ b.reference_id }}
                     </p>
                 </div>
 
@@ -61,42 +61,42 @@
                     {% if b.status == 'BOOKED' %}
                         {% if b.agent_verified %}
                         <a href="{% url 'farmer_scan_bags' ref_id=b.reference_id %}" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2.5 rounded-xl mb-2 block text-center text-sm shadow transition">
-                            {% trans "Scan Urea Bag QR Code" %} ({{ b.bags_scanned }}/{{ b.bags_booked }})
+                            {% t "Scan Urea Bag QR Code" %} ({{ b.bags_scanned }}/{{ b.bags_booked }})
                         </a>
                         {% else %}
                         <button type="button" disabled class="w-full bg-gray-300 text-gray-500 font-bold py-2.5 rounded-xl mb-2 block text-center text-xs cursor-not-allowed">
-                            {% trans "Scan Urea Bag QR (Verify Slot ID with Agent First)" %}
+                            {% t "Scan Urea Bag QR (Verify Slot ID with Agent First)" %}
                         </button>
                         {% endif %}
                         <a href="{% url 'farmer_success' ref_id=b.reference_id %}" class="w-full bg-gray-800 hover:bg-black text-white font-bold py-2.5 rounded-xl mb-2 block text-center text-xs transition">
-                            {% trans "View Slot Details & Booking QR" %}
+                            {% t "View Slot Details & Booking QR" %}
                         </a>
                     {% endif %}
 
                     {% if b.can_cancel %}
-                    <form method="POST" action="{% url 'farmer_cancel_booking' b.id %}" onsubmit="return confirm('{% trans "Are you sure you want to cancel this booking?" %}');">
+                    <form method="POST" action="{% url 'farmer_cancel_booking' b.id %}" onsubmit="return confirm('{% t "Are you sure you want to cancel this booking?" %}');">
                         {% csrf_token %}
-                        <button type="submit" class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-2 rounded-xl mt-1 transition text-sm">{% trans "Cancel Booking" %}</button>
+                        <button type="submit" class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-2 rounded-xl mt-1 transition text-sm">{% t "Cancel Booking" %}</button>
                     </form>
                     {% endif %}
 
                     {% if b.can_file_late %}
                     <form method="POST" action="{% url 'farmer_file_late_notice' b.id %}" class="mt-2">
                         {% csrf_token %}
-                        <button type="submit" class="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 rounded-xl transition text-sm">{% trans "File Late Notice" %}</button>
-                        <p class="text-xs text-gray-500 text-center mt-1">{% trans "If delayed by distributor, file this to avoid 24hr ban." %}</p>
+                        <button type="submit" class="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 rounded-xl transition text-sm">{% t "File Late Notice" %}</button>
+                        <p class="text-xs text-gray-500 text-center mt-1">{% t "If delayed by distributor, file this to avoid 24hr ban." %}</p>
                     </form>
                     {% endif %}
 
                     {% if b.late_notice_filed and not b.late_notice_approved %}
-                    <p class="text-xs font-bold text-yellow-600 bg-yellow-50 p-2 mt-2 rounded-xl">{% trans "Late notice pending agent approval." %}</p>
+                    <p class="text-xs font-bold text-yellow-600 bg-yellow-50 p-2 mt-2 rounded-xl">{% t "Late notice pending agent approval." %}</p>
                     {% elif b.late_notice_approved %}
-                    <p class="text-xs font-bold text-green-600 bg-green-50 p-2 mt-2 rounded-xl">{% trans "Late notice approved by agent." %}</p>
+                    <p class="text-xs font-bold text-green-600 bg-green-50 p-2 mt-2 rounded-xl">{% t "Late notice approved by agent." %}</p>
                     {% endif %}
                 </div>
             </div>
             {% empty %}
-            <p class="col-span-full text-center text-gray-500 font-semibold py-8">{% trans "You have no bookings." %}</p>
+            <p class="col-span-full text-center text-gray-500 font-semibold py-8">{% t "You have no bookings." %}</p>
             {% endfor %}
         </div>
     </div>

@@ -151,6 +151,7 @@ img, svg, video, canvas, iframe { display: block; max-width: 100%; }
 .hover\:bg-teal-800:hover { background-color: #115e59; }
 .hover\:bg-yellow-400:hover { background-color: #facc15; }
 .hover\:bg-yellow-600:hover { background-color: #ca8a04; }
+.hover\:border-gray-400:hover { border-color: #9ca3af; }
 .hover\:border-green-500:hover { border-color: #22c55e; }
 .hover\:scale-105:hover { transform: scale(1.05); }
 .hover\:shadow-md:hover { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); }

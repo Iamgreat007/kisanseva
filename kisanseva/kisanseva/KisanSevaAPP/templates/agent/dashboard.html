@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load ks_i18n %}
 
 {% block content %}
 <style>
@@ -7,30 +7,30 @@
 </style>
 
 <div class="absolute top-12 left-6 z-20">
-    <h1 class="text-3xl sm:text-4xl font-black text-black leading-tight">{% trans "Agent Dashboard" %}</h1>
+    <h1 class="text-3xl sm:text-4xl font-black text-black leading-tight">{% t "Agent Dashboard" %}</h1>
     <h2 class="text-base sm:text-lg font-bold text-black">{{ agent.name }}</h2>
 </div>
 
 <div class="white-card w-full rounded-t-[50px] bg-white flex flex-col flex-grow pt-10 px-5 sm:px-8 relative mt-[155px]">
     <div class="w-full max-w-4xl mx-auto">
-        <h3 class="text-xl sm:text-2xl font-bold mb-4 text-center">{% trans "Center:" %} {{ agent.gss_center.name }}</h3>
+        <h3 class="text-xl sm:text-2xl font-bold mb-4 text-center">{% t "Center:" %} {{ agent.gss_center.name }}</h3>
 
         <!-- KPI Summary Cards -->
         <div class="grid grid-cols-2 gap-3 mb-6 text-center">
             <div class="bg-gray-100 rounded-2xl p-3">
-                <p class="text-[11px] text-gray-500 font-bold uppercase">{% trans "Physical Stock" %}</p>
+                <p class="text-[11px] text-gray-500 font-bold uppercase">{% t "Physical Stock" %}</p>
                 <p id="agent-total-stock" class="text-2xl font-black text-gray-800">{{ agent.gss_center.total_stock }}</p>
             </div>
             <div class="bg-green-100 rounded-2xl p-3">
-                <p class="text-[11px] text-green-700 font-bold uppercase">{% trans "Avail. to Allocate" %}</p>
+                <p class="text-[11px] text-green-700 font-bold uppercase">{% t "Avail. to Allocate" %}</p>
                 <p id="agent-unallocated-stock" class="text-2xl font-black text-green-900">{{ agent.gss_center.unallocated_stock }}</p>
             </div>
             <div class="bg-purple-100 rounded-2xl p-3">
-                <p class="text-[11px] text-purple-700 font-bold uppercase">{% trans "ERP Alloc. Scanned" %}</p>
+                <p class="text-[11px] text-purple-700 font-bold uppercase">{% t "ERP Alloc. Scanned" %}</p>
                 <p id="agent-erp-alloc-counter" class="text-2xl font-black text-purple-900">{{ agent.gss_center.allocated_bags_scanned }}/{{ agent.gss_center.allocated_bags_target }}</p>
             </div>
             <div class="bg-blue-50 rounded-2xl p-3 border border-blue-100">
-                <p class="text-[11px] text-blue-600 font-bold uppercase">{% trans "Total Center Revenue" %}</p>
+                <p class="text-[11px] text-blue-600 font-bold uppercase">{% t "Total Center Revenue" %}</p>
                 <p class="text-2xl font-black text-blue-900">₹{{ revenue|floatformat:2 }}</p>
             </div>
         </div>
@@ -38,105 +38,105 @@
         <!-- Primary Action Buttons -->
         <div class="w-full space-y-3 mb-8">
             <a href="{% url 'agent_accept_allocation' %}" class="bg-purple-600 hover:bg-purple-700 text-white rounded-2xl w-full py-4 px-3 font-bold text-sm text-center shadow-md transition flex items-center justify-center gap-2">
-                <span>{% trans "Accept New Baggage Allocation (Scan QR)" %}</span>
+                <span>{% t "Accept New Baggage Allocation (Scan QR)" %}</span>
                 <span id="agent-erp-alloc-badge" class="bg-white/20 px-2.5 py-0.5 rounded-full text-xs font-mono shrink-0">
                     {{ agent.gss_center.allocated_bags_scanned }}/{{ agent.gss_center.allocated_bags_target }}
                 </span>
             </a>
-            <a href="{% url 'agent_create_slot' %}" class="btn-black mt-0 block text-center rounded-2xl">{% trans "Create New Slot" %}</a>
-            <a href="{% url 'agent_verify' %}" class="btn-green mt-0 block text-center rounded-2xl">{% trans "Verify QR" %} / {% trans "Reference ID" %}</a>
+            <a href="{% url 'agent_create_slot' %}" class="btn-black mt-0 block text-center rounded-2xl">{% t "Create New Slot" %}</a>
+            <a href="{% url 'agent_verify' %}" class="btn-green mt-0 block text-center rounded-2xl">{% t "Verify QR" %} / {% t "Reference ID" %}</a>
         </div>
 
         <div class="space-y-6 w-full">
             <div>
-                <h4 class="font-bold mb-2 text-gray-800">{% trans "Upcoming Slots" %}</h4>
+                <h4 class="font-bold mb-2 text-gray-800">{% t "Upcoming Slots" %}</h4>
                 <div class="overflow-y-auto w-full max-h-64 pr-1">
                     {% for slot in slots %}
                     <div class="p-4 bg-gray-50 rounded-xl mb-2 border border-gray-100 flex justify-between items-center">
                         <div>
                             <p class="text-gray-800 font-semibold">{{ slot.date }} {% if slot.start_time and slot.end_time %}{{ slot.start_time }} - {{ slot.end_time }}{% endif %}</p>
-                            <p class="text-xs text-gray-500 mt-1">{% trans "Farmers:" %} <span id="slot-completed-{{ slot.id }}" class="font-bold text-gray-800">{{ slot.completed_farmers }}</span> {% trans "collected /" %} <span id="slot-booked-{{ slot.id }}" class="font-bold text-gray-800">{{ slot.booked_farmers }}</span> {% trans "booked" %}</p>
+                            <p class="text-xs text-gray-500 mt-1">{% t "Farmers:" %} <span id="slot-completed-{{ slot.id }}" class="font-bold text-gray-800">{{ slot.completed_farmers }}</span> {% t "collected /" %} <span id="slot-booked-{{ slot.id }}" class="font-bold text-gray-800">{{ slot.booked_farmers }}</span> {% t "booked" %}</p>
                         </div>
                         <div class="text-right">
-                            <p id="slot-unbooked-{{ slot.id }}" class="text-sm font-bold text-green-600">{{ slot.available_bags }} {% trans "bags unbooked" %}</p>
+                            <p id="slot-unbooked-{{ slot.id }}" class="text-sm font-bold text-green-600">{{ slot.available_bags }} {% t "bags unbooked" %}</p>
 
                             <p id="slot-distributed-container-{{ slot.id }}" class="text-xs font-bold text-blue-600 mt-1 bg-blue-50 px-2 py-0.5 rounded-full inline-block" style="{% if slot.distributed_bags <= 0 %}display:none;{% endif %}">
-                                <span id="slot-distributed-{{ slot.id }}">{{ slot.distributed_bags }}</span> {% trans "bags distributed" %}
+                                <span id="slot-distributed-{{ slot.id }}">{{ slot.distributed_bags }}</span> {% t "bags distributed" %}
                             </p>
                         </div>
                     </div>
                     {% empty %}
-                    <p class="text-sm text-gray-500">{% trans "No active/upcoming slots." %}</p>
+                    <p class="text-sm text-gray-500">{% t "No active/upcoming slots." %}</p>
                     {% endfor %}
                 </div>
 
-                <h4 class="font-bold mb-2 mt-6 text-gray-600">{% trans "Historical Slots" %}</h4>
+                <h4 class="font-bold mb-2 mt-6 text-gray-600">{% t "Historical Slots" %}</h4>
                 <div class="overflow-y-auto w-full max-h-48 mb-4 pr-1">
                     {% for slot in slots_historical %}
                     <div class="p-4 bg-gray-50 rounded-xl mb-2 border border-gray-100 flex justify-between items-center opacity-75">
                         <div>
                             <p class="font-bold text-gray-800">{{ slot.date }} {% if slot.start_time and slot.end_time %}{{ slot.start_time }} - {{ slot.end_time }}{% endif %}</p>
-                            <p class="text-xs text-gray-500 mt-1">{% trans "Farmers:" %} <span id="slot-completed-{{ slot.id }}" class="font-bold text-gray-800">{{ slot.completed_farmers }}</span> {% trans "collected /" %} <span id="slot-booked-{{ slot.id }}" class="font-bold text-gray-800">{{ slot.booked_farmers }}</span> {% trans "booked" %}</p>
+                            <p class="text-xs text-gray-500 mt-1">{% t "Farmers:" %} <span id="slot-completed-{{ slot.id }}" class="font-bold text-gray-800">{{ slot.completed_farmers }}</span> {% t "collected /" %} <span id="slot-booked-{{ slot.id }}" class="font-bold text-gray-800">{{ slot.booked_farmers }}</span> {% t "booked" %}</p>
                         </div>
                         <div class="text-right">
-                            <p id="slot-unbooked-{{ slot.id }}" class="text-sm font-bold text-gray-500">{{ slot.available_bags }} {% trans "bags unbooked" %}</p>
+                            <p id="slot-unbooked-{{ slot.id }}" class="text-sm font-bold text-gray-500">{{ slot.available_bags }} {% t "bags unbooked" %}</p>
 
                             <p id="slot-distributed-container-{{ slot.id }}" class="text-xs font-bold text-blue-600 mt-1 bg-blue-50 px-2 py-0.5 rounded-full inline-block" style="{% if slot.distributed_bags <= 0 %}display:none;{% endif %}">
-                                <span id="slot-distributed-{{ slot.id }}">{{ slot.distributed_bags }}</span> {% trans "bags distributed" %}
+                                <span id="slot-distributed-{{ slot.id }}">{{ slot.distributed_bags }}</span> {% t "bags distributed" %}
                             </p>
                         </div>
                     </div>
                     {% empty %}
-                    <p class="text-sm text-gray-500">{% trans "No historical slots." %}</p>
+                    <p class="text-sm text-gray-500">{% t "No historical slots." %}</p>
                     {% endfor %}
                 </div>
             </div>
 
             <div>
-                <h4 class="font-bold mb-2 text-yellow-700">{% trans "Pending Late Notices" %}</h4>
+                <h4 class="font-bold mb-2 text-yellow-700">{% t "Pending Late Notices" %}</h4>
                 <div class="overflow-y-auto w-full mb-4 max-h-56 pr-1">
                     {% for ln in late_notices %}
                     <div class="p-4 bg-yellow-50 rounded-xl mb-2 border border-yellow-200">
-                        <p class="font-bold text-gray-800">{% trans "Farmer:" %} {{ ln.farmer.name }}</p>
-                        <p class="text-sm text-gray-600">{% trans "Bags Booked:" %} {{ ln.bags_booked }}</p>
+                        <p class="font-bold text-gray-800">{% t "Farmer:" %} {{ ln.farmer.name }}</p>
+                        <p class="text-sm text-gray-600">{% t "Bags Booked:" %} {{ ln.bags_booked }}</p>
 
-                        <p class="text-sm text-gray-600 mb-2">{% trans "Slot:" %} {{ ln.slot.date|date:"d-m-Y" }} {{ ln.slot.start_time|time:"H:i" }}</p>
+                        <p class="text-sm text-gray-600 mb-2">{% t "Slot:" %} {{ ln.slot.date|date:"d-m-Y" }} {{ ln.slot.start_time|time:"H:i" }}</p>
                         <div class="flex gap-2">
                             <form method="POST" action="{% url 'agent_handle_late_notice' ln.id %}">
                                 {% csrf_token %}
                                 <input type="hidden" name="action" value="approve">
-                                <button class="bg-green-500 text-white px-3 py-1 rounded text-sm font-bold hover:bg-green-600">{% trans "Approve" %}</button>
+                                <button class="bg-green-500 text-white px-3 py-1 rounded text-sm font-bold hover:bg-green-600">{% t "Approve" %}</button>
                             </form>
                             <form method="POST" action="{% url 'agent_handle_late_notice' ln.id %}">
                                 {% csrf_token %}
                                 <input type="hidden" name="action" value="reject">
-                                <button class="bg-red-500 text-white px-3 py-1 rounded text-sm font-bold hover:bg-red-600">{% trans "Reject" %}</button>
+                                <button class="bg-red-500 text-white px-3 py-1 rounded text-sm font-bold hover:bg-red-600">{% t "Reject" %}</button>
                             </form>
                         </div>
                     </div>
                     {% empty %}
-                    <p class="text-sm text-gray-500">{% trans "No pending late notices." %}</p>
+                    <p class="text-sm text-gray-500">{% t "No pending late notices." %}</p>
                     {% endfor %}
                 </div>
 
-                <h4 class="font-bold mb-2 text-gray-800">{% trans "All Bookings" %}</h4>
+                <h4 class="font-bold mb-2 text-gray-800">{% t "All Bookings" %}</h4>
                 <div class="overflow-y-auto w-full max-h-64 pr-1">
                     {% for b in all_bookings %}
                     <div class="p-3 bg-white rounded-xl shadow-sm border border-gray-100 mb-2 flex justify-between">
                         <div>
                             <p class="text-sm font-bold text-gray-800">{{ b.slot.date|date:"d-m-Y" }} {{ b.slot.start_time|time:"H:i" }}</p>
-                            <p class="text-xs text-gray-600">{% trans "Farmer:" %} {{ b.farmer.name }} ({{ b.reference_id }})</p>
+                            <p class="text-xs text-gray-600">{% t "Farmer:" %} {{ b.farmer.name }} ({{ b.reference_id }})</p>
                         </div>
                         <div class="text-right">
-                            <p class="text-sm font-bold">{{ b.bags_scanned }}/{{ b.bags_booked }} {% trans "Bags" %}</p>
+                            <p class="text-sm font-bold">{{ b.bags_scanned }}/{{ b.bags_booked }} {% t "Bags" %}</p>
                             <p class="text-xs font-bold text-gray-500">
                                 {{ b.get_status_display }}
-                                {% if b.agent_verified and b.status == 'BOOKED' %}<span class="text-green-600">({% trans "Verified" %})</span>{% endif %}
+                                {% if b.agent_verified and b.status == 'BOOKED' %}<span class="text-green-600">({% t "Verified" %})</span>{% endif %}
                             </p>
                         </div>
                     </div>
                     {% empty %}
-                    <p class="text-sm text-gray-500">{% trans "No bookings found." %}</p>
+                    <p class="text-sm text-gray-500">{% t "No bookings found." %}</p>
                     {% endfor %}
                 </div>
             </div>
@@ -184,7 +184,7 @@
                     if (compEl.innerText != s.completed_farmers || bookedEl.innerText != s.booked_farmers || !unbookedEl.innerText.includes(s.available_bags)) {
                         compEl.innerText = s.completed_farmers;
                         bookedEl.innerText = s.booked_farmers;
-                        unbookedEl.innerText = `${s.available_bags} {% trans "bags unbooked" %}`;
+                        unbookedEl.innerText = `${s.available_bags} {% t "bags unbooked" %}`;
                         changed = true;
                     }
                 }
@@ -201,7 +201,7 @@
         }
 
         if (changed && typeof showStockNotification === 'function') {
-            showStockNotification('{% trans "Center stock or slot bookings updated." %}');
+            showStockNotification('{% t "Center stock or slot bookings updated." %}');
         }
     });
 </script>

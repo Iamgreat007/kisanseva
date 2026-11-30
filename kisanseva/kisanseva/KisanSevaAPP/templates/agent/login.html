@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load ks_i18n %}
 
 {% block extra_head %}
 <script src="https://www.google.com/recaptcha/api.js" async defer></script>
@@ -14,9 +14,9 @@
 
 <div class="white-card w-full rounded-t-[50px] bg-white flex flex-col items-center flex-grow pt-10 px-6 sm:px-8 relative" style="margin-top: 220px;">
     <div class="w-full max-w-md mx-auto flex flex-col items-center">
-        <h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight">{% trans "Agent" %}</h1>
-        <h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight">{% trans "Login" %}</h1>
-        <p class="text-gray-500 mt-2 mb-8 text-sm">{% trans "Sign in with SSOID." %}</p>
+        <h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight">{% t "Agent" %}</h1>
+        <h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight">{% t "Login" %}</h1>
+        <p class="text-gray-500 mt-2 mb-8 text-sm">{% t "Sign in with SSOID." %}</p>
 
         {% if messages %}
         <div class="w-full mb-4">
@@ -28,7 +28,7 @@
 
         <form class="w-full" method="POST" action="{% url 'agent_login' %}">
             {% csrf_token %}
-            <label class="text-xs text-gray-400 font-bold uppercase tracking-wider ml-2">{% trans "SSOID" %}</label>
+            <label class="text-xs text-gray-400 font-bold uppercase tracking-wider ml-2">{% t "SSOID" %}</label>
             <div class="mb-6 mt-2">
                 <input type="text" name="ssoid" placeholder="Ex: RJ123456" class="input-grey w-full p-4 font-bold tracking-wider" required autocomplete="username">
             </div>
@@ -36,11 +36,11 @@
             <!-- reCAPTCHA Widget (Test Keys) -->
             <div class="g-recaptcha mb-6 flex justify-center w-full overflow-x-auto" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div>
 
-            <button type="submit" class="btn-black">{% trans "Log in" %}</button>
+            <button type="submit" class="btn-black">{% t "Log in" %}</button>
         </form>
 
         <div class="w-full text-center mt-6">
-            <a href="{% url 'fertilizer_home' %}" class="text-xs text-gray-400 hover:text-gray-700 font-semibold">&larr; {% trans "Back to Portal Selection" %}</a>
+            <a href="{% url 'fertilizer_home' %}" class="text-xs text-gray-400 hover:text-gray-700 font-semibold">&larr; {% t "Back to Portal Selection" %}</a>
         </div>
     </div>
 </div>

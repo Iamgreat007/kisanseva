@@ -1,11 +1,10 @@
-{% load i18n %}
-{% get_current_language as CURRENT_LANG %}
+{% load ks_i18n %}
 <!DOCTYPE html>
 <html lang="{{ CURRENT_LANG|default:'en' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% trans "Slots Data" %} - {{ center.name }}</title>
+    <title>{% t "Slots Data" %} - {{ center.name }}</title>
     <link rel="stylesheet" href="/assets/tailwind-local.css">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -16,29 +15,29 @@
         <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-3">
             <div class="flex items-center gap-3">
                 <h1 class="text-xl sm:text-2xl font-black text-[#6b8e83]">KisanSeva ERP</h1>
-                <a href="{% url 'home' %}" class="text-xs font-bold bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition">&larr; {% trans "Switch App" %}</a>
+                <a href="{% url 'home' %}" class="text-xs font-bold bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition">&larr; {% t "Switch App" %}</a>
             </div>
             <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm">
-                <a href="{% url 'erp_dashboard' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition px-2 py-1">{% trans "Dashboard" %}</a>
-                <a href="{% url 'erp_allocate' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition px-2 py-1">{% trans "Allocate Stock" %}</a>
-                <a href="{% url 'erp_farmers_list' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition px-2 py-1">{% trans "Farmers" %}</a>
-                <a href="{% url 'erp_blacklist' %}" class="font-bold text-red-700 hover:text-red-900 transition px-2 py-1">{% trans "Blacklisted IPs" %}</a>
+                <a href="{% url 'erp_dashboard' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition px-2 py-1">{% t "Dashboard" %}</a>
+                <a href="{% url 'erp_allocate' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition px-2 py-1">{% t "Allocate Stock" %}</a>
+                <a href="{% url 'erp_farmers_list' %}" class="font-bold text-gray-700 hover:text-[#6b8e83] transition px-2 py-1">{% t "Farmers" %}</a>
+                <a href="{% url 'erp_blacklist' %}" class="font-bold text-red-700 hover:text-red-900 transition px-2 py-1">{% t "Blacklisted IPs" %}</a>
 
                 <div id="session-timer" class="text-white font-bold bg-black bg-opacity-80 px-3 py-1.5 rounded-full text-xs shadow-sm font-mono">15:00</div>
-                <a href="{% url 'erp_logout' %}" class="bg-red-500 text-white font-bold px-3.5 py-1.5 rounded-full shadow-sm hover:bg-red-600 transition text-xs">{% trans "Logout" %}</a>
+                <a href="{% url 'erp_logout' %}" class="bg-red-500 text-white font-bold px-3.5 py-1.5 rounded-full shadow-sm hover:bg-red-600 transition text-xs">{% t "Logout" %}</a>
             </div>
         </div>
     </nav>
 
     <div class="max-w-4xl mx-auto p-4 sm:p-6">
-        <a href="{% url 'erp_center_detail' center.id %}" class="text-white font-bold hover:underline mb-4 inline-block">&larr; {% trans "Back to Center" %}</a>
+        <a href="{% url 'erp_center_detail' center.id %}" class="text-white font-bold hover:underline mb-4 inline-block">&larr; {% t "Back to Center" %}</a>
 
-        <h1 class="text-2xl sm:text-3xl font-black text-white mb-2">{% trans "Slots Data" %}: {{ center.name }} ({{ center.branch }})</h1>
+        <h1 class="text-2xl sm:text-3xl font-black text-white mb-2">{% t "Slots Data" %}: {{ center.name }} ({{ center.branch }})</h1>
 
         <div class="flex flex-wrap gap-3 mb-4 mt-6">
-            <a href="{% url 'erp_slots_data' center.id 'active' %}" class="px-5 py-2 rounded-full font-bold shadow-sm transition text-sm {% if current_tab == 'active' %}bg-[#7ed957] text-black{% else %}bg-white text-gray-600 hover:bg-gray-100{% endif %}">{% trans "Active (Today)" %}</a>
-            <a href="{% url 'erp_slots_data' center.id 'upcoming' %}" class="px-5 py-2 rounded-full font-bold shadow-sm transition text-sm {% if current_tab == 'upcoming' %}bg-[#7ed957] text-black{% else %}bg-white text-gray-600 hover:bg-gray-100{% endif %}">{% trans "Upcoming Slots" %}</a>
-            <a href="{% url 'erp_slots_data' center.id 'historical' %}" class="px-5 py-2 rounded-full font-bold shadow-sm transition text-sm {% if current_tab == 'historical' %}bg-[#7ed957] text-black{% else %}bg-white text-gray-600 hover:bg-gray-100{% endif %}">{% trans "Historical Slots" %}</a>
+            <a href="{% url 'erp_slots_data' center.id 'active' %}" class="px-5 py-2 rounded-full font-bold shadow-sm transition text-sm {% if current_tab == 'active' %}bg-[#7ed957] text-black{% else %}bg-white text-gray-600 hover:bg-gray-100{% endif %}">{% t "Active (Today)" %}</a>
+            <a href="{% url 'erp_slots_data' center.id 'upcoming' %}" class="px-5 py-2 rounded-full font-bold shadow-sm transition text-sm {% if current_tab == 'upcoming' %}bg-[#7ed957] text-black{% else %}bg-white text-gray-600 hover:bg-gray-100{% endif %}">{% t "Upcoming Slots" %}</a>
+            <a href="{% url 'erp_slots_data' center.id 'historical' %}" class="px-5 py-2 rounded-full font-bold shadow-sm transition text-sm {% if current_tab == 'historical' %}bg-[#7ed957] text-black{% else %}bg-white text-gray-600 hover:bg-gray-100{% endif %}">{% t "Historical Slots" %}</a>
         </div>
 
         <div class="bg-white rounded-[30px] shadow-lg border border-gray-100 p-6 mb-8">
@@ -47,18 +46,18 @@
                 <div class="border-b border-gray-100 py-4 last:border-0">
                     <p class="font-bold text-lg text-gray-900">{{ slot.date }} {% if slot.start_time and slot.end_time %}{{ slot.start_time }} - {{ slot.end_time }}{% endif %}</p>
                     <div class="flex flex-wrap justify-between text-sm mt-2 gap-2">
-                        <p class="text-gray-600">{% trans "Farmers:" %} <strong id="slot-completed-{{ slot.id }}">{{ slot.completed_farmers }}</strong> {% trans "collected /" %} <strong id="slot-booked-{{ slot.id }}">{{ slot.booked_farmers }}</strong> {% trans "booked" %}</p>
+                        <p class="text-gray-600">{% t "Farmers:" %} <strong id="slot-completed-{{ slot.id }}">{{ slot.completed_farmers }}</strong> {% t "collected /" %} <strong id="slot-booked-{{ slot.id }}">{{ slot.booked_farmers }}</strong> {% t "booked" %}</p>
                         <div class="text-right">
-                            <p class="text-gray-600 font-bold"><strong id="slot-available-{{ slot.id }}">{{ slot.available_bags }}</strong> {% trans "bags unbooked" %}</p>
+                            <p class="text-gray-600 font-bold"><strong id="slot-available-{{ slot.id }}">{{ slot.available_bags }}</strong> {% t "bags unbooked" %}</p>
 
                             <p id="slot-distributed-container-{{ slot.id }}" class="text-[#7ed957] font-bold text-xs bg-[#7ed957] bg-opacity-20 px-2 py-0.5 rounded-full inline-block mt-1" style="{% if slot.distributed_bags <= 0 %}display:none;{% endif %}">
-                                <span id="slot-distributed-{{ slot.id }}" class="text-black">{{ slot.distributed_bags }}</span> {% trans "bags distributed" %}
+                                <span id="slot-distributed-{{ slot.id }}" class="text-black">{{ slot.distributed_bags }}</span> {% t "bags distributed" %}
                             </p>
                         </div>
                     </div>
                 </div>
                 {% empty %}
-                <p class="text-gray-500">{% trans "No slots available for this center." %}</p>
+                <p class="text-gray-500">{% t "No slots available for this center." %}</p>
                 {% endfor %}
             </div>
         </div>

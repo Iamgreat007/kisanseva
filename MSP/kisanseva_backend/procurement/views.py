@@ -271,7 +271,7 @@ class FarmerCentersView(MSPSecureAPIView):
         ref_lat = home_center.latitude if home_center else 26.9124
         ref_lng = home_center.longitude if home_center else 75.7873
 
-        today = date.today()
+        today = timezone.localdate()
         slots_filter = Slot.objects.filter(date__gte=today, status='OPEN')
         if crop_code:
             slots_filter = slots_filter.filter(crop__crop_code__iexact=crop_code)
@@ -314,7 +314,7 @@ class FarmerSlotsView(MSPSecureAPIView):
         except (ValueError, TypeError):
             return Response({'error': 'Invalid center_id.'}, status=status.HTTP_400_BAD_REQUEST)
 
-        today = date.today()
+        today = timezone.localdate()
         slots = Slot.objects.filter(
             center_id=center_id_int,
             crop__crop_code__iexact=crop_code.strip(),
@@ -724,7 +724,7 @@ class AgentDashboardView(MSPSecureAPIView):
         if not center:
             return Response({'error': 'No procurement center assigned.'}, status=status.HTTP_404_NOT_FOUND)
 
-        today = date.today()
+        today = timezone.localdate()
         procurements = Procurement.objects.filter(booking__slot__center=center)
         crop_totals = procurements.values('booking__crop__name', 'booking__crop__crop_code').annotate(
             total_quintals=Sum('accepted_weight'),
@@ -1544,7 +1544,7 @@ class MSPCenterDetailsView(MSPSecureAPIView):
         if q:
             centers = centers.filter(Q(name__icontains=q) | Q(branch_name__icontains=q) | Q(center_code__icontains=q))
 
-        today = date.today()
+        today = timezone.localdate()
         open_slot_counts = {
             row['center_id']: row['cnt']
             for row in Slot.objects.filter(date__gte=today, status='OPEN')

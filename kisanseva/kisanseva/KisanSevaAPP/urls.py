@@ -6,6 +6,8 @@ urlpatterns = [
     path('', views.home, name='home'),
     path('fertilizer/', views.fertilizer_home, name='fertilizer_home'),
     path('language-select/', views.language_select, name='language_select'),
+    path('set-language/', views.set_app_language, name='set_app_language'),
+    path('api/i18n/translations/', views.api_i18n_translations, name='api_i18n_translations'),
 
     # Urea Bag Global Token System
     path('newureabag/', views.newureabag, name='newureabag'),

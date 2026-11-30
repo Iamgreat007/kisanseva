@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load ks_i18n %}
 
 {% block top_controls %}{% endblock %}
 
@@ -11,7 +11,7 @@
 
 <div class="absolute top-10 left-6 right-6 z-20">
     <h1 class="text-3xl font-black text-black leading-tight">KisanSeva</h1>
-    <p class="text-sm font-bold text-gray-900 mt-1">{% trans "Welcome" %} &bull; स्वागत है</p>
+    <p class="text-sm font-bold text-gray-900 mt-1">{% t "Welcome" %} &bull; स्वागत है</p>
 </div>
 
 <div class="white-card w-full rounded-t-[50px] bg-white flex flex-col flex-grow pt-8 px-6 relative">
@@ -19,46 +19,39 @@
         <!-- One-Time System-Wide Language Selector (Applies to BOTH Apps) -->
         <div class="w-full bg-gray-50 border border-gray-200 rounded-2xl p-4 mb-6">
             <p class="text-xs font-bold uppercase tracking-wider text-gray-500 text-center mb-3">
-                {% trans "Select Language" %} / भाषा चुनें
+                {% t "Select Language" %} / भाषा चुनें
             </p>
-            <form action="{% url 'set_language' %}" method="post" class="grid grid-cols-2 gap-3" id="gateway-lang-form">
+            <form action="{% url 'set_app_language' %}" method="post" class="grid grid-cols-2 gap-3" id="gateway-lang-form">
                 {% csrf_token %}
                 <input name="next" type="hidden" value="/">
+                {% for lang_opt in AVAILABLE_LANGUAGES %}
                 <button
                     type="submit"
                     name="language"
-                    value="en"
-                    data-lang-choice="en"
-                    class="py-3 px-4 rounded-xl font-bold text-sm transition border-2 {% if CURRENT_LANG|slice:':2' == 'en' %}bg-gray-900 text-white border-gray-900 shadow-sm{% else %}bg-white text-gray-700 border-gray-200 hover:border-gray-400{% endif %}"
+                    value="{{ lang_opt.code }}"
+                    data-lang-choice="{{ lang_opt.code }}"
+                    class="py-3 px-4 rounded-xl font-bold text-sm transition border-2 {% if CURRENT_LANG == lang_opt.code %}bg-gray-900 text-white border-gray-900 shadow-sm{% else %}bg-white text-gray-700 border-gray-200 hover:border-gray-400{% endif %}"
                 >
-                    English
+                    {{ lang_opt.name }} ({{ lang_opt.label }})
                 </button>
-                <button
-                    type="submit"
-                    name="language"
-                    value="hi"
-                    data-lang-choice="hi"
-                    class="py-3 px-4 rounded-xl font-bold text-sm transition border-2 {% if CURRENT_LANG|slice:':2' == 'hi' %}bg-gray-900 text-white border-gray-900 shadow-sm{% else %}bg-white text-gray-700 border-gray-200 hover:border-gray-400{% endif %}"
-                >
-                    हिन्दी (Hindi)
-                </button>
+                {% endfor %}
             </form>
         </div>
 
-        <h2 class="text-xl font-bold text-gray-800 mb-2 text-center">{% trans "Choose Portal" %}</h2>
+        <h2 class="text-xl font-bold text-gray-800 mb-2 text-center">{% t "Choose Portal" %}</h2>
         <p class="text-xs text-gray-500 mb-6 text-center">
-            {% trans "Welcome to the unified KisanSeva portal. Please select which application you would like to log into below." %}
+            {% t "Welcome to the unified KisanSeva portal. Please select which application you would like to log into below." %}
         </p>
 
         <div class="w-full space-y-4">
             <a href="{% url 'fertilizer_home' %}" class="btn-black block text-center shadow-lg mt-0 py-4">
-                {% trans "FasalSetu & DistributionSeva" %}
-                <span class="block text-xs font-normal text-gray-300 mt-1">{% trans "Fertilizer Distribution Portal" %}</span>
+                {% t "FasalSetu & DistributionSeva" %}
+                <span class="block text-xs font-normal text-gray-300 mt-1">{% t "Fertilizer Distribution Portal" %}</span>
             </a>
 
             <a href="/msp/" class="btn-green block text-center shadow-lg mt-0 py-4">
-                {% trans "KisanSeva MSP Portal" %}
-                <span class="block text-xs font-normal text-green-50 mt-1">{% trans "Minimum Support Price (MSP) Produce Procurement" %}</span>
+                {% t "KisanSeva MSP Portal" %}
+                <span class="block text-xs font-normal text-green-50 mt-1">{% t "Minimum Support Price (MSP) Produce Procurement" %}</span>
             </a>
         </div>
     </div>
